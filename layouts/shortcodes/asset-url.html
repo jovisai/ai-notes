@@ -1,0 +1,7 @@
+{{- $path := .Get 0 -}}
+{{- with resources.Get $path -}}
+  {{- $asset := . | resources.Copy (printf "assets/%s" $path) -}}
+  {{- $asset.RelPermalink -}}
+{{- else -}}
+  {{- errorf "Asset %q not found (%s)" $path .Position -}}
+{{- end -}}

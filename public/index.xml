@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Wed, 28 Oct 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Ironies of Automation in the Age of AI Agents</title>
+				<link>https://notes.muthu.co/2026/11/ironies-of-automation-in-the-age-of-ai-agents/</link>
+				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://notes.muthu.co/2026/11/ironies-of-automation-in-the-age-of-ai-agents/</guid>
+				<description>&lt;figure &gt;&#xA;    &#xA;&#x9;&#x9;&lt;img src=&#34;https://notes.muthu.co/images/ironies-of-automation/automation-and-human-judgment.png&#34; alt=&#34;An automated machine guides orderly blue threads through its mechanisms while a human engineer untangles a knotted orange thread beside a manual control.&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; /&gt;&#xA;    &#xA;    &#xA;    &#xA;        &lt;figcaption&gt;&#xA;            &#xA;            &#xA;            &#xA;                &lt;p style=&#34;margin: -0.5rem 0 0 0;&#34;&gt;&#xA;                    Automation handles the predictable work. Humans still need the expertise to untangle the exceptions.&#xA;                &#xA;                &#xA;                &#xA;                &#xA;                &#xA;                &#xA;            &lt;/p&gt; &#xA;            &#xA;        &lt;/figcaption&gt;&#xA;    &#xA;&lt;/figure&gt;&#xA;&#xA;&#xA;&lt;p&gt;When engineers build an autonomous system, they automate the predictable tasks. What do they leave for the human?&lt;/p&gt;&#xA;&lt;p&gt;Often, the most complex, chaotic, and dangerous situations. The ones they couldn&amp;rsquo;t figure out how to automate reliably.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>AI Is Making Coding Faster. What Happens to the Joy of Solving Problems?</title>
 				<link>https://notes.muthu.co/2026/10/ai-is-making-coding-faster.-what-happens-to-the-joy-of-solving-problems/</link>

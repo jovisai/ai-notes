@@ -10,21 +10,42 @@
 		
 		
 		
-			<lastBuildDate>Wed, 28 Oct 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>AI</title>
 				<link>https://notes.muthu.co/tags/ai/</link>
-				<pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/ai/</guid>
 				<description></description>
 			</item>
 			<item>
-				<title>Ai-Agents</title>
+				<title>AI Agents</title>
 				<link>https://notes.muthu.co/tags/ai-agents/</link>
-				<pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/ai-agents/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Automation</title>
+				<link>https://notes.muthu.co/tags/automation/</link>
+				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://notes.muthu.co/tags/automation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Reliability</title>
+				<link>https://notes.muthu.co/tags/reliability/</link>
+				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://notes.muthu.co/tags/reliability/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Software-Engineering</title>
+				<link>https://notes.muthu.co/tags/software-engineering/</link>
+				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://notes.muthu.co/tags/software-engineering/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -32,13 +53,6 @@
 				<link>https://notes.muthu.co/tags/productivity/</link>
 				<pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/productivity/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Software-Engineering</title>
-				<link>https://notes.muthu.co/tags/software-engineering/</link>
-				<pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>https://notes.muthu.co/tags/software-engineering/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -98,7 +112,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Engineering Management</title>
+				<title>Engineering-Management</title>
 				<link>https://notes.muthu.co/tags/engineering-management/</link>
 				<pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/engineering-management/</guid>
@@ -147,7 +161,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Machine-Learning</title>
+				<title>Machine Learning</title>
 				<link>https://notes.muthu.co/tags/machine-learning/</link>
 				<pubDate>Mon, 03 Aug 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/machine-learning/</guid>
@@ -203,7 +217,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Llm</title>
+				<title>LLM</title>
 				<link>https://notes.muthu.co/tags/llm/</link>
 				<pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/llm/</guid>
@@ -252,14 +266,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Automation</title>
-				<link>https://notes.muthu.co/tags/automation/</link>
-				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
-				<guid>https://notes.muthu.co/tags/automation/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Tool-Use</title>
+				<title>Tool Use</title>
 				<link>https://notes.muthu.co/tags/tool-use/</link>
 				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/tool-use/</guid>
@@ -280,7 +287,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Agent Infrastructure</title>
+				<title>Agent-Infrastructure</title>
 				<link>https://notes.muthu.co/tags/agent-infrastructure/</link>
 				<pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/agent-infrastructure/</guid>
@@ -329,21 +336,14 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Reliability</title>
-				<link>https://notes.muthu.co/tags/reliability/</link>
-				<pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate>
-				<guid>https://notes.muthu.co/tags/reliability/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Context-Engineering</title>
+				<title>Context Engineering</title>
 				<link>https://notes.muthu.co/tags/context-engineering/</link>
 				<pubDate>Sun, 15 Mar 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/context-engineering/</guid>
 				<description></description>
 			</item>
 			<item>
-				<title>LangGraph</title>
+				<title>Langgraph</title>
 				<link>https://notes.muthu.co/tags/langgraph/</link>
 				<pubDate>Sun, 15 Mar 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/langgraph/</guid>
@@ -770,7 +770,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Deep Research</title>
+				<title>Deep-Research</title>
 				<link>https://notes.muthu.co/tags/deep-research/</link>
 				<pubDate>Wed, 17 Sep 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/deep-research/</guid>
