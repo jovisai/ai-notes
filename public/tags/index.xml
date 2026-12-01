@@ -14,7 +14,7 @@
 		
 			<atom:link href="https://notes.muthu.co/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>AI</title>
+				<title>Ai</title>
 				<link>https://notes.muthu.co/tags/ai/</link>
 				<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/ai/</guid>
@@ -42,7 +42,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Software-Engineering</title>
+				<title>Software Engineering</title>
 				<link>https://notes.muthu.co/tags/software-engineering/</link>
 				<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/software-engineering/</guid>
@@ -56,7 +56,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>AI Agents</title>
+				<title>Ai-Agents</title>
 				<link>https://notes.muthu.co/tags/ai-agents/</link>
 				<pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/ai-agents/</guid>
@@ -217,7 +217,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Llm</title>
+				<title>LLM</title>
 				<link>https://notes.muthu.co/tags/llm/</link>
 				<pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/llm/</guid>
@@ -378,7 +378,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Agentic-Ai</title>
+				<title>Agentic AI</title>
 				<link>https://notes.muthu.co/tags/agentic-ai/</link>
 				<pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/agentic-ai/</guid>
@@ -679,7 +679,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Autonomous Agents</title>
+				<title>Autonomous-Agents</title>
 				<link>https://notes.muthu.co/tags/autonomous-agents/</link>
 				<pubDate>Wed, 22 Oct 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/autonomous-agents/</guid>
@@ -770,7 +770,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Deep-Research</title>
+				<title>Deep Research</title>
 				<link>https://notes.muthu.co/tags/deep-research/</link>
 				<pubDate>Wed, 17 Sep 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/tags/deep-research/</guid>

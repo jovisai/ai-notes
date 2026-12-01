@@ -19,7 +19,7 @@ AI has accelerated production. Human consumption capacity hasn't increased at th
 
 ## **The emerging bottleneck**
 
-Conceptual illustration, not measured data.
+{{< figure src="/images/paradox-of-abundance/image3.png" link="/images/paradox-of-abundance/image3.png" alt="The emerging bottleneck" >}}
 
 Historically, the bottleneck was the ability to create something. We needed more engineers, analysts, designers and writers.
 
