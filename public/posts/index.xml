@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/posts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>The Paradox of AI Abundance</title>
+				<link>https://notes.muthu.co/2026/12/the-paradox-of-ai-abundance/</link>
+				<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://notes.muthu.co/2026/12/the-paradox-of-ai-abundance/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;The Paradox of AI Abundance is that making knowledge work easier to produce doesn&amp;rsquo;t necessarily make organizations more productive. It can simply create more work for everyone consuming the output.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;Consider what is happening inside organizations:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Engineers can generate thousands of lines of code, but someone still needs to understand and maintain them.&lt;/li&gt;&#xA;&lt;li&gt;Product managers can generate detailed PRDs in minutes, but engineers still need to interpret them.&lt;/li&gt;&#xA;&lt;li&gt;Managers can generate comprehensive reports, but executives still need to extract meaningful decisions.&lt;/li&gt;&#xA;&lt;li&gt;Everyone can generate polished emails, but recipients still have limited attention.&lt;/li&gt;&#xA;&lt;li&gt;Teams can build prototypes in hours, but organizations still have limited capacity to evaluate and operationalize them.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;AI has accelerated production. Human consumption capacity hasn&amp;rsquo;t increased at the same rate.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Ironies of Automation in the Age of AI Agents</title>
 				<link>https://notes.muthu.co/2026/11/ironies-of-automation-in-the-age-of-ai-agents/</link>

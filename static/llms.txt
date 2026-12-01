@@ -52,6 +52,7 @@ This blog by Muthu Krishnan covers AI agents, LLM technologies, multi-agent syst
 - [The Architecture is the Prompt - Guiding AI with Hexagonal Design](https://notes.muthu.co/2025/11/the-architecture-is-the-prompt-guiding-ai-with-hexagonal-design/)
 - [The Complete Claude Code Best Practices Guide](https://notes.muthu.co/2025/08/the-complete-claude-code-best-practices-guide/)
 - [The Doorman Fallacy and Why AI Keeps Failing at Replacing People](https://notes.muthu.co/2026/06/the-doorman-fallacy-and-why-ai-keeps-failing-at-replacing-people/)
+- [The Paradox of AI Abundance](https://notes.muthu.co/2026/12/the-paradox-of-ai-abundance/): The Paradox of AI Abundance is that making knowledge work easier to produce doesn't necessarily make organizations more productive. It can simply create more work for everyone consuming the output.
 - [The Race: Why Flow Beats Local Efficiency](https://notes.muthu.co/2026/06/the-race-why-flow-beats-local-efficiency/): A practical reading of Eliyahu Goldratt's The Race, and why AI transformation should focus on bottlenecks, throughput, and flow instead of local productivity.
 - [The Theory of Constraints applied to software development life cycles](https://notes.muthu.co/2025/08/the-theory-of-constraints-applied-to-software-development-life-cycles/)
 - [Understanding Mixture of Experts from First Principles](https://notes.muthu.co/2025/07/understanding-mixture-of-experts-from-first-principles/)
