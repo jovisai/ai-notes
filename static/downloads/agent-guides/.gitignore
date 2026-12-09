@@ -1,0 +1,9 @@
+.venv/
+lab-results/
+__pycache__/
+.pytest_cache/
+.env
+teacher_labels.jsonl
+baseline_runs.json
+candidate_runs.json
+tool_agent_runs.json

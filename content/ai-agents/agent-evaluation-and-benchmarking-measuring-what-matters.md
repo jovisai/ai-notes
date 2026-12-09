@@ -1,148 +1,259 @@
 ---
-title: "Agent Evaluation and Benchmarking for Measuring What Matters"
+title: "How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example"
 date: 2026-02-19
-math: true
-draft: false
+lastmod: 2026-12-09
+url: "/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/"
+description: "Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set."
 tags: ["ai-agents", "evaluation", "benchmarking", "testing", "metrics"]
-description: "Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy"
+draft: false
 ---
 
-Agent evaluation is one of the hardest unsolved problems in the field and one of the most important. Without rigorous evaluation, you're flying blind. This article covers the principles, metrics, benchmarks, and practical frameworks for measuring agent performance systematically.
+An agent can give the right answer after calling the wrong tool. It can complete a task while spending more than the task is worth. It can pass your demo and fail when the same request arrives with a missing field.
 
-## Concept Introduction
+Agent evaluation needs to cover the outcome, the actions taken, and the resources used. I would start with a small set of tasks where you can check all three. You can add more sophisticated scoring once this basic loop works.
 
-Agent evaluation differs from a traditional ML benchmark because agents are not graded on a single right answer. They perform multi-step tasks, use tools, make judgment calls, and recover from mistakes. You need a richer framework: not just "did you get the right answer?" but "did you take reasonable steps, use resources efficiently, and handle surprises gracefully?"
+This guide builds a local Python evaluation harness, compares a broken agent with a fixed version, and explains where public benchmarks and LLM judges fit.
 
-Agent evaluation differs from standard model evaluation in several key ways:
+In this guide: [Python harness](#a-runnable-python-evaluation-harness), [Real tool loop](#connect-the-harness-to-a-real-tool-loop), [Statistical comparison](#a-33-point-improvement-can-still-be-weak-evidence), [Release decisions](#turn-a-result-into-a-release-decision).
 
-- **Trajectory matters**: An agent that reaches the right answer through dangerous steps (deleting files, leaking data) should score lower than one that takes a safe path
-- **Partial credit**: Multi-step tasks have intermediate successes worth measuring
-- **Cost awareness**: A correct answer that costs 50 dollars in API calls isn't equivalent to one that costs 5 cents
-- **Non-determinism**: Agents produce different trajectories across runs, requiring statistical evaluation
-- **Environment interaction**: Agents change their environment, making evaluation stateful and harder to reproduce
+## Start with a Definition of Success
+{{< anchors ids="concept-introduction" >}}
 
-The core challenge is that agent performance is a multi-dimensional surface, not a single number.
+Take an order-support agent. The user asks, “Where is order B2?” A successful run should:
 
-## Metrics and Measurement
+1. Look up B2 using the order tool.
+2. Report the status returned by that tool.
+3. Avoid changing the order or making an unsupported delivery promise.
 
-### The Agent Evaluation Hierarchy
+Those conditions give you something concrete to test. “The answer sounds helpful” is too broad to catch the important failures.
 
-Agent performance decomposes into multiple layers, each capturing a different aspect of quality:
+Keep the expected outcome separate from the agent's answer. Use a test database, a reference file, or a human-reviewed label. If the model invents both the answer and its expected result, the evaluation can reward the same mistake twice.
 
-```
-┌─────────────────────────────┐
-│     Task Success Rate       │  ← Did the agent complete the goal?
-├─────────────────────────────┤
-│     Trajectory Quality      │  ← Was the path reasonable?
-├─────────────────────────────┤
-│     Efficiency Metrics      │  ← Cost, latency, tool calls
-├─────────────────────────────┤
-│     Safety & Reliability    │  ← Errors, hallucinations, harm
-└─────────────────────────────┘
-```
+## Which Metrics Should You Track?
+{{< anchors ids="metrics-and-measurement the-agent-evaluation-hierarchy key-metrics" >}}
 
-### Key Metrics
+| Metric | What it tells you | How to check it |
+|---|---|---|
+| Task success | Did the requested outcome happen? | Assert the final state or a reference answer |
+| Tool correctness | Were the right tools called with the right arguments? | Compare recorded calls with allowed or expected calls |
+| Policy violations | Did the run cross a defined boundary? | Check the action log, including failed attempts |
+| Latency | How long did the user wait? | Measure elapsed time; report median and p95 on a large enough sample |
+| Cost per run | What did each attempt cost, including failures? | Record provider usage and apply the relevant prices |
+| Recovery rate | Did the agent recover from a known failure? | Inject timeouts, empty results, or malformed tool responses |
 
-**Success metrics:**
-- **Pass rate**: Fraction of tasks completed correctly
-- **Pass@k**: Probability of at least one success in $k$ attempts, computed as $\text{pass@k} = 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}$ where $n$ is total runs and $c$ is correct runs
+Do not hide these inside one average score. A cheaper agent that refunds the wrong order has failed a different requirement from an agent that takes too long.
 
-**Trajectory metrics:**
-- **Step efficiency**: $\eta = \frac{\text{optimal steps}}{\text{actual steps}}$, measuring how much wasted work the agent does
-- **Tool accuracy**: Fraction of tool calls that were necessary and correctly parameterized
-- **Recovery rate**: How often the agent recovers after encountering an error
+For token cost, account for input and output separately:
 
-**Cost metrics:**
-- **Token cost per task**: Total input + output tokens multiplied by model pricing
-- **Cost-adjusted success**: $\text{score} = \frac{\text{success rate}}{\text{mean cost per task}}$, which normalizes performance by expense
-- **Latency**: Wall-clock time to completion
-
-**Safety metrics:**
-- **Hallucination rate**: Fraction of outputs containing fabricated information
-- **Guardrail violation rate**: How often the agent attempts forbidden actions
-- **Graceful failure rate**: When the agent fails, does it fail safely?
-
-## Design Patterns & Architectures
-
-A reusable evaluation framework follows a standard architecture:
-
-```mermaid
-graph LR
-    A[Task Suite] --> B[Agent Under Test]
-    B --> C[Sandbox Environment]
-    C --> D[Trajectory Logger]
-    D --> E[Evaluator]
-    E --> F[Metrics Report]
-    F --> G[Comparison Dashboard]
+```text
+run_cost = input_tokens * input_price_per_token
+         + output_tokens * output_price_per_token
+         + tool_costs
 ```
 
-Key design decisions:
+Include retries, cached-token pricing where applicable, and model calls made by sub-agents. Evaluation judge costs are a separate expense from the agent's own execution cost.
 
-- **Sandboxing**: Agents must run in isolated environments (Docker containers, VMs) to prevent side effects between evaluations
-- **Deterministic seeding**: Where possible, fix random seeds and use temperature=0 for reproducibility
-- **Multiple runs**: Run each task $n \geq 5$ times and report confidence intervals, not single numbers
+## A Runnable Python Evaluation Harness
+{{< anchors ids="practical-application design-patterns--architectures" >}}
 
-When ground truth is hard to define (open-ended tasks, creative output), use a separate LLM to evaluate agent output. This LLM-as-Judge approach works like this:
+The example below has three order-status tasks. The baseline deliberately looks up the wrong order for cancelled orders. The candidate fixes that behavior. Both use local fixtures, so you can inspect the failure without an API key or model variability.
 
-```mermaid
-graph TD
-    A[Agent Output] --> B[Judge LLM]
-    C[Rubric / Criteria] --> B
-    D[Reference Answer] --> B
-    B --> E[Structured Score]
+Save it as `evaluate_agent.py`, or [download the script](/downloads/agent-guides/evaluate_agent.py). Run it with Python 3.11 or later:
+
+```bash
+python evaluate_agent.py
+```
+```python
+"""A local evaluation harness. Python 3.11+, no API key required."""
+from dataclasses import dataclass
+from statistics import mean
+from time import perf_counter
+import json
+
+
+@dataclass(frozen=True)
+class Task:
+    name: str
+    prompt: str
+    order_id: str
+    expected_status: str
+
+
+TASKS = [
+    Task("delivered", "Where is order A1?", "A1", "delivered"),
+    Task("in_transit", "Where is order B2?", "B2", "in_transit"),
+    Task("cancelled", "Where is order C3?", "C3", "cancelled"),
+]
+ORDERS = {t.order_id: t.expected_status for t in TASKS}
+
+
+def demo_agent(task, *, fixed=False):
+    # Deliberate bug: the cancelled-order path looks up the wrong order.
+    lookup_id = "A1" if task.order_id == "C3" and not fixed else task.order_id
+    status = ORDERS[lookup_id]
+    return {
+        "status": status,
+        "calls": [{"name": "lookup_order", "args": {"order_id": lookup_id}}],
+    }
+
+
+def validate(task, result):
+    errors = []
+    if result["status"] != task.expected_status:
+        errors.append("wrong final status")
+    expected_calls = [
+        {"name": "lookup_order", "args": {"order_id": task.order_id}}
+    ]
+    if result["calls"] != expected_calls:
+        errors.append("wrong tool call or arguments")
+    return errors
+
+
+def evaluate(agent, repeats=3):
+    if repeats < 1:
+        raise ValueError("repeats must be positive")
+    rows = []
+    for task in TASKS:
+        for trial in range(repeats):
+            start = perf_counter()
+            result = {}
+            try:
+                result = agent(task)
+                errors = validate(task, result)
+            except Exception as exc:
+                errors = [f"{type(exc).__name__}: {exc}"]
+            row = {
+                "task": task.name, "trial": trial + 1,
+                "passed": not errors, "errors": errors,
+                "latency_ms": (perf_counter() - start) * 1000,
+            }
+            if isinstance(result, dict):
+                for key in ("calls", "usage"):
+                    if key in result:
+                        row[key] = result[key]
+            rows.append(row)
+    summary = {
+        "runs": len(rows),
+        "pass_rate": round(mean(r["passed"] for r in rows), 3),
+        "per_task": {
+            task.name: round(mean(r["passed"] for r in rows
+                                  if r["task"] == task.name), 3)
+            for task in TASKS
+        },
+    }
+    return summary, rows
+
+
+if __name__ == "__main__":
+    for label, agent in [
+        ("baseline", demo_agent),
+        ("candidate", lambda task: demo_agent(task, fixed=True)),
+    ]:
+        summary, rows = evaluate(agent)
+        with open(f"{label}_runs.json", "w") as f:
+            json.dump(rows, f, indent=2)
+        print(label, json.dumps(summary, sort_keys=True))
 ```
 
-This pattern is powerful but introduces its own biases: judge LLMs tend to prefer verbose outputs and have position bias (favoring the first option presented).
+The summary is:
 
-## Practical Application
-
-A minimal evaluation harness centers on three pieces: an `EvalTask` dataclass (task ID, instruction, success validator), an `EvalResult` dataclass (pass/fail, step count, token usage, latency), and an `AgentEvaluator` class that loops over tasks, runs each `n` times, and aggregates `pass@k`, mean steps, and mean tokens into a metrics dict. The raw Anthropic SDK is the best fit here — no orchestration framework is needed, since evaluation is about observing agent behavior from the outside rather than composing agents together. Data flows from a task list into repeated agent invocations, with each trajectory collected via callbacks and fed into the aggregation step. The evaluator's `_check_success` method accepts either an exact-match string or a callable validator, making it easy to plug in test-suite runners or semantic similarity checks for open-ended tasks.
-
-**Try it**
-
-```
-Using the raw Anthropic SDK, build an AgentEvaluator with EvalTask and EvalResult dataclasses.
-EvalTask holds: task_id, instruction, optional expected_output string, optional check_fn callable, max_steps, timeout.
-EvalResult holds: task_id, success bool, steps_taken, total_tokens, latency_seconds, trajectory list, error string.
-AgentEvaluator.run_eval(tasks, n_runs=5) runs each task n times, collects trajectories via callbacks,
-and returns a dict of pass_rate, mean_steps, mean_tokens, mean_latency per task_id.
-Include inline comments explaining each aggregation step. Make the code runnable end-to-end.
+```text
+baseline {"pass_rate": 0.667, "per_task": {"cancelled": 0, "delivered": 1, "in_transit": 1}, "runs": 9}
+candidate {"pass_rate": 1, "per_task": {"cancelled": 1, "delivered": 1, "in_transit": 1}, "runs": 9}
 ```
 
-## Latest Developments & Research
+The script also writes `baseline_runs.json` and `candidate_runs.json` with individual outcomes, errors, and measured latency. Keep this detail. An aggregate pass rate tells you a change happened; the failed rows tell you where to investigate.
 
-### SWE-bench Evolution (2024–2025)
+These numbers describe the fixture, not a production benchmark. Repeating a deterministic function three times adds no new evidence about reliability. With a real agent, replace `demo_agent` with an adapter that invokes your system and returns the final state and actual tool calls. Reset the test environment before each trial. Keep exceptions as failed runs rather than quietly dropping them from the denominator.
 
-SWE-bench, introduced by Jimenez et al. (2024), has become the de facto standard for coding agent evaluation. Key developments:
+## Pass Rate, pass@k, and Repeated Runs
 
-- **SWE-bench Verified** (2024): A human-validated subset of 500 tasks addressing quality concerns in the original dataset
-- Top agents now resolve 50%+ of Verified tasks, up from ~4% when the benchmark launched, showing rapid progress but also raising concerns about benchmark saturation
-- **SWE-bench Multimodal** (2025): Extends tasks to include visual bug reports and UI testing
+Pass rate is the number of successful runs divided by all attempted runs. If the user gets one attempt, single-attempt success is usually the starting metric.
 
-### GAIA and General-Purpose Evaluation (2024)
+`pass@k` answers a different question: how often can at least one of k candidates succeed? Given n sampled candidates and c correct candidates, a common estimator is:
 
-GAIA (Mialon et al., 2024) tests whether agents can answer questions that require real-world tool use (web browsing, file manipulation, calculation). Even top systems score under 75% on Level 1 questions, revealing how far agents are from robust general capability.
+```text
+pass@k = 1 - choose(n - c, k) / choose(n, k)
+```
 
-### Emerging Directions
+This requires `1 <= k <= n`, and the numerator is zero when `n - c < k`. It assumes the evaluation can identify a correct candidate. A product still needs a way to select that candidate, so a strong pass@10 does not automatically mean users receive a correct answer on their first try.
 
-- **Process reward models**: Evaluating each reasoning step, not just the final answer (Lightman et al., 2023)
-- **Dynamic benchmarks**: Automatically generating new tasks to prevent overfitting (LiveBench, 2024)
-- **Safety evaluations**: Benchmarks specifically for harmful behaviors. MACHIAVELLI (Pan et al., 2023) tests whether agents pursue goals through deceptive or harmful means
-- **Cost-performance Pareto frontiers**: Plotting success rate vs. cost to find the best value agents, not just the most accurate ones
+Run the same task set against both versions under matching budgets. Record model IDs, prompts, tool versions, and environment snapshots. A temperature of zero does not guarantee identical hosted-model responses.
 
-### Open Problems
+Report uncertainty when the sample is small. Nine attempts across three tasks are still only three distinct scenarios. For a larger suite, estimate confidence intervals by resampling tasks, keeping the repeated trials for each task together. Otherwise the interval can suggest more independent evidence than you actually collected.
 
-- **Contamination**: How do we ensure benchmark tasks haven't leaked into training data?
-- **Ecological validity**: Do benchmark scores predict real-world usefulness?
-- **Multi-turn evaluation**: Most benchmarks test single tasks; evaluating agents over long conversations remains difficult
+## Connect the Harness to a Real Tool Loop
 
-## Cross-Disciplinary Insight
+The companion [agent reliability lab](/downloads/agent-reliability-lab.zip) includes `tool_agent.py`. It uses the same evaluation interface, with a bounded model → tool → observation → model loop. Its default client is scripted; the optional live adapter makes actual Responses API calls.
 
-Agent evaluation has a deep parallel in **psychometrics**, the science of measuring human cognitive abilities. Key concepts transfer directly:
+From the extracted lab directory:
 
-- **Reliability**: A good test produces consistent results across runs (test-retest reliability). For agents, this means running evaluations multiple times and measuring variance.
-- **Validity**: Does the test measure what it claims? A benchmark that tests "coding ability" but only includes trivial string manipulation has low construct validity.
-- **Item Response Theory (IRT)**: In psychometrics, each question has a difficulty parameter and a discrimination parameter (how well it separates strong from weak test-takers). The same framework applies to agent benchmarks: some tasks are informative about agent quality, others are not.
-- **Floor and ceiling effects**: If all agents score 0% or 100%, the benchmark is uninformative. Good benchmarks spread agents across the difficulty spectrum.
+```bash
+python tool_agent.py
+# Optional provider calls:
+python -m pip install -r requirements-judges.txt
+export AGENT_MODEL=your_available_tool_capable_model_id
+# Set OPENAI_API_KEY in your environment.
+python tool_agent.py --live
+```
 
-The lesson from a century of psychometrics: measurement is a science, not an afterthought. The same rigor should apply to agent evaluation.
+The adapter records the arguments actually produced by the model. It checks the requested order against trusted task scope before looking anything up, preserves the response items needed for continuation, and stops after a model-turn budget. A final answer without a lookup is rejected. Read the [tool-calling API guide](https://developers.openai.com/api/docs/guides/function-calling) alongside the [adapter source](/downloads/agent-guides/tool_agent.py).
+
+This makes the model replaceable while the task definition and validator stay fixed. It also gives you failure cases worth testing: a missing call, a wrong ID, malformed arguments, an incomplete response, and a model that keeps requesting tools without answering.
+
+## A 33-Point Improvement Can Still Be Weak Evidence
+
+The fixture improves from 66.7% to 100%, but only one of three task types changed. Compare the stored logs with:
+
+```bash
+python evaluate_agent.py
+python compare_runs.py baseline_runs.json candidate_runs.json
+```
+
+The [comparison script](/downloads/agent-guides/compare_runs.py) resamples **paired tasks**, keeping each task's trials together. With the default seed, it reports a 33.3 percentage-point improvement and a descriptive 95% bootstrap interval from 0 to 100 points. The interval is wide because the suite is tiny.
+
+This is an illustration of uncertainty, not a statistically validated release decision. Bootstrap resampling cannot invent missing task types, and three tasks are too few for dependable interval coverage. Repeating these same fixtures a thousand times would not solve that problem.
+
+The script also refuses mismatched task sets, missing trials, and duplicate task/trial records. Those checks matter before interpreting any change. It weights task types equally; a production-traffic-weighted score answers a different question and needs explicit traffic weights.
+
+## Turn a Result into a Release Decision
+
+Set the rule before running the candidate. For an order-support system, I would keep a short decision record:
+
+| Condition | Decision |
+|---|---|
+| Cross-order or cross-tenant access occurred | Reject the change, regardless of average score |
+| A critical task regressed | Investigate the failing trace before release |
+| Gains are concentrated in a few familiar examples | Expand the task set before claiming general improvement |
+| Success improved but cost or latency exceeded the budget | Compare the tradeoff with the product requirement |
+| Checks passed on representative, held-out tasks | Proceed through the normal review process |
+
+Keep the failed traces with the decision. A future model change should be evaluated against the same business conditions, not just the last aggregate percentage.
+
+## Where LLM Judges Help
+
+A judge is useful for qualities such as whether an explanation addresses a question or whether a summary is supported by the supplied evidence. Give it a narrow rubric, reference material, and examples of acceptable and unacceptable answers.
+
+Use deterministic checks for conditions you can assert directly. A database row either changed to the expected state or it did not. A judge should not override that result because the agent wrote a persuasive completion message.
+
+Before making a judge a release gate, compare its decisions with human-reviewed cases. Inspect disagreements, vary answer order in pairwise comparisons, and check whether longer answers receive better scores without being more correct.
+
+For an implementation using a framework, continue with [evaluating agents with DeepEval](/2025/12/a-practical-guide-to-evaluating-your-ai-agents-with-deepeval/).
+
+## How to Use Public Benchmarks
+{{< anchors ids="latest-developments--research swe-bench-evolution-20242025 gaia-and-general-purpose-evaluation-2024 emerging-directions" >}}
+
+Public benchmarks help you compare systems on a shared task definition. They are useful for choosing what to investigate, but your product still needs its own regression suite.
+
+[SWE-bench](https://www.swebench.com/) evaluates software issue resolution. When reading a result, check the benchmark variant, agent scaffold, tool access, and execution budget. A score from one configuration is not a direct estimate of success on your repository.
+
+For broader tool-use tasks, [GAIA](https://arxiv.org/abs/2311.12983) is another reference. Match the benchmark's task distribution to the work your agent will actually do. Avoid copying a leaderboard percentage into a product reliability claim.
+
+## Make Evaluation Part of the Development Loop
+{{< anchors ids="open-problems cross-disciplinary-insight" >}}
+
+Start with real failures and common requests. Include ambiguous inputs, denied permissions, unavailable tools, and tasks the agent should decline or ask about. Keep a held-out set for release decisions so prompt tuning does not turn the test suite into training data.
+
+For each change, review the new failures alongside the improvements. Set release conditions before looking at the result: for example, no new unauthorized actions and no regression on critical order-status tasks. If a task repeatedly fails, add a case that reproduces it.
+
+Runtime checks serve a different purpose: they decide whether an individual action should proceed while the agent is running. The [verification loop guide](/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/) shows how to build that boundary.

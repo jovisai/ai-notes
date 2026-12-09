@@ -2,32 +2,32 @@
 <html>
 <head>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>The Complete Guide to Git Worktrees with Claude Code - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="canonical" href="https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/"><meta name="description" content="Run parallel Claude Code sessions with Git worktrees. Start in 60 seconds, set up each environment, review and merge changes, and fix common errors.">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/"><meta name="description" content="Use Claude Code worktrees to run parallel tasks. Start with --worktree, choose a base branch, set up dependencies, resume sessions, and merge changes.">
 	
-	<meta itemprop="name" content="The Complete Guide to Git Worktrees with Claude Code">
-	<meta itemprop="description" content="Run parallel Claude Code sessions with Git worktrees. Start in 60 seconds, set up each environment, review and merge changes, and fix common errors.">
+	<meta itemprop="name" content="Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting">
+	<meta itemprop="description" content="Use Claude Code worktrees to run parallel tasks. Start with --worktree, choose a base branch, set up dependencies, resume sessions, and merge changes.">
 	<meta itemprop="datePublished" content="2026-02-02T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-10-25T00:00:00+00:00">
-	<meta itemprop="wordCount" content="1856"><meta property="og:url" content="https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="2527"><meta property="og:url" content="https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
-	<meta property="og:title" content="The Complete Guide to Git Worktrees with Claude Code">
-	<meta property="og:description" content="Run parallel Claude Code sessions with Git worktrees. Start in 60 seconds, set up each environment, review and merge changes, and fix common errors.">
+	<meta property="og:title" content="Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting">
+	<meta property="og:description" content="Use Claude Code worktrees to run parallel tasks. Start with --worktree, choose a base branch, set up dependencies, resume sessions, and merge changes.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-02-02T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-10-25T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="The Complete Guide to Git Worktrees with Claude Code">
-	<meta name="twitter:description" content="Run parallel Claude Code sessions with Git worktrees. Start in 60 seconds, set up each environment, review and merge changes, and fix common errors.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-10-25T00:00:00Z","datePublished":"2026-02-02T00:00:00Z","description":"Run parallel Claude Code sessions with Git worktrees. Start in 60 seconds, set up each environment, review and merge changes, and fix common errors.","headline":"The Complete Guide to Git Worktrees with Claude Code","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/"}</script>
+	<meta name="twitter:title" content="Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting">
+	<meta name="twitter:description" content="Use Claude Code worktrees to run parallel tasks. Start with --worktree, choose a base branch, set up dependencies, resume sessions, and merge changes.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-12-09T00:00:00Z","datePublished":"2026-02-02T00:00:00Z","description":"Use Claude Code worktrees to run parallel tasks. Start with --worktree, choose a base branch, set up dependencies, resume sessions, and merge changes.","headline":"Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 	<link rel="stylesheet" href="/css/article-tools.css" />
 	<script defer src="/js/article-tools.js"></script>
@@ -37,62 +37,75 @@
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
     <div class="post-header">
     <div class="matter">
-        <h1 class="title">The Complete Guide to Git Worktrees with Claude Code</h1>
+        <h1 class="title">Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting</h1>
         
         <div class="date">
             <span class="day">02</span>
@@ -100,7 +113,7 @@
         </div>
         
         
-        <div class="article-updated">Updated <time datetime="2026-10-25">25 Oct 2026</time></div>
+        <div class="article-updated">Updated <time datetime="2026-12-09">09 Dec 2026</time></div>
         
 		
 		<div class="author-byline">By <a href="/about/">Muthu Krishnan</a><span aria-hidden="true"> · </span><span>AI agent builder with 16&#43; years of experience building scalable SaaS applications.</span></div>
@@ -114,6 +127,7 @@
     <h2 id="1-introduction">Start in 60 Seconds</h2>
 <p><span id="the-problem-context-switching-kills-productivity" class="article-anchor" aria-hidden="true"></span><span id="the-solution-git-worktrees" class="article-anchor" aria-hidden="true"></span><span id="step-1-create-worktrees-for-each-task" class="article-anchor" aria-hidden="true"></span><span id="step-3-open-multiple-terminal-panes" class="article-anchor" aria-hidden="true"></span><span id="running-claude-in-a-worktree" class="article-anchor" aria-hidden="true"></span>
 Git worktrees give each Claude Code session its own working directory and branch. You can build a feature and fix a bug in parallel without stashing one task to start another.</p>
+<p>The useful boundary is one task per checkout. I would start with two independent tasks, give each clear acceptance criteria, and review the combined result before increasing concurrency. More terminals help only when the work can be separated and the results can still be reviewed.</p>
 <p>From an existing Git repository, open two terminals at the repository root:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#57606a"># Terminal 1</span>
 </span></span><span style="display:flex;"><span>claude --worktree feature-auth
@@ -124,6 +138,34 @@ Git worktrees give each Claude Code session its own working directory and branch
 <p>Check availability with <code>claude --help</code>. If your installation lacks <code>--worktree</code>, use the <a href="#4-basic-setup-and-commands">manual Git setup</a>. The <a href="https://code.claude.com/docs/en/worktrees">official worktree documentation</a> covers the current behavior.</p>
 <h2 id="table-of-contents">On This Page</h2>
 <p><a href="#2-understanding-git-worktrees">How isolation works</a> · <a href="#5-parallel-development-workflow">Complete workflow</a> · <a href="#4-basic-setup-and-commands">Manual setup</a> · <a href="#10-troubleshooting">Troubleshooting</a> · <a href="#8-advanced-techniques">Advanced recipes</a> · <a href="#quick-reference-card">Command reference</a></p>
+<h2 id="choose-the-workflow-you-need">Choose the Workflow You Need</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Situation</th>
+					<th>Start here</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Two independent tasks from the project base</td>
+					<td>Use a named <code>claude --worktree</code> session for each</td>
+			</tr>
+			<tr>
+					<td>A task that needs your current commits</td>
+					<td>Check the base configuration before creating the worktree</td>
+			</tr>
+			<tr>
+					<td>A specific existing branch or custom path</td>
+					<td>Use <a href="#4-basic-setup-and-commands">manual Git setup</a></td>
+			</tr>
+			<tr>
+					<td>A shared database migration or dependent change</td>
+					<td>Plan the integration before running both tasks</td>
+			</tr>
+	</tbody>
+</table>
+<p>For native worktrees, the default base is the repository&rsquo;s default branch, with documented fallbacks. To start from local <code>HEAD</code>, configure <code>worktree.baseRef</code> as <code>&quot;head&quot;</code> in Claude settings. This does not copy uncommitted edits. For a specific branch, use the manual commands below. <a href="https://code.claude.com/docs/en/worktrees#choose-the-base-branch">Base branch behavior</a></p>
 <h2 id="2-understanding-git-worktrees">How Worktree Isolation Works</h2>
 <p><span id="what-is-a-git-worktree" class="article-anchor" aria-hidden="true"></span><span id="architecture" class="article-anchor" aria-hidden="true"></span><span id="key-properties" class="article-anchor" aria-hidden="true"></span><span id="3-why-worktrees--claude-code" class="article-anchor" aria-hidden="true"></span><span id="the-context-preservation-problem" class="article-anchor" aria-hidden="true"></span><span id="benefits-of-worktree--claude-combination" class="article-anchor" aria-hidden="true"></span><span id="the-developers-role-shift" class="article-anchor" aria-hidden="true"></span>
 A linked worktree has its own files, index, and checked-out branch. Its <code>.git</code> file points back to the shared repository data. Commits and remotes are shared; edits to working files stay in their directory.</p>
@@ -172,7 +214,7 @@ Review each diff and run its relevant tests before merging. A passing branch can
 </span></span></code></pre></div><p>Use your normal PR review and merge process. Worktrees do not merge branches automatically.</p>
 <h4 id="post-merge-cleanup">Cleanup</h4>
 <p><span id="step-7-cleanup" class="article-anchor" aria-hidden="true"></span><span id="removing-worktrees" class="article-anchor" aria-hidden="true"></span>
-When leaving an interactive <code>--worktree</code> session, read Claude&rsquo;s keep/remove prompt. Keep the worktree if you need to return to it. Non-interactive <code>-p</code> runs do not perform that exit cleanup. <a href="https://code.claude.com/docs/en/worktrees#clean-up-worktrees">Cleanup behavior</a></p>
+When leaving a named interactive <code>--worktree</code> session, read Claude&rsquo;s keep/remove prompt. Unnamed clean worktrees may be removed automatically. Gitignored files do not count as saved work; copy out anything you need. Non-interactive <code>-p</code> runs do not perform that exit cleanup. <a href="https://code.claude.com/docs/en/worktrees#clean-up-worktrees">Cleanup behavior</a></p>
 <p>For manual cleanup, exit the session and return to the main checkout. After the branch&rsquo;s work is preserved, check its status and remove its directory:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git -C .claude/worktrees/feature-auth status --short
 </span></span><span style="display:flex;"><span>git worktree remove .claude/worktrees/feature-auth
@@ -335,7 +377,44 @@ Use plain Git when you need a specific base branch, an existing branch, or a dir
 	</tbody>
 </table>
 <h3 id="session-management">Resume a Session</h3>
-<p>Use <code>/resume</code> inside Claude or <code>claude --resume</code> from the repository. Choose the intended task session; returning to a branch alone does not restore a conversation. For session selection flags, see the <a href="https://code.claude.com/docs/en/cli-reference">CLI reference</a>.</p>
+<p>For a kept native worktree, run this from the main checkout with the session ID printed on exit:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>claude --worktree feature-auth --resume &lt;session-id&gt;
+</span></span></code></pre></div><p>Returning to a branch alone does not restore a conversation. If the directory was deleted, restoring the conversation does not restore its files. Check the reported working directory before continuing. <a href="https://code.claude.com/docs/en/worktrees#resume-a-worktree-session">Resume behavior</a></p>
+<h2 id="try-parallel-work-on-a-project-you-can-check">Try Parallel Work on a Project You Can Check</h2>
+<p>The <a href="/downloads/agent-reliability-lab.zip">agent reliability lab</a> gives you a small project with a working baseline and failure tests. Extract it, enter the lab directory, and create a local repository:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git init -b main
+</span></span><span style="display:flex;"><span>git add .
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#0a3069">&#34;Add agent reliability lab baseline&#34;</span>
+</span></span><span style="display:flex;"><span>git worktree add -b experiment/refund-tests ../lab-refunds main
+</span></span><span style="display:flex;"><span>git worktree add -b experiment/router-tests ../lab-router main
+</span></span></code></pre></div><p>This assumes your Git identity is configured. Install the lab&rsquo;s requirements in a separate environment in each checkout. Then give the sessions independent tasks with explicit file ownership:</p>
+<p><strong>Refund session, in <code>../lab-refunds</code>:</strong></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Read refund_ledger.py and test_lab.py. Own only test_refund_concurrency.py.
+</span></span><span style="display:flex;"><span>Add a test that submits the same idempotency key concurrently and proves
+</span></span><span style="display:flex;"><span>both callers receive one refund ID, with exactly one stored ledger entry.
+</span></span><span style="display:flex;"><span>Keep the service implementation unchanged. Run the new test and existing
+</span></span><span style="display:flex;"><span>lab tests, and report what the test establishes and what it cannot establish.
+</span></span></code></pre></div><p><strong>Router session, in <code>../lab-router</code>:</strong></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Read distill_router.py and routing_experiment.py. Own only test_router_scope.py.
+</span></span><span style="display:flex;"><span>Add tests that verify the stress-case set includes unsupported requests
+</span></span><span style="display:flex;"><span>and that accepted + escalated equals the case count at every threshold.
+</span></span><span style="display:flex;"><span>Do not assert that increasing the threshold guarantees correctness.
+</span></span><span style="display:flex;"><span>Keep the training data and model unchanged. Run the tests and explain the result.
+</span></span></code></pre></div><p>Review and commit the changes inside each worktree. Then return to the main checkout and integrate the reviewed branches:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git merge --no-ff experiment/refund-tests
+</span></span><span style="display:flex;"><span>git merge --no-ff experiment/router-tests
+</span></span><span style="display:flex;"><span>python -m pytest test_lab.py test_refund_concurrency.py test_router_scope.py -q
+</span></span></code></pre></div><p>The tasks use separate files, so the expected conflict surface is small. The final command checks the combined result rather than assuming two passing branches must work together. If a session changes files outside its scope, inspect that diff before integration.</p>
+<p>You now have a concrete way to compare an agent workflow: the task, allowed files, expected tests, and integration result are all visible. That is a better starting point than judging parallel work by how many sessions were running.</p>
+<h2 id="common-questions">Common Questions</h2>
+<h3 id="can-two-claude-code-sessions-use-the-same-branch">Can two Claude Code sessions use the same branch?</h3>
+<p>Git normally prevents one branch from being checked out in multiple worktrees. Give independent tasks their own branches, then integrate the reviewed commits. Sharing a branch removes much of the separation you wanted from worktrees.</p>
+<h3 id="does-a-worktree-include-my-uncommitted-changes">Does a worktree include my uncommitted changes?</h3>
+<p>A new worktree checks out a commit. Staged and unstaged edits in the main directory do not arrive automatically. Commit the prerequisite work, pass the needed context explicitly, or complete the dependency before starting the second task.</p>
+<h3 id="will-worktrees-prevent-merge-conflicts">Will worktrees prevent merge conflicts?</h3>
+<p>They separate edits while tasks run. Two branches can still change the same code or introduce incompatible behavior. Keep task ownership clear and test the integrated result.</p>
+<h3 id="how-should-i-verify-an-agents-changes">How should I verify an agent&rsquo;s changes?</h3>
+<p>Review the diff, run the relevant tests, and check the intended behavior in the combined branch. For repeatable agent workflows, keep a small set of representative tasks and compare results with the <a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">agent evaluation harness</a>.</p>
 <h2 id="video-walkthrough">Video Walkthrough</h2>
 <div class="article-video">
   <a class="video-preview" href="https://www.youtube.com/watch?v=HrNtlJGvvqg" data-video-id="HrNtlJGvvqg" data-video-title="Git worktrees with Claude Code">
@@ -392,12 +471,10 @@ Use plain Git when you need a specific base branch, an existing branch, or a dir
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2026   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 	
 </body>

@@ -10,7 +10,7 @@
 	<meta itemprop="datePublished" content="2026-06-24T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-06-24T00:00:00+00:00">
 	<meta itemprop="wordCount" content="1462">
-	<meta itemprop="keywords" content="AI Agents,Agent-Loop,Llm,Tool-Use,Automation"><meta property="og:url" content="https://notes.muthu.co/2026/06/agent-loops-explained-the-simple-pattern-behind-useful-ai-agents/">
+	<meta itemprop="keywords" content="AI Agents,Agent-Loop,LLM,Tool Use,Automation"><meta property="og:url" content="https://notes.muthu.co/2026/06/agent-loops-explained-the-simple-pattern-behind-useful-ai-agents/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
 	<meta property="og:title" content="Agent Loops Explained: The Simple Pattern Behind Useful AI Agents">
 	<meta property="og:description" content="A practical explanation of agent loops, how they differ from single-pass LLM calls, and why the simple think-act-observe cycle powers useful AI agents.">
@@ -21,8 +21,8 @@
 		<meta property="article:modified_time" content="2026-06-24T00:00:00+00:00">
 		<meta property="article:tag" content="AI Agents">
 		<meta property="article:tag" content="Agent-Loop">
-		<meta property="article:tag" content="Llm">
-		<meta property="article:tag" content="Tool-Use">
+		<meta property="article:tag" content="LLM">
+		<meta property="article:tag" content="Tool Use">
 		<meta property="article:tag" content="Automation">
 
 	<meta name="twitter:card" content="summary">
@@ -31,9 +31,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-06-24T00:00:00Z","datePublished":"2026-06-24T00:00:00Z","description":"A practical explanation of agent loops, how they differ from single-pass LLM calls, and why the simple think-act-observe cycle powers useful AI agents.","headline":"Agent Loops Explained: The Simple Pattern Behind Useful AI Agents","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/06/agent-loops-explained-the-simple-pattern-behind-useful-ai-agents/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/06/agent-loops-explained-the-simple-pattern-behind-useful-ai-agents/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -41,56 +41,69 @@
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
@@ -117,7 +130,7 @@
 <p>Lately, that phrase is agent loop.</p>
 <p>You will see people describe agent loops as the future of software, the thing that unlocks autonomy, or the missing ingredient behind useful AI agents. The idea is much less exotic than that.</p>
 <p>An agent loop is a repeating cycle:</p>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     Think[Think] --&gt; Act[Act]
     Act --&gt; Observe[Observe]
     Observe --&gt; Think
@@ -128,7 +141,7 @@
 <h2 id="the-difference-between-an-llm-and-an-agent">The difference between an LLM and an agent</h2>
 <p>A normal LLM call is usually one pass.</p>
 <p>A user asks a question. The model writes an answer. The interaction ends.</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     UserQuestion[Question] --&gt; LLM[LLM]
     LLM --&gt; Answer[Answer]
   </pre>
@@ -145,7 +158,7 @@
 </ul>
 <p>Those tasks cannot usually be solved by answering from the prompt alone. The model has to inspect something, use the result, decide what to do next, and repeat.</p>
 <p>That is where the agent loop appears.</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     Goal[User goal] --&gt; Reason1[Reason about what is needed]
     Reason1 --&gt; Tool1[Use a tool]
     Tool1 --&gt; Observe1[Observe result]
@@ -165,7 +178,7 @@
 </blockquote>
 <p>A plain LLM cannot know that from training data. The answer lives across Jira, customer records, support tickets, escalation notes, and maybe recent incident reports.</p>
 <p>An agent might handle it like this:</p>
-<pre class="mermaid">sequenceDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">sequenceDiagram
     participant User
     participant Agent
     participant Jira
@@ -191,7 +204,7 @@
 <p>The pattern itself is old.</p>
 <p>What changed is that LLMs can now do some of the reasoning that humans used to do between tool calls.</p>
 <p>Older workflows often looked like this:</p>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     H1[Human decides] --&gt; T1[Tool]
     T1 --&gt; H2[Human interprets]
     H2 --&gt; T2[Tool]
@@ -200,7 +213,7 @@
 
 <p>After every result, a person had to decide what to do next.</p>
 <p>With an AI agent, the loop can look more like this:</p>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     L1[LLM reasons] --&gt; T1[Tool]
     T1 --&gt; L2[LLM interprets result]
     L2 --&gt; T2[Tool]
@@ -212,7 +225,7 @@
 <h2 id="agent-loops-are-not-new">Agent loops are not new</h2>
 <p>Software engineers have seen this pattern for years.</p>
 <p>Debugging is a loop:</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     ReadCode[Read code] --&gt; RunProgram[Run program]
     RunProgram --&gt; ObserveError[Observe error]
     ObserveError --&gt; ModifyCode[Modify code]
@@ -220,7 +233,7 @@
   </pre>
 
 <p>Quality assurance is a loop:</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     TestFeature[Test feature] --&gt; ObserveResult[Observe result]
     ObserveResult --&gt; Decision{Bug found?}
     Decision -- Yes --&gt; ReportDefect[Report defect]
@@ -230,7 +243,7 @@
   </pre>
 
 <p>Customer support is a loop:</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     ReadTicket[Read ticket] --&gt; NeedInfo{Need more information?}
     NeedInfo -- Yes --&gt; AskQuestion[Ask customer a question]
     AskQuestion --&gt; ReceiveResponse[Receive response]
@@ -258,7 +271,7 @@
 </span></span><span style="display:flex;"><span>        result <span style="color:#0550ae">=</span> run_tool<span style="color:#1f2328">(</span>response<span style="color:#1f2328">)</span>
 </span></span><span style="display:flex;"><span>        messages<span style="color:#0550ae">.</span>append<span style="color:#1f2328">(</span>result<span style="color:#1f2328">)</span>
 </span></span></code></pre></div><p>The model decides whether it needs more information. If it does, it asks for a tool call. The application runs the tool and feeds the result back into the model. The cycle continues until the model can answer or the system stops it.</p>
-<pre class="mermaid">stateDiagram-v2
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">stateDiagram-v2
     [*] --&gt; CallModel
     CallModel --&gt; FinalAnswer: final response
     CallModel --&gt; ExecuteTool: tool call
@@ -275,7 +288,7 @@
 <p>Why is customer login failing?</p>
 </blockquote>
 <p>The agent might work through the problem like this:</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     Start[User asks why login is failing] --&gt; SearchJira[Search Jira]
     SearchJira --&gt; ReadIncidents[Read matching incidents]
     ReadIncidents --&gt; SearchDeployments[Search recent deployments]
@@ -309,7 +322,7 @@
 <h3 id="how-do-multiple-agents-coordinate">How do multiple agents coordinate?</h3>
 <p>As systems grow, specialized agents may need to collaborate. Without clear ownership, shared state, and communication rules, multi-agent systems can create more confusion than leverage.</p>
 <p>This is where most production engineering time goes.</p>
-<pre class="mermaid">mindmap
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">mindmap
   root((Production agent loop))
     Stopping
       Max steps
@@ -337,7 +350,7 @@
 <p>Agent loops matter because language models can now participate in them.</p>
 <p>For decades, humans supplied the reasoning between actions. Now software can handle part of that reasoning, which lets machines run workflows that used to need constant human supervision.</p>
 <p>The loop is still simple:</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     Goal[Goal] --&gt; Reason[Reason]
     Reason --&gt; Act[Act]
     Act --&gt; Observe[Observe]
@@ -427,38 +440,95 @@
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2026   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 <script type="module">
 	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
 
 	mermaid.initialize({
-		startOnLoad: true,
-		theme: 'default',
-		handDrawn: true
-	});
-
-	const applyTheme = () => {
-		const newTheme = 'default';
-		mermaid.initialize({
-			startOnLoad: true,
-			theme: newTheme,
-			handDrawn: true
-		});
-	};
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === 'scheme') {
-			applyTheme();
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
 		}
 	});
 
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+	
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
 </script>
 
 

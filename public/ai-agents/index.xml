@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Mon, 20 Jul 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/ai-agents/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -25,7 +25,7 @@
 				<link>https://notes.muthu.co/2026/06/agent-loops-explained-the-simple-pattern-behind-useful-ai-agents/</link>
 				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2026/06/agent-loops-explained-the-simple-pattern-behind-useful-ai-agents/</guid>
-				<description>&lt;p&gt;Every few months, AI gets a new phrase that suddenly shows up everywhere.&lt;/p&gt;&#xA;&lt;p&gt;Lately, that phrase is agent loop.&lt;/p&gt;&#xA;&lt;p&gt;You will see people describe agent loops as the future of software, the thing that unlocks autonomy, or the missing ingredient behind useful AI agents. The idea is much less exotic than that.&lt;/p&gt;&#xA;&lt;p&gt;An agent loop is a repeating cycle:&lt;/p&gt;&#xA;&lt;pre class=&#34;mermaid&#34;&gt;flowchart LR&#xA;    Think[Think] --&amp;gt; Act[Act]&#xA;    Act --&amp;gt; Observe[Observe]&#xA;    Observe --&amp;gt; Think&#xA;  &lt;/pre&gt;&#xA;&#xA;&lt;p&gt;Think. Act. Observe. Repeat.&lt;/p&gt;</description>
+				<description>&lt;p&gt;Every few months, AI gets a new phrase that suddenly shows up everywhere.&lt;/p&gt;&#xA;&lt;p&gt;Lately, that phrase is agent loop.&lt;/p&gt;&#xA;&lt;p&gt;You will see people describe agent loops as the future of software, the thing that unlocks autonomy, or the missing ingredient behind useful AI agents. The idea is much less exotic than that.&lt;/p&gt;&#xA;&lt;p&gt;An agent loop is a repeating cycle:&lt;/p&gt;&#xA;&lt;pre class=&#34;mermaid&#34; tabindex=&#34;0&#34; role=&#34;region&#34; aria-label=&#34;Diagram. Scroll horizontally to view the full diagram.&#34;&gt;flowchart LR&#xA;    Think[Think] --&amp;gt; Act[Act]&#xA;    Act --&amp;gt; Observe[Observe]&#xA;    Observe --&amp;gt; Think&#xA;  &lt;/pre&gt;&#xA;&#xA;&lt;p&gt;Think. Act. Observe. Repeat.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Engineering Digital Twin - The Next Billion-Dollar AI Category</title>
@@ -56,11 +56,11 @@
 				<description>&lt;p&gt;Most AI coding sessions start the same way. You open your editor, type a rough idea into the chat, and watch the agent generate files. It feels productive. Then two hours later you are reviewing code that solves a problem you never quite specified, built on assumptions the agent made silently, in a style that does not match the rest of your project.&lt;/p&gt;&#xA;&lt;p&gt;This is vibe coding. It does not scale.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Agent Evaluation and Benchmarking for Measuring What Matters</title>
+				<title>How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example</title>
 				<link>https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/</link>
 				<pubDate>Thu, 19 Feb 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/</guid>
-				<description>&lt;p&gt;Agent evaluation is one of the hardest unsolved problems in the field and one of the most important. Without rigorous evaluation, you&amp;rsquo;re flying blind. This article covers the principles, metrics, benchmarks, and practical frameworks for measuring agent performance systematically.&lt;/p&gt;&#xA;&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Agent evaluation differs from a traditional ML benchmark because agents are not graded on a single right answer. They perform multi-step tasks, use tools, make judgment calls, and recover from mistakes. You need a richer framework: not just &amp;ldquo;did you get the right answer?&amp;rdquo; but &amp;ldquo;did you take reasonable steps, use resources efficiently, and handle surprises gracefully?&amp;rdquo;&lt;/p&gt;</description>
+				<description>&lt;p&gt;An agent can give the right answer after calling the wrong tool. It can complete a task while spending more than the task is worth. It can pass your demo and fail when the same request arrives with a missing field.&lt;/p&gt;&#xA;&lt;p&gt;Agent evaluation needs to cover the outcome, the actions taken, and the resources used. I would start with a small set of tasks where you can check all three. You can add more sophisticated scoring once this basic loop works.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>What If GitHub Was Built for AI Agents</title>
@@ -70,11 +70,11 @@
 				<description>&lt;p&gt;GitHub was built for humans reading diffs. But what happens when most of the code is written, reviewed, and merged by AI agents?&lt;/p&gt;&#xA;&lt;p&gt;You do not just add an AI layer on top of Git. You rethink the entire system around how agents operate: intent, prediction, simulation, reputation, and policy.&lt;/p&gt;&#xA;&lt;p&gt;Here is what an agent native source code management system could look like.&lt;/p&gt;&#xA;&lt;h2 id=&#34;intent-based-commits&#34;&gt;Intent Based Commits&lt;/h2&gt;&#xA;&lt;p&gt;Agents do not just commit code. They commit &lt;strong&gt;intent&lt;/strong&gt;.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Knowledge Distillation Teaching Smaller Agents From Larger Ones</title>
+				<title>Knowledge Distillation for AI Agents: Train a Smaller Tool Router</title>
 				<link>https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/</link>
 				<pubDate>Sun, 15 Feb 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/</guid>
-				<description>&lt;p&gt;&lt;strong&gt;Knowledge distillation&lt;/strong&gt; trains a smaller, cheaper &amp;ldquo;student&amp;rdquo; agent to mimic the behavior of a larger &amp;ldquo;teacher&amp;rdquo; model. The result is a system that can handle most queries at a fraction of the cost and latency, while routing genuinely hard cases back to the full model.&lt;/p&gt;&#xA;&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;A large, powerful model (the &amp;ldquo;teacher&amp;rdquo;) generates training signals — not just correct answers, but the &lt;em&gt;distribution&lt;/em&gt; of its confidence across all possible answers. A smaller model (the &amp;ldquo;student&amp;rdquo;) learns from these soft signals, absorbing the teacher&amp;rsquo;s reasoning patterns in a compressed form.&lt;/p&gt;</description>
+				<description>&lt;p&gt;Knowledge distillation trains a smaller student model using examples or predictions from a larger teacher. For an AI agent, the behavior you transfer might be a tool choice, a structured action, or a final response.&lt;/p&gt;&#xA;&lt;p&gt;I would start with a narrow decision that happens often. If a large model repeatedly decides whether a support request needs an order lookup or a policy search, you can train a small classifier to make that decision locally. You can then measure whether the smaller component is good enough for that part of the system.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Improving Decisions Through Multi-Agent Debate and Deliberation</title>
@@ -84,11 +84,11 @@
 				<description>&lt;h2 id=&#34;the-wisdom-of-disagreement&#34;&gt;The Wisdom of Disagreement&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Multi-agent debate&lt;/strong&gt; is a pattern where multiple AI agents with different viewpoints deliberate to reach better conclusions than any single agent could achieve alone. Unlike simple voting or averaging, it involves iterative argumentation: agents respond to each other, refine their positions, and sometimes change their minds. The result is more robust reasoning, reduced hallucinations, and decisions that account for edge cases a lone agent might miss.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Verification and Validation Loops for Agent Reliability Through Runtime Checks</title>
+				<title>AI Agent Verification Loops: Validate, Retry and Recover</title>
 				<link>https://notes.muthu.co/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/</link>
 				<pubDate>Fri, 14 Nov 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/</guid>
-				<description>&lt;p&gt;When an AI agent writes code, queries a database, or makes a critical decision, how do you know it got it right? Unlike traditional software where logic is deterministic, AI agents introduce probabilistic behavior that can fail in subtle ways. &lt;strong&gt;Verification and Validation (V&amp;amp;V) loops&lt;/strong&gt; are the safety net that catches these failures before they cause harm.&lt;/p&gt;&#xA;&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;V&amp;amp;V loops are architectural patterns where agents:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Generate&lt;/strong&gt; an output (code, text, decision, action)&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Verify&lt;/strong&gt; syntactic correctness (does it parse? follow format rules?)&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Validate&lt;/strong&gt; semantic correctness (does it solve the right problem? meet constraints?)&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Correct&lt;/strong&gt; or &lt;strong&gt;retry&lt;/strong&gt; if checks fail&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;This creates a feedback loop where the agent acts as its own quality assurance system, improving reliability in production environments.&lt;/p&gt;</description>
+				<description>&lt;p&gt;An agent proposing a refund needs more than valid JSON. The order must exist, the amount must fit the amount paid, and the refund must be allowed. Asking the model to “double-check” does not enforce any of those rules.&lt;/p&gt;&#xA;&lt;p&gt;A verification loop puts explicit checks between generation and execution. When a check fails, the agent receives useful feedback and gets a limited chance to correct its proposal. When the failure cannot be corrected, the workflow stops or asks for help.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Human-in-the-Loop Agents for Bridging Autonomy and Oversight</title>
@@ -119,11 +119,11 @@
 				<description>&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Agentic workflow graphs&lt;/strong&gt; represent agent systems as directed graphs where:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Nodes&lt;/strong&gt; are computational units (LLM calls, tool executions, or control logic)&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Edges&lt;/strong&gt; define state transitions (conditional or unconditional)&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;State&lt;/strong&gt; is a shared data structure that persists and evolves across node executions&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Cycles&lt;/strong&gt; enable iterative reasoning, self-correction, and multi-turn interactions&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;This architecture addresses a fundamental limitation of prompt chaining: linear chains can&amp;rsquo;t handle complex control flow, error recovery, or adaptive decision-making without brittle workarounds.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Monte Carlo Tree Search from Games to LLMs</title>
+				<title>Monte Carlo Tree Search Explained: UCT, Python and LLM Planning</title>
 				<link>https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/</link>
 				<pubDate>Tue, 07 Oct 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/</guid>
-				<description>&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Monte Carlo Tree Search (MCTS)&lt;/strong&gt; is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search tree incrementally, guided by the results of random simulations (the &amp;ldquo;Monte Carlo&amp;rdquo; part), balancing exploration of new paths against exploitation of paths that have proven successful.&lt;/p&gt;&#xA;&lt;p&gt;Unlike minimax, MCTS does not require a handcrafted evaluation function for game states. Instead, it estimates state values by sampling the outcomes of many simulated playthroughs. This makes it applicable to games like Go with astronomical branching factors, and more recently to reasoning problems in LLMs.&lt;/p&gt;</description>
+				<description>&lt;p&gt;Monte Carlo Tree Search (MCTS) is a way to choose an action when exploring every possible future is too expensive. It builds a search tree gradually, tries possible continuations, and spends more of its search budget on paths that look promising.&lt;/p&gt;&#xA;&lt;p&gt;For an AI agent, a node might represent a partial plan and an edge might represent the next tool call. Before connecting it to an LLM, it helps to understand the search loop in an environment where you can calculate the reward yourself.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Architecting Short-Term and Long-Term Memory in AI Agents</title>

@@ -1,176 +1,250 @@
 ---
-title: "Building a Multi-Agent Debate System with LangGraph"
+title: "Build a Multi-Agent Debate System with LangGraph and Python"
 date: 2025-10-22
+lastmod: 2026-12-09
+url: "/2025/10/building-a-multi-agent-debate-system-with-langgraph/"
+description: "Build a runnable LangGraph debate with shared state, two debaters, a judge and bounded rounds. Test locally, then connect a model API."
 tags: ["ai", "multi-agent-systems", "langgraph", "python"]
+draft: false
 ---
 
-## Introduction
+A multi-agent debate gives different agents a chance to challenge a proposed answer before a judge makes a recommendation. It can help expose missing assumptions, but agreement between agents is not proof that the answer is correct.
 
-Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. One interesting application of this paradigm is the concept of a "debate," where different AI agents take on distinct personas to argue a topic from various viewpoints. This approach can help to uncover nuanced perspectives and lead to more robust and well-reasoned conclusions.
+The useful part is the workflow: each participant sees the evidence, responds to the previous arguments, and stops after a defined number of rounds. LangGraph gives us an explicit way to represent that state and control flow.
 
-In this article, we'll explore a minimal multi-agent debate system built with Python and the powerful `langgraph` library. This system orchestrates a debate between two AI agents, with a third agent acting as a judge to determine the most accurate answer. We'll dive into the product requirements, the system architecture, and the implementation details.
+Here is a complete Python example with two debaters and one judge. It runs locally with fixture responses, then uses the same graph for optional model calls.
 
-## Project Overview
+In this guide: [Complete implementation](#install-and-run), [Model connection](#connect-a-model), [Evidence sensitivity](#make-the-judge-respond-to-evidence-not-agreement).
 
-The goal of this project is to create a lightweight system that can host a structured debate on a given question. The system is designed to be simple, with a clear and predictable flow. The core idea is to leverage the different perspectives of the AI agents to produce a more comprehensive answer than a single agent could provide.
+## The Debate We Will Build
+{{< anchors ids="introduction project-overview system-architecture" >}}
 
-### System Architecture
+The question is whether to add an index on `orders.customer_id`. We know the endpoint filters by that column, but we do not have an execution plan. One agent argues for the change, another challenges it, and the judge identifies what the evidence supports.
 
-The system is composed of four main components:
+```mermaid
+flowchart LR
+    A[Start] --> B[Pro: propose and respond]
+    B --> C[Con: challenge assumptions]
+    C --> D{More rounds?}
+    D -->|Yes| B
+    D -->|No| E[Judge]
+    E --> F[End]
+```
 
-*   **Two Debater Agents:** These agents have distinct "personalities" or reasoning approaches. In this implementation, we have:
-    *   **Agent 1 (Analytical):** Focuses on data, evidence, and logical reasoning.
-    *   **Agent 2 (Philosophical):** Considers ethical implications, values, and broader perspectives.
-*   **One Judge Agent:** This agent's role is to evaluate the arguments presented by the debaters and provide a final, reasoned judgment.
-*   **A Moderator:** This is not an agent itself, but rather the orchestration logic that manages the debate flow.
+This is sequential deliberation. The second debater sees the first response, and later rounds see the full transcript. Two rounds mean four debater calls and one judge call.
 
-{{< figure src="/images/langgraph-debate/architecture.svg" link="/images/langgraph-debate/architecture.svg" alt="A question and optional context enter the LangGraph moderator, which controls three agents: an analytical debater focused on evidence and logic, a philosophical debater focused on values and implications, and a judge. The moderator is orchestration code, not a fourth LLM agent." >}}
+## State and Node Responsibilities
+{{< anchors ids="input-and-output input" >}}
 
-The debate follows a structured format:
+| State field | Purpose |
+|---|---|
+| `question` | The decision being discussed |
+| `evidence` | Facts supplied to every participant |
+| `history` | Public arguments accumulated in order |
+| `round` | Completed pro turns |
+| `max_rounds` | The configured stopping point |
+| `verdict` | The judge's final recommendation |
 
-1.  **Opening Arguments:** Each debater presents their initial position.
-2.  **Rebuttal Phase:** The debaters respond to each other's arguments for a set number of rounds (in this case, two).
-3.  **Conclusion:** Each debater provides a final summary of their position.
-4.  **Judgment:** The judge evaluates the entire debate and provides a final answer, along with reasoning and a confidence score.
+The history uses an append reducer. Each node returns only the new entry, and LangGraph combines it with the existing list. Returning the entire history from a node with this reducer would duplicate earlier messages.
 
-{{< figure src="/images/langgraph-debate/flow.svg" link="/images/langgraph-debate/flow.svg" alt="Fixed debate flow: Agent 1 then Agent 2 give openings, rebuttal round one, rebuttal round two, and conclusions. The judge then reads the full debate and the graph reaches END. This example uses a fixed sequence rather than response-based stopping." >}}
+The [LangGraph Graph API documentation](https://docs.langchain.com/oss/python/langgraph/graph-api) explains state updates, reducers, and conditional edges. Our graph uses those pieces to keep the loop visible rather than hiding it inside a prompt.
 
-## Implementation with `langgraph`
+## Install and Run
+{{< anchors ids="implementation-with-langgraph how-to-run-the-system output" >}}
 
-The orchestration of the debate is handled by `langgraph`, a library that allows you to build stateful, multi-agent applications. At its core, `langgraph` uses a state machine approach, where each step in the debate is a node in the graph.
+Use Python 3.11 or later. The example was checked with LangGraph 1.2.25:
 
-The state of our debate is managed in a `GraphState` object, which is a TypedDict that holds information such as the current round, the debate log, and the messages from each agent.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install langgraph==1.2.25
+```
 
-Here's a simplified view of how the debate graph is constructed:
-
+Save this as `debate.py`, or [download the complete script](/downloads/agent-guides/debate.py).
 ```python
-workflow = StateGraph(GraphState)
+"""A bounded LangGraph debate. Recorded fixture responses unless --live."""
+from typing import Annotated, TypedDict
+import argparse
+import operator
+import os
+from langgraph.graph import StateGraph, START, END
 
-# Add nodes for each debate phase
-workflow.add_node("agent1_opening", self._agent1_opening)
-workflow.add_node("agent2_opening", self._agent2_opening)
-workflow.add_node("agent1_rebuttal1", self._agent1_rebuttal1)
-workflow.add_node("agent2_rebuttal1", self._agent2_rebuttal1)
-# ... and so on for all rounds
-workflow.add_node("judge", self._judge)
 
-# Define the debate flow
-workflow.set_entry_point("agent1_opening")
-workflow.add_edge("agent1_opening", "agent2_opening")
-workflow.add_edge("agent2_opening", "agent1_rebuttal1")
-# ... and so on, linking all the steps in sequence
-workflow.add_edge("agent2_conclusion", "judge")
-workflow.add_edge("judge", END)
+class DebateState(TypedDict):
+    question: str
+    evidence: str
+    history: Annotated[list[str], operator.add]
+    round: int
+    max_rounds: int
+    verdict: str
 
-self.graph = workflow.compile()
-```
 
-Each node in the graph is a function that takes the current state as input, invokes the appropriate agent, and returns an update to the state. This makes it easy to manage the flow of the debate and keep track of the conversation history.
-
-{{< figure src="/images/langgraph-debate/state.svg" link="/images/langgraph-debate/state.svg" alt="A debate node receives the current GraphState, including round and history, invokes its agent, and returns an update recording the response. The next graph node reads the updated state. Conceptually, the state carries the round, debate log, and each agent's messages." >}}
-
-## Agent Prompts
-
-The behavior of each agent is guided by a carefully crafted system prompt. These prompts define the agent's persona, its role in the debate, and the guidelines it should follow.
-
-### Debater 1 (Analytical)
-
-```
-You are Agent 1 in a structured debate. Your approach is analytical and data-driven.
-
-Your role:
-- Present arguments based on empirical evidence, statistics, and logical reasoning
-- Focus on practical implications and real-world outcomes
-- Challenge opposing arguments with concrete counterexamples
-- Remain objective and fact-focused in your analysis
-```
-
-### Debater 2 (Philosophical)
-
-```
-You are Agent 2 in a structured debate. Your approach is philosophical and ethical.
-
-Your role:
-- Consider broader implications, values, and long-term consequences
-- Examine underlying assumptions and principles
-- Explore edge cases and potential unintended effects
-- Consider multiple stakeholder perspectives
-```
-
-### Judge
-
-```
-You are an impartial judge evaluating a debate between two agents.
-
-Your task:
-- Carefully review all arguments presented by both debaters
-- Evaluate the logical consistency, evidence quality, and persuasiveness of each side
-- Determine which position is most accurate or well-supported
-- Provide a clear judgment with detailed reasoning
-```
-
-These prompts are combined with the debate question and the conversation history to generate the full prompt for each agent at each step of the debate.
-
-## Input and Output
-
-The system is designed to be simple to use, with a single API endpoint for initiating a debate. The input is a JSON object containing the debate question and an optional context string.
-
-### Input
-
-```json
-{
-  "question": "Is nuclear energy a good solution to climate change?",
-  "context": "Optional background information relevant to the question"
+FIXTURES = {
+    "pro": "An index can reduce reads for the frequent customer_id filter.",
+    "con": "We lack an execution plan. An index also adds write overhead.",
+    "judge": "Inspect EXPLAIN ANALYZE on representative data before deciding.",
 }
+
+
+def build_graph(complete):
+    def speak(state, role):
+        prompt = (
+            f"Question: {state['question']}\nEvidence: {state['evidence']}\n"
+            f"Prior discussion:\n" + "\n".join(state["history"])
+        )
+        return complete(role, prompt)
+
+    def pro(state):
+        return {"history": ["pro: " + speak(state, "pro")],
+                "round": state["round"] + 1}
+
+    def con(state):
+        return {"history": ["con: " + speak(state, "con")]}
+
+    def judge(state):
+        return {"verdict": speak(state, "judge")}
+
+    def next_step(state):
+        return "pro" if state["round"] < state["max_rounds"] else "judge"
+
+    graph = StateGraph(DebateState)
+    graph.add_node("pro", pro)
+    graph.add_node("con", con)
+    graph.add_node("judge", judge)
+    graph.add_edge(START, "pro")
+    graph.add_edge("pro", "con")
+    graph.add_conditional_edges("con", next_step, {"pro": "pro", "judge": "judge"})
+    graph.add_edge("judge", END)
+    return graph.compile()
+
+
+def live_completion():
+    from openai import OpenAI
+    client = OpenAI(timeout=30, max_retries=1)
+    model = os.environ["DEBATE_MODEL"]
+    roles = {
+        "pro": "Propose the strongest case for the change. Address objections.",
+        "con": "Challenge the change. Identify missing evidence and alternatives.",
+        "judge": "Compare the claims with the supplied evidence. State uncertainty "
+                 "and recommend a next step. Agreement does not prove correctness.",
+    }
+
+    def complete(role, prompt):
+        response = client.responses.create(
+            model=model,
+            instructions=roles[role] + " Use at most 100 words. Do not invent evidence.",
+            input=prompt,
+            max_output_tokens=500,
+        )
+        if response.status != "completed" or not response.output_text.strip():
+            raise RuntimeError("Model did not return a complete response")
+        return response.output_text
+    return complete
+
+
+DEFAULT_QUESTION = "Should we add an index on orders.customer_id?"
+DEFAULT_EVIDENCE = "The endpoint filters by customer_id. No query plan is available."
+
+
+def run_debate(complete, rounds=2, question=DEFAULT_QUESTION, evidence=DEFAULT_EVIDENCE):
+    if not 1 <= rounds <= 5:
+        raise ValueError("rounds must be between 1 and 5")
+    return build_graph(complete).invoke({
+        "question": question,
+        "evidence": evidence,
+        "history": [], "round": 0, "max_rounds": rounds, "verdict": "",
+    }, config={"recursion_limit": 20})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--live", action="store_true")
+    parser.add_argument("--rounds", type=int, default=2)
+    parser.add_argument("--question", default=DEFAULT_QUESTION)
+    parser.add_argument("--evidence", default=DEFAULT_EVIDENCE)
+    args = parser.parse_args()
+    complete = live_completion() if args.live else lambda role, prompt: FIXTURES[role]
+    result = run_debate(complete, args.rounds, args.question, args.evidence)
+    print("mode=" + ("live" if args.live else "fixture"))
+    print("\n".join(result["history"]))
+    print("judge: " + result["verdict"])
 ```
 
-The output is also a JSON object, which includes the complete debate log, the final judgment from the judge, the reasoning behind the judgment, and a confidence score.
+Run the local fixture:
 
-### Output
-
-```json
-{
-  "debate_log": [
-    {"agent": "agent1", "message": "...", "round": 1},
-    {"agent": "agent2", "message": "...", "round": 1},
-    ...
-  ],
-  "final_judgment": "Based on the arguments presented, nuclear energy is...",
-  "reasoning": "The judge's reasoning for the decision",
-  "confidence": 0.85
-}
+```bash
+python debate.py
 ```
 
-## How to Run the System
+It prints this transcript:
 
-Running a debate is straightforward. You simply instantiate the `DebateOrchestrator` and call the `run_debate` method with your question.
-
-```python
-from src.orchestrator import DebateOrchestrator
-from src.models import DebateInput
-
-# Initialize the orchestrator
-orchestrator = DebateOrchestrator()
-
-# Define the debate input
-debate_input = DebateInput(
-    question="Is nuclear energy a good solution to climate change?"
-)
-
-# Run the debate
-result = orchestrator.run_debate(debate_input)
-
-# Print the results
-print(result.final_judgment)
-print(result.reasoning)
+```text
+mode=fixture
+pro: An index can reduce reads for the frequent customer_id filter.
+con: We lack an execution plan. An index also adds write overhead.
+pro: An index can reduce reads for the frequent customer_id filter.
+con: We lack an execution plan. An index also adds write overhead.
+judge: Inspect EXPLAIN ANALYZE on representative data before deciding.
 ```
 
-This minimal multi-agent debate system demonstrates how `langgraph` can be used to create sophisticated, multi-agent workflows. By orchestrating a debate between agents with different perspectives, we can generate more comprehensive and well-reasoned answers to complex questions.
+These are fixed responses for checking the graph. The repeated arguments are expected because the fixture ignores its prompt. This output demonstrates state accumulation and stopping behavior, not a measured improvement from debate.
 
-While this system is simple, it provides a solid foundation for more advanced applications. Future improvements could include:
+## Connect a Model
+{{< anchors ids="agent-prompts debater-1-analytical debater-2-philosophical judge" >}}
 
-*   **Tool Use:** Allowing agents to access external tools for fact-checking or data retrieval.
-*   **Dynamic Routing:** Implementing more complex logic to control the flow of the debate based on the agents' responses.
-*   **More Agents:** Adding more agents with different personas to further enrich the debate.
+The `complete(role, prompt)` boundary separates orchestration from generation. The graph does not need to know which provider produces the text.
 
-Multi-agent systems are a powerful tool for tackling complex problems, and the debate paradigm is a compelling way to leverage their potential.
+The included live adapter uses the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create). Install the client, choose a model available to your account, and run:
+
+```bash
+python -m pip install openai==3.66.0
+export DEBATE_MODEL=your_available_model_id
+# Set OPENAI_API_KEY in your environment.
+python debate.py --live
+```
+
+Live output will vary and incurs API costs. The adapter limits output tokens, sets a request timeout, and rejects incomplete responses. It asks the debaters to address the supplied evidence rather than invent facts to defend a persona.
+
+The program stops if a model call fails. For a production service, record that failed run and return a clear incomplete result. Repeating the entire debate after a transient error may duplicate work and cost; add retries deliberately at the appropriate boundary.
+
+## Why Bound the Rounds?
+
+More discussion does not necessarily create more information. Agents can repeat themselves, become more confident, or converge on the same mistake. Here `max_rounds` is checked before execution, and the graph has a recursion limit as a second guard against an unintended loop.
+
+If you change the graph, keep its recursion limit consistent with the maximum path length. Also set a total deadline and cost budget around the full request. A per-call timeout alone does not bound an arbitrarily long workflow.
+
+For larger transcripts, decide what context each participant actually needs. A summary can reduce input cost, but it can also remove the evidence behind an objection. Preserve the original transcript for inspection even if later rounds use a shorter working context.
+
+## Make the Judge Respond to Evidence, Not Agreement
+
+The same question can require different recommendations as evidence changes. Use this as a small evaluation design:
+
+| Supplied evidence | A defensible recommendation |
+|---|---|
+| No execution plan or representative timings | Request measurement before deciding |
+| Selective reads, measured latency reduction, acceptable write overhead | Consider the index, subject to the deployment constraints |
+| Mostly writes, low selectivity, no measured read benefit | Question the index and investigate alternatives |
+
+These are expected reasoning conditions, not results from a model benchmark. Test whether the verdict changes for the right reason. A judge that recommends the index in all three cases may be following the pro agent rather than the evidence.
+
+The script accepts a custom question, evidence, and round count:
+
+```bash
+python debate.py --rounds 1 \
+  --question "Should we add an index on orders.customer_id?" \
+  --evidence "No query plan or representative timing is available."
+```
+
+The fixture mode still returns its recorded text. Add `--live` after configuring the model to test evidence sensitivity. Compare one round with two rounds using the same tasks and evaluator. Record whether the extra discussion improved the decision enough to justify its cost.
+
+The [lab's tests](/downloads/agent-guides/test_lab.py) check the mechanical requirements separately: later speakers receive earlier arguments, the transcript is appended once, and the judge runs after the configured number of rounds. Those tests can pass even when the reasoning is poor. Keeping the two evaluations separate makes failures easier to diagnose.
+
+## How to Evaluate Whether Debate Helps
+
+Compare debate with a single-agent baseline on a held-out set of decisions. Give both versions the same evidence and report their execution budgets. A five-call workflow should not get credit for an unexplained advantage over a one-call baseline.
+
+Measure answer correctness where it is checkable, unsupported claims, missed constraints, latency, and total cost. Have a separate evaluator review the result. The debate judge is part of the system being tested, so its own confidence should not become the ground-truth label.
+
+For coding decisions, run relevant tests or measurements after the discussion. In this index example, an actual execution plan and representative timings are more useful than a third agent expressing agreement.
+
+Use the [agent evaluation harness](/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/) to organize that comparison. If a verdict proposes an action, pass it through a [validation loop](/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/) before execution. The graph produces a recommendation; the application still owns the decision to act.

@@ -1,39 +1,38 @@
-<div class="header">
-	<div>
-		{{ if .Site.Params.Avatar }}
-			<div class="avatar">
-				<a href="{{ .Site.BaseURL }}">
-					<img src="{{ .Site.Params.Avatar }}" alt="{{ .Site.Title }}" />
-				</a>
-			</div>
-		{{ end }}
-		<div>
-			<h1 class="site-title"><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
-			<div class="site-description">
-				{{- if isset .Site.Params "subtitle" -}}
-				<div>{{ .Site.Params.Subtitle | markdownify }}</div>
-				{{- end -}}
-				<nav class="nav social">
-					<ul class="flat">
-						{{- range $index, $key := .Site.Params.Social -}}
-							<li><a href="{{ $key.url }}" title="{{ $key.name }}"><i data-feather="{{ $key.icon }}"></i></a></li>
-						{{- end -}}
-
-						{{- if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") -}}
-									<span class="scheme-toggle"><a href="#" id="scheme-toggle"></a>
-						{{- end -}}
-					</ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			{{ range .Site.Menus.main }}
-			<li>
-				<a href="{{ .URL }}">{{ .Name }}</a>
-			</li>
-			{{ end }}
-		</ul>
-	</nav>
-</div>
+<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            {{ with .Site.Params.Avatar }}
+            <div class="avatar">
+                <a href="{{ $.Site.Home.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $.Site.Title }}" /></a>
+            </div>
+            {{ end }}
+            {{ if .IsPage }}<p class="site-title">{{ else }}<h1 class="site-title">{{ end }}
+                <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+            {{ if .IsPage }}</p>{{ else }}</h1>{{ end }}
+        </div>
+        {{ if or .Site.Params.Social (or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark")) }}
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                {{ range .Site.Params.Social }}
+                <li><a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}"><i data-feather="{{ .icon }}" aria-hidden="true"></i></a></li>
+                {{ end }}
+                {{ if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") }}
+                <li class="scheme-toggle"><a href="#" id="scheme-toggle" aria-label="Toggle color scheme"></a></li>
+                {{ end }}
+            </ul>
+        </nav>
+        {{ end }}
+    </div>
+    {{ with .Site.Params.subtitle }}
+    <div class="site-description">{{ . | markdownify }}</div>
+    {{ end }}
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            {{ range .Site.Menus.main }}
+            {{ $currentPath := strings.TrimSuffix "/" $.RelPermalink }}
+            {{ $menuPath := strings.TrimSuffix "/" (.URL | relURL) }}
+            <li><a href="{{ .URL }}"{{ if eq $currentPath $menuPath }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+            {{ end }}
+        </ul>
+    </nav>
+</header>

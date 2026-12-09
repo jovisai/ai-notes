@@ -15,12 +15,10 @@ document.addEventListener('keydown', function(e) {
 });
 </script> -->
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy {{ default 2024 .Date.Year}}  {{ with .Site.Copyright }} {{ . | safeHTML }} {{ end }} Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; {{ now.Year }} {{ with .Site.Copyright }}{{ . | safeHTML }}{{ else }}{{ .Site.Params.author.name | default .Site.Title }}{{ end }}</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer>
 
 {{- with .Site.Params.Social -}}
 <script>feather.replace()</script>
@@ -32,26 +30,85 @@ document.addEventListener('keydown', function(e) {
 	import mermaid from {{ $jsUrl }};
 
 	mermaid.initialize({
-		startOnLoad: true,
-		theme: 'default',
-		handDrawn: true
-	});
-
-	const applyTheme = () => {
-		const newTheme = 'default';
-		mermaid.initialize({
-			startOnLoad: true,
-			theme: newTheme,
-			handDrawn: true
-		});
-	};
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === 'scheme') {
-			applyTheme();
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
 		}
 	});
 
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+	// Render after the article font loads so label measurements stay accurate.
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
 </script>
 {{ end }}

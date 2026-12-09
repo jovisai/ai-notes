@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Thu, 23 Jul 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/tags/llms/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -56,11 +56,11 @@
 				<description>&lt;p&gt;One of the most exciting architectural innovations in recent years is the &lt;strong&gt;Mixture of Experts (MoE)&lt;/strong&gt;. It&amp;rsquo;s a key reason why models like Mistral&amp;rsquo;s Mixtral and (reportedly) OpenAI&amp;rsquo;s GPT-4 are so powerful.&lt;/p&gt;&#xA;&lt;p&gt;To really understand MoE, let’s go back to first principles.&#xA;Here’s a rewritten version of your article with a &lt;strong&gt;Flesch Reading Ease score above 70&lt;/strong&gt;. The language is simpler and more direct, while keeping the core ideas intact.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>AI Agent Communication Protocols MCP, ACP, A2A, and ANP</title>
+				<title>AI Agent Communication Protocols: MCP vs A2A, ACP and ANP</title>
 				<link>https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/</link>
 				<pubDate>Wed, 09 Jul 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/</guid>
-				<description>&lt;p&gt;As artificial intelligence becomes more sophisticated, we are moving from single AI models to complex systems of multiple AI agents working together. These multi-agent systems (MAS) have the potential to solve incredibly complex problems, but they face a fundamental challenge: how do the agents talk to each other?&lt;/p&gt;&#xA;&lt;p&gt;Just like humans need language to cooperate, AI agents need communication protocols. These protocols are the rules of the road for AI interaction, defining how agents can exchange information, request actions, and work together on tasks. This post explores four of the most promising agent communication protocols (ACPs) and what they mean for the future of AI.&lt;/p&gt;</description>
+				<description>&lt;p&gt;An AI agent needs a way to call tools. A system of agents also needs a way to hand work to another agent and understand the result. These are related requirements, but they involve different interfaces.&lt;/p&gt;&#xA;&lt;p&gt;MCP primarily connects AI applications to tools and context. A2A provides an interface for independent agents to exchange work. ANP explores open agent discovery and communication. IBM&amp;rsquo;s Agent Communication Protocol, ACP, is important historically, but it merged into A2A.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Small Language Models are the Future of Agentic AI</title>

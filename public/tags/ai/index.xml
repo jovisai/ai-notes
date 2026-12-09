@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Ai on AI Agent Engineering Notes</title>
+		<title>AI on AI Agent Engineering Notes</title>
 		<link>https://notes.muthu.co/tags/ai/</link>
-		<description>Recent content in Ai on AI Agent Engineering Notes</description>
+		<description>Recent content in AI on AI Agent Engineering Notes</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
 		
 		
 		
 		
-			<lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/tags/ai/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -39,7 +39,7 @@
 				<link>https://notes.muthu.co/2026/10/the-abstraction-layer-has-moved-up/</link>
 				<pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2026/10/the-abstraction-layer-has-moved-up/</guid>
-				<description>&lt;pre class=&#34;mermaid&#34;&gt;flowchart BT&#xA;    Hardware[&amp;#34;Hardware&amp;lt;br/&amp;gt;CPU, memory, network&amp;#34;]&#xA;    Runtime[&amp;#34;Runtime and operating system&amp;lt;br/&amp;gt;scheduling, processes, files&amp;#34;]&#xA;    Code[&amp;#34;Code and framework&amp;lt;br/&amp;gt;language, libraries, APIs&amp;#34;]&#xA;    System[&amp;#34;System design&amp;lt;br/&amp;gt;data, services, consistency, failure modes&amp;#34;]&#xA;    Direction[&amp;#34;Agent direction&amp;lt;br/&amp;gt;specification, constraints, verification&amp;#34;]&#xA;&#xA;    Hardware --&amp;gt; Runtime --&amp;gt; Code --&amp;gt; System --&amp;gt; Direction&#xA;  &lt;/pre&gt;&#xA;&#xA;&lt;p&gt;To become truly good at one layer of abstraction, you need to understand the layer beneath it.&lt;/p&gt;&#xA;&lt;p&gt;That idea shaped much of computer science education. In college, we studied operating systems, software architecture, assembly language, microprocessors, compiler design, and other subjects that seemed far removed from the applications most of us would eventually build.&lt;/p&gt;</description>
+				<description>&lt;pre class=&#34;mermaid&#34; tabindex=&#34;0&#34; role=&#34;region&#34; aria-label=&#34;Diagram. Scroll horizontally to view the full diagram.&#34;&gt;---&#xA;config:&#xA;  flowchart:&#xA;    wrappingWidth: 280&#xA;    minNodeWidth: 280&#xA;    rankSpacing: 24&#xA;    padding: 12&#xA;---&#xA;flowchart BT&#xA;    Hardware[&amp;#34;Hardware&amp;lt;br/&amp;gt;CPU, memory, network&amp;#34;]&#xA;    Runtime[&amp;#34;Runtime and operating system&amp;lt;br/&amp;gt;scheduling, processes, files&amp;#34;]&#xA;    Code[&amp;#34;Code and framework&amp;lt;br/&amp;gt;language, libraries, APIs&amp;#34;]&#xA;    System[&amp;#34;System design&amp;lt;br/&amp;gt;data, services, consistency, failure modes&amp;#34;]&#xA;    Direction[&amp;#34;Agent direction&amp;lt;br/&amp;gt;specification, constraints, verification&amp;#34;]&#xA;&#xA;    Hardware --&amp;gt; Runtime --&amp;gt; Code --&amp;gt; System --&amp;gt; Direction&#xA;  &lt;/pre&gt;&#xA;&#xA;&lt;p&gt;To become truly good at one layer of abstraction, you need to understand the layer beneath it.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>What Is the Risk of China Achieving Global AI Dominance?</title>
@@ -119,11 +119,11 @@
 				<description>&lt;p&gt;Standard RAG has a fundamental problem: chunks lose their context. When you split a document into pieces, each chunk becomes isolated. A sentence like &amp;ldquo;The company increased revenue by 15%&amp;rdquo; is meaningless without knowing which company, which year, and what the previous revenue was.&lt;/p&gt;&#xA;&lt;p&gt;Contextual RAG solves this by enriching each chunk with surrounding context before embedding. Anthropic&amp;rsquo;s research shows this technique can reduce retrieval failures by up to 67%.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>A Practical Guide to Evaluating Your AI Agents with DeepEval</title>
+				<title>Evaluate AI Agents with DeepEval: Tool Calls, Answers and CI</title>
 				<link>https://notes.muthu.co/2025/12/a-practical-guide-to-evaluating-your-ai-agents-with-deepeval/</link>
 				<pubDate>Mon, 29 Dec 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/12/a-practical-guide-to-evaluating-your-ai-agents-with-deepeval/</guid>
-				<description>&lt;p&gt;Building AI agents is one thing. Knowing if they actually work is another. Traditional software testing doesn&amp;rsquo;t apply—you can&amp;rsquo;t assert that an LLM response equals an exact string. You need metrics that capture semantic correctness, relevance, and faithfulness.&lt;/p&gt;&#xA;&lt;p&gt;DeepEval is an open-source framework specifically designed for evaluating LLM applications. It provides metrics for RAG pipelines, agentic workflows, and chatbots. In this article, we&amp;rsquo;ll walk through evaluating a real AI agent.&lt;/p&gt;</description>
+				<description>&lt;p&gt;An order-support agent can sound correct while looking up the wrong order. If you evaluate only its final sentence, you may miss the action that caused the mistake.&lt;/p&gt;&#xA;&lt;p&gt;DeepEval lets you evaluate answers and tool calls alongside ordinary Python assertions. I would keep exact business conditions as deterministic checks, then use model judges for qualities that need interpretation.&lt;/p&gt;&#xA;&lt;p&gt;This tutorial builds a small test suite around an order-status agent. The local tests need no API key. Optional DeepEval judge tests use a model you select explicitly.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Building an Agentic RAG Pipeline with LangGraph</title>
@@ -161,11 +161,11 @@
 				<description>&lt;p&gt;In the relentless pursuit of robust and secure software, developers have long relied on a combination of automated testing, manual quality assurance, and periodic security audits. But what if we could create a system that continuously and autonomously hardens software from the inside out? Inspired by military red team/blue team exercises and advancements in multi-agent AI, we can design a self-improving ecosystem where AI agents work adversarially to find and fix flaws before they ever reach production.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Building a Multi-Agent Debate System with LangGraph</title>
+				<title>Build a Multi-Agent Debate System with LangGraph and Python</title>
 				<link>https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/</link>
 				<pubDate>Wed, 22 Oct 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/</guid>
-				<description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. One interesting application of this paradigm is the concept of a &amp;ldquo;debate,&amp;rdquo; where different AI agents take on distinct personas to argue a topic from various viewpoints. This approach can help to uncover nuanced perspectives and lead to more robust and well-reasoned conclusions.&lt;/p&gt;&#xA;&lt;p&gt;In this article, we&amp;rsquo;ll explore a minimal multi-agent debate system built with Python and the powerful &lt;code&gt;langgraph&lt;/code&gt; library. This system orchestrates a debate between two AI agents, with a third agent acting as a judge to determine the most accurate answer. We&amp;rsquo;ll dive into the product requirements, the system architecture, and the implementation details.&lt;/p&gt;</description>
+				<description>&lt;p&gt;A multi-agent debate gives different agents a chance to challenge a proposed answer before a judge makes a recommendation. It can help expose missing assumptions, but agreement between agents is not proof that the answer is correct.&lt;/p&gt;&#xA;&lt;p&gt;The useful part is the workflow: each participant sees the evidence, responds to the previous arguments, and stops after a defined number of rounds. LangGraph gives us an explicit way to represent that state and control flow.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Systems That Search for New Algorithms Automatically</title>
@@ -210,11 +210,11 @@
 				<description>&lt;div style=&#34;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;&#34;&gt;&#xA;&#x9;&#x9;&#x9;&lt;iframe allow=&#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen&#34; loading=&#34;eager&#34; referrerpolicy=&#34;strict-origin-when-cross-origin&#34; src=&#34;https://www.youtube.com/embed/RNJCfif1dPY?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0&#34; style=&#34;position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;&#34; title=&#34;YouTube video&#34;&gt;&lt;/iframe&gt;&#xA;&#x9;&#x9;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;I watched Andrew Ng&amp;rsquo;s latest talk on AI startup strategy, and while I disagree with some of the hype, there are genuinely useful insights buried in the promotional language. Here&amp;rsquo;s what caught my attention. Ng isn&amp;rsquo;t chasing the latest transformer variant or arguing about AGI timelines. He&amp;rsquo;s focused on something much more important: how AI actually helps people build useful things faster.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>AI Agent Communication Protocols MCP, ACP, A2A, and ANP</title>
+				<title>AI Agent Communication Protocols: MCP vs A2A, ACP and ANP</title>
 				<link>https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/</link>
 				<pubDate>Wed, 09 Jul 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/</guid>
-				<description>&lt;p&gt;As artificial intelligence becomes more sophisticated, we are moving from single AI models to complex systems of multiple AI agents working together. These multi-agent systems (MAS) have the potential to solve incredibly complex problems, but they face a fundamental challenge: how do the agents talk to each other?&lt;/p&gt;&#xA;&lt;p&gt;Just like humans need language to cooperate, AI agents need communication protocols. These protocols are the rules of the road for AI interaction, defining how agents can exchange information, request actions, and work together on tasks. This post explores four of the most promising agent communication protocols (ACPs) and what they mean for the future of AI.&lt;/p&gt;</description>
+				<description>&lt;p&gt;An AI agent needs a way to call tools. A system of agents also needs a way to hand work to another agent and understand the result. These are related requirements, but they involve different interfaces.&lt;/p&gt;&#xA;&lt;p&gt;MCP primarily connects AI applications to tools and context. A2A provides an interface for independent agents to exchange work. ANP explores open agent discovery and communication. IBM&amp;rsquo;s Agent Communication Protocol, ACP, is important historically, but it merged into A2A.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Small Language Models are the Future of Agentic AI</title>

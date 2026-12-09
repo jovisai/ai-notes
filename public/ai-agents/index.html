@@ -10,7 +10,7 @@
 	<meta itemprop="name" content="AI Agents">
 	<meta itemprop="description" content="Practical guides to AI agents, agentic systems, and AI-native software engineering from Muthukrishnan.">
 	<meta itemprop="datePublished" content="2026-07-20T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-07-20T00:00:00+00:00"><meta property="og:url" content="https://notes.muthu.co/ai-agents/">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00"><meta property="og:url" content="https://notes.muthu.co/ai-agents/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
 	<meta property="og:title" content="AI Agents">
 	<meta property="og:description" content="Practical guides to AI agents, agentic systems, and AI-native software engineering from Muthukrishnan.">
@@ -23,9 +23,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -35,51 +35,64 @@
 
 <body>
 	<div class="container wrapper list">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <h1 class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </h1>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents" aria-current="page">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		
@@ -210,11 +223,11 @@
 					</div>
 					<div class="matter">
 						<h4 class="title small">
-							<a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">Agent Evaluation and Benchmarking for Measuring What Matters</a>
+							<a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example</a>
 						</h4>
 						<span class="description">
 							
-								Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy
+								Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set.
 							
 						</span>
 					</div>
@@ -248,11 +261,11 @@
 					</div>
 					<div class="matter">
 						<h4 class="title small">
-							<a href="/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/">Knowledge Distillation Teaching Smaller Agents From Larger Ones</a>
+							<a href="/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/">Knowledge Distillation for AI Agents: Train a Smaller Tool Router</a>
 						</h4>
 						<span class="description">
 							
-								Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability
+								Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.
 							
 						</span>
 					</div>
@@ -286,11 +299,11 @@
 					</div>
 					<div class="matter">
 						<h4 class="title small">
-							<a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">Verification and Validation Loops for Agent Reliability Through Runtime Checks</a>
+							<a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">AI Agent Verification Loops: Validate, Retry and Recover</a>
 						</h4>
 						<span class="description">
 							
-								Learn how modern AI agents use verification and validation loops to ensure output quality, catch errors at runtime, and build reliable production systems.
+								Build a bounded generate-validate-retry loop in Python. Check schemas and business rules, return useful feedback, and stop before invalid actions execute.
 							
 						</span>
 					</div>
@@ -381,14 +394,11 @@
 					</div>
 					<div class="matter">
 						<h4 class="title small">
-							<a href="/2025/10/monte-carlo-tree-search-from-games-to-llms/">Monte Carlo Tree Search from Games to LLMs</a>
+							<a href="/2025/10/monte-carlo-tree-search-from-games-to-llms/">Monte Carlo Tree Search Explained: UCT, Python and LLM Planning</a>
 						</h4>
 						<span class="description">
 							
-								
-## Concept Introduction
-
-**Monte Carlo Tree Search (MCTS)** is a heuristic search algorithm for finding optimal decisio...
+								Understand the four MCTS steps, work through a UCT calculation, and run a complete Python example before applying tree search to LLM agents.
 							
 						</span>
 					</div>
@@ -494,12 +504,10 @@ AI agents require structured memory to operate effectively across turns and sess
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2026   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 </body>
 

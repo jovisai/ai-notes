@@ -10,15 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Tue, 07 Oct 2025 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/tags/planning/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Monte Carlo Tree Search from Games to LLMs</title>
+				<title>Monte Carlo Tree Search Explained: UCT, Python and LLM Planning</title>
 				<link>https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/</link>
 				<pubDate>Tue, 07 Oct 2025 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/</guid>
-				<description>&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Monte Carlo Tree Search (MCTS)&lt;/strong&gt; is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search tree incrementally, guided by the results of random simulations (the &amp;ldquo;Monte Carlo&amp;rdquo; part), balancing exploration of new paths against exploitation of paths that have proven successful.&lt;/p&gt;&#xA;&lt;p&gt;Unlike minimax, MCTS does not require a handcrafted evaluation function for game states. Instead, it estimates state values by sampling the outcomes of many simulated playthroughs. This makes it applicable to games like Go with astronomical branching factors, and more recently to reasoning problems in LLMs.&lt;/p&gt;</description>
+				<description>&lt;p&gt;Monte Carlo Tree Search (MCTS) is a way to choose an action when exploring every possible future is too expensive. It builds a search tree gradually, tries possible continuations, and spends more of its search budget on paths that look promising.&lt;/p&gt;&#xA;&lt;p&gt;For an AI agent, a node might represent a partial plan and an edge might represent the next tool call. Before connecting it to an LLM, it helps to understand the search loop in an environment where you can calculate the reward yourself.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

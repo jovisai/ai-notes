@@ -1,14 +1,17 @@
 ---
-title: "The Complete Guide to Git Worktrees with Claude Code"
+title: "Claude Code Worktrees: Parallel Sessions, Setup and Troubleshooting"
 date: 2026-02-02
-lastmod: 2026-10-25
-description: "Run parallel Claude Code sessions with Git worktrees. Start in 60 seconds, set up each environment, review and merge changes, and fix common errors."
+lastmod: 2026-12-09
+url: "/2026/02/the-complete-guide-to-git-worktrees-with-claude-code/"
+description: "Use Claude Code worktrees to run parallel tasks. Start with --worktree, choose a base branch, set up dependencies, resume sessions, and merge changes."
 articleTools: true
 ---
 
 ## Start in 60 Seconds {#1-introduction}
 {{< anchors ids="the-problem-context-switching-kills-productivity the-solution-git-worktrees step-1-create-worktrees-for-each-task step-3-open-multiple-terminal-panes running-claude-in-a-worktree" >}}
 Git worktrees give each Claude Code session its own working directory and branch. You can build a feature and fix a bug in parallel without stashing one task to start another.
+
+The useful boundary is one task per checkout. I would start with two independent tasks, give each clear acceptance criteria, and review the combined result before increasing concurrency. More terminals help only when the work can be separated and the results can still be reviewed.
 
 From an existing Git repository, open two terminals at the repository root:
 
@@ -27,6 +30,17 @@ Check availability with `claude --help`. If your installation lacks `--worktree`
 ## On This Page {#table-of-contents}
 
 [How isolation works](#2-understanding-git-worktrees) · [Complete workflow](#5-parallel-development-workflow) · [Manual setup](#4-basic-setup-and-commands) · [Troubleshooting](#10-troubleshooting) · [Advanced recipes](#8-advanced-techniques) · [Command reference](#quick-reference-card)
+
+## Choose the Workflow You Need
+
+| Situation | Start here |
+|---|---|
+| Two independent tasks from the project base | Use a named `claude --worktree` session for each |
+| A task that needs your current commits | Check the base configuration before creating the worktree |
+| A specific existing branch or custom path | Use [manual Git setup](#4-basic-setup-and-commands) |
+| A shared database migration or dependent change | Plan the integration before running both tasks |
+
+For native worktrees, the default base is the repository's default branch, with documented fallbacks. To start from local `HEAD`, configure `worktree.baseRef` as `"head"` in Claude settings. This does not copy uncommitted edits. For a specific branch, use the manual commands below. [Base branch behavior](https://code.claude.com/docs/en/worktrees#choose-the-base-branch)
 
 ## How Worktree Isolation Works {#2-understanding-git-worktrees}
 {{< anchors ids="what-is-a-git-worktree architecture key-properties 3-why-worktrees--claude-code the-context-preservation-problem benefits-of-worktree--claude-combination the-developers-role-shift" >}}
@@ -78,7 +92,7 @@ Use your normal PR review and merge process. Worktrees do not merge branches aut
 
 #### Cleanup {#post-merge-cleanup}
 {{< anchors ids="step-7-cleanup removing-worktrees" >}}
-When leaving an interactive `--worktree` session, read Claude's keep/remove prompt. Keep the worktree if you need to return to it. Non-interactive `-p` runs do not perform that exit cleanup. [Cleanup behavior](https://code.claude.com/docs/en/worktrees#clean-up-worktrees)
+When leaving a named interactive `--worktree` session, read Claude's keep/remove prompt. Unnamed clean worktrees may be removed automatically. Gitignored files do not count as saved work; copy out anything you need. Non-interactive `-p` runs do not perform that exit cleanup. [Cleanup behavior](https://code.claude.com/docs/en/worktrees#clean-up-worktrees)
 
 For manual cleanup, exit the session and return to the main checkout. After the branch's work is preserved, check its status and remove its directory:
 
@@ -270,7 +284,77 @@ Worktrees separate working files; containers can additionally separate processes
 
 ### Resume a Session {#session-management}
 
-Use `/resume` inside Claude or `claude --resume` from the repository. Choose the intended task session; returning to a branch alone does not restore a conversation. For session selection flags, see the [CLI reference](https://code.claude.com/docs/en/cli-reference).
+For a kept native worktree, run this from the main checkout with the session ID printed on exit:
+
+```bash
+claude --worktree feature-auth --resume <session-id>
+```
+
+Returning to a branch alone does not restore a conversation. If the directory was deleted, restoring the conversation does not restore its files. Check the reported working directory before continuing. [Resume behavior](https://code.claude.com/docs/en/worktrees#resume-a-worktree-session)
+
+## Try Parallel Work on a Project You Can Check
+
+The [agent reliability lab](/downloads/agent-reliability-lab.zip) gives you a small project with a working baseline and failure tests. Extract it, enter the lab directory, and create a local repository:
+
+```bash
+git init -b main
+git add .
+git commit -m "Add agent reliability lab baseline"
+git worktree add -b experiment/refund-tests ../lab-refunds main
+git worktree add -b experiment/router-tests ../lab-router main
+```
+
+This assumes your Git identity is configured. Install the lab's requirements in a separate environment in each checkout. Then give the sessions independent tasks with explicit file ownership:
+
+**Refund session, in `../lab-refunds`:**
+
+```text
+Read refund_ledger.py and test_lab.py. Own only test_refund_concurrency.py.
+Add a test that submits the same idempotency key concurrently and proves
+both callers receive one refund ID, with exactly one stored ledger entry.
+Keep the service implementation unchanged. Run the new test and existing
+lab tests, and report what the test establishes and what it cannot establish.
+```
+
+**Router session, in `../lab-router`:**
+
+```text
+Read distill_router.py and routing_experiment.py. Own only test_router_scope.py.
+Add tests that verify the stress-case set includes unsupported requests
+and that accepted + escalated equals the case count at every threshold.
+Do not assert that increasing the threshold guarantees correctness.
+Keep the training data and model unchanged. Run the tests and explain the result.
+```
+
+Review and commit the changes inside each worktree. Then return to the main checkout and integrate the reviewed branches:
+
+```bash
+git merge --no-ff experiment/refund-tests
+git merge --no-ff experiment/router-tests
+python -m pytest test_lab.py test_refund_concurrency.py test_router_scope.py -q
+```
+
+The tasks use separate files, so the expected conflict surface is small. The final command checks the combined result rather than assuming two passing branches must work together. If a session changes files outside its scope, inspect that diff before integration.
+
+You now have a concrete way to compare an agent workflow: the task, allowed files, expected tests, and integration result are all visible. That is a better starting point than judging parallel work by how many sessions were running.
+
+## Common Questions
+
+### Can two Claude Code sessions use the same branch?
+
+Git normally prevents one branch from being checked out in multiple worktrees. Give independent tasks their own branches, then integrate the reviewed commits. Sharing a branch removes much of the separation you wanted from worktrees.
+
+### Does a worktree include my uncommitted changes?
+
+A new worktree checks out a commit. Staged and unstaged edits in the main directory do not arrive automatically. Commit the prerequisite work, pass the needed context explicitly, or complete the dependency before starting the second task.
+
+### Will worktrees prevent merge conflicts?
+
+They separate edits while tasks run. Two branches can still change the same code or introduce incompatible behavior. Keep task ownership clear and test the integrated result.
+
+### How should I verify an agent's changes?
+
+Review the diff, run the relevant tests, and check the intended behavior in the combined branch. For repeatable agent workflows, keep a small set of representative tasks and compare results with the [agent evaluation harness](/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/).
 
 ## Video Walkthrough
 

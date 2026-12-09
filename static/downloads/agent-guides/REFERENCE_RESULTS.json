@@ -1,0 +1,73 @@
+{
+  "mode": "offline fixtures; no provider calls",
+  "tests": {
+    "tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results": {
+    "compare_runs.py": {
+      "distinct_tasks": 3,
+      "task_weighted_delta_pp": 33.3,
+      "bootstrap_95_interval_pp": [
+        0,
+        100
+      ],
+      "task_regressions": 0,
+      "interpretation": "Descriptive only; assess task coverage and critical failures separately"
+    },
+    "mcts_audit.py": [
+      {
+        "action": 1,
+        "random_rollout_success": "1/9",
+        "winning_continuations": 1,
+        "search_visits": 48,
+        "search_mean_reward": 0.542,
+        "chosen": false
+      },
+      {
+        "action": 2,
+        "random_rollout_success": "2/9",
+        "winning_continuations": 2,
+        "search_visits": 532,
+        "search_mean_reward": 0.917,
+        "chosen": true
+      },
+      {
+        "action": 3,
+        "random_rollout_success": "3/9",
+        "winning_continuations": 3,
+        "search_visits": 420,
+        "search_mean_reward": 0.895,
+        "chosen": false
+      }
+    ],
+    "routing_experiment.py": [
+      {
+        "threshold": 0.5,
+        "cases": 12,
+        "accepted": 12,
+        "correct_accepted": 7,
+        "wrong_accepted": 5,
+        "escalated": 0
+      },
+      {
+        "threshold": 0.7,
+        "cases": 12,
+        "accepted": 5,
+        "correct_accepted": 4,
+        "wrong_accepted": 1,
+        "escalated": 7
+      },
+      {
+        "threshold": 0.9,
+        "cases": 12,
+        "accepted": 0,
+        "correct_accepted": 0,
+        "wrong_accepted": 0,
+        "escalated": 12
+      }
+    ]
+  }
+}

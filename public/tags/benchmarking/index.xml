@@ -10,15 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Thu, 19 Feb 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://notes.muthu.co/tags/benchmarking/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Agent Evaluation and Benchmarking for Measuring What Matters</title>
+				<title>How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example</title>
 				<link>https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/</link>
 				<pubDate>Thu, 19 Feb 2026 00:00:00 +0000</pubDate>
 				<guid>https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/</guid>
-				<description>&lt;p&gt;Agent evaluation is one of the hardest unsolved problems in the field and one of the most important. Without rigorous evaluation, you&amp;rsquo;re flying blind. This article covers the principles, metrics, benchmarks, and practical frameworks for measuring agent performance systematically.&lt;/p&gt;&#xA;&lt;h2 id=&#34;concept-introduction&#34;&gt;Concept Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Agent evaluation differs from a traditional ML benchmark because agents are not graded on a single right answer. They perform multi-step tasks, use tools, make judgment calls, and recover from mistakes. You need a richer framework: not just &amp;ldquo;did you get the right answer?&amp;rdquo; but &amp;ldquo;did you take reasonable steps, use resources efficiently, and handle surprises gracefully?&amp;rdquo;&lt;/p&gt;</description>
+				<description>&lt;p&gt;An agent can give the right answer after calling the wrong tool. It can complete a task while spending more than the task is worth. It can pass your demo and fail when the same request arrives with a missing field.&lt;/p&gt;&#xA;&lt;p&gt;Agent evaluation needs to cover the outcome, the actions taken, and the resources used. I would start with a small set of tasks where you can check all three. You can add more sophisticated scoring once this basic loop works.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Why MMLU Matters and What Massive Multitask Language Understanding Really Tests</title>

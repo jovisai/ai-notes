@@ -6,6 +6,14 @@ tags: ["AI", "Coding Agents", "Software Engineering", "System Design", "Architec
 ---
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 280
+    minNodeWidth: 280
+    rankSpacing: 24
+    padding: 12
+---
 flowchart BT
     Hardware["Hardware<br/>CPU, memory, network"]
     Runtime["Runtime and operating system<br/>scheduling, processes, files"]

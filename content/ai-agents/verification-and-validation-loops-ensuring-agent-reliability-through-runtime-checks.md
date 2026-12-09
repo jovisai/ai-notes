@@ -1,348 +1,223 @@
 ---
-title: "Verification and Validation Loops for Agent Reliability Through Runtime Checks"
+title: "AI Agent Verification Loops: Validate, Retry and Recover"
 date: 2025-11-14
-math: true
-draft: false
+lastmod: 2026-12-09
+url: "/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/"
+description: "Build a bounded generate-validate-retry loop in Python. Check schemas and business rules, return useful feedback, and stop before invalid actions execute."
 tags: ["ai-agents", "verification", "validation", "reliability", "quality-assurance", "self-correction"]
-description: "Learn how modern AI agents use verification and validation loops to ensure output quality, catch errors at runtime, and build reliable production systems."
+draft: false
 ---
 
-When an AI agent writes code, queries a database, or makes a critical decision, how do you know it got it right? Unlike traditional software where logic is deterministic, AI agents introduce probabilistic behavior that can fail in subtle ways. **Verification and Validation (V&V) loops** are the safety net that catches these failures before they cause harm.
+An agent proposing a refund needs more than valid JSON. The order must exist, the amount must fit the amount paid, and the refund must be allowed. Asking the model to “double-check” does not enforce any of those rules.
 
-## Concept Introduction
+A verification loop puts explicit checks between generation and execution. When a check fails, the agent receives useful feedback and gets a limited chance to correct its proposal. When the failure cannot be corrected, the workflow stops or asks for help.
 
-V&V loops are architectural patterns where agents:
-1. **Generate** an output (code, text, decision, action)
-2. **Verify** syntactic correctness (does it parse? follow format rules?)
-3. **Validate** semantic correctness (does it solve the right problem? meet constraints?)
-4. **Correct** or **retry** if checks fail
+This guide builds that loop in Python using a refund proposal. It runs without a model API so you can see exactly which checks reject the first attempt and accept the second.
 
-This creates a feedback loop where the agent acts as its own quality assurance system, improving reliability in production environments.
+In this guide: [Proposal validator](#a-runnable-refund-proposal-validator), [Transactional execution](#close-the-gap-between-a-valid-proposal-and-a-correct-write), [Generated code](#validating-generated-code).
 
-## Algorithms & Math
+## What Should the Loop Check?
+{{< anchors ids="concept-introduction hierarchical-vv from-software-engineering-design-by-contract" >}}
 
-### Basic V&V Loop Algorithm
+I find it useful to separate structural verification from task validation, while keeping both in the execution path.
 
-```python
-def vv_loop(task, max_retries=3):
-    """
-    Execute task with verification and validation
-    """
-    for attempt in range(max_retries):
-        # Generate
-        output = agent.generate(task)
+| Layer | Example question | Check |
+|---|---|---|
+| Structure | Is this a JSON object with the required fields? | Parser and schema validation |
+| Types and bounds | Is the amount a positive integer in cents? | Deterministic constraints |
+| Task consistency | Does the order ID match the requested order? | Compare with trusted task state |
+| Business policy | Is this order eligible for a refund? | Policy service or application rule |
+| Execution result | Did the intended refund actually happen once? | Read back authoritative state |
 
-        # Verify (syntactic checks)
-        if not verify(output):
-            feedback = get_verification_errors(output)
-            task = enhance_with_feedback(task, feedback)
-            continue
+Run cheap checks first. A malformed object does not need an expensive semantic judge. A model's explanation should not override a failed amount or eligibility check.
 
-        # Validate (semantic checks)
-        if not validate(output, task.constraints):
-            feedback = get_validation_errors(output, task)
-            task = enhance_with_feedback(task, feedback)
-            continue
-
-        # Success
-        return output
-
-    # All retries exhausted
-    raise ValidationError("Failed to produce valid output")
-```
-
-### Probabilistic Formulation
-
-Let $G$ be the generation function, $V$ the verification function, and $C$ the correction function. The probability of success after $n$ attempts is:
-
-$$P(\text{success})_n = 1 - \prod_{i=1}^{n} (1 - P(V(G(C^{i-1}(prompt)))))$$
-
-Where $C^{i-1}$ represents $i-1$ correction iterations. Each retry with feedback typically increases success probability.
-
-### Multi-Validator Ensemble
-
-For critical applications, use multiple validators:
-
-```python
-def ensemble_validation(output, validators):
-    """
-    Require majority agreement among validators
-    """
-    votes = [v(output) for v in validators]
-    confidence = sum(votes) / len(votes)
-
-    return {
-        'valid': confidence >= 0.5,
-        'confidence': confidence,
-        'disagreements': [i for i, v in enumerate(votes) if not v]
-    }
-```
-
-## Design Patterns & Architectures
-
-### Generate-Verify-Correct (GVC)
+## Generate, Validate, Retry
+{{< anchors ids="algorithms--math basic-vv-loop-algorithm design-patterns--architectures generate-verify-correct-gvc integration-with-agent-architecture integration-with-langgraph from-control-theory-closed-loop-control" >}}
 
 ```mermaid
-graph LR
-    A[Task] --> B[Generate]
-    B --> C{Verify}
-    C -->|Pass| D[Execute]
-    C -->|Fail| E[Analyze Error]
-    E --> F[Generate with Feedback]
-    F --> C
+flowchart LR
+    A[Task and trusted state] --> B[Generate proposal]
+    B --> C{Checks pass?}
+    C -->|Yes| D[Authorized execution]
+    C -->|No| E{Correctable and within budget?}
+    E -->|Yes| F[Return specific feedback]
+    F --> B
+    E -->|No| G[Stop or escalate]
+    D --> H[Check resulting state]
 ```
 
-**Use when:** Output has clear correctness criteria (code, structured data)
+Keep the original task and trusted state stable across attempts. Feedback can explain a failed constraint; it should not let the model rewrite that constraint until its answer passes.
 
-### Dual-Agent Validator
+## A Runnable Refund Proposal Validator
+{{< anchors ids="practical-application" >}}
+
+Save this as `validate_agent.py`, or [download it](/downloads/agent-guides/validate_agent.py). It needs Python 3.11 or later and no extra packages.
+
+The order was paid for with 4,900 cents. The first proposal asks for 9,000 cents and fails. The second asks for 4,900 cents and passes. No money moves in this example.
+
+```bash
+python validate_agent.py
+```
+```python
+"""Validate a proposed refund before executing anything. No dependencies."""
+import json
+
+
+class ValidationFailure(Exception):
+    pass
+
+
+def validate(raw, order):
+    try:
+        action = json.loads(raw)
+    except json.JSONDecodeError:
+        return None, ["Return valid JSON without markdown fences"]
+    if not isinstance(action, dict):
+        return None, ["Return a JSON object"]
+    if set(action) != {"order_id", "amount_cents"}:
+        return None, ["Provide only order_id and amount_cents"]
+    errors = []
+    if action["order_id"] != order["id"]:
+        errors.append("order_id must match the requested order")
+    amount = action["amount_cents"]
+    if type(amount) is not int or not 0 < amount <= order["paid_cents"]:
+        errors.append("amount_cents must be an integer from 1 to the paid amount")
+    if not order["eligible"]:
+        errors.append("order is not eligible for a refund")
+    return action, errors
+
+
+def propose_refund(generate, order, max_attempts=3):
+    if not 1 <= max_attempts <= 5:
+        raise ValueError("max_attempts must be between 1 and 5")
+    feedback, trace = [], []
+    for attempt in range(1, max_attempts + 1):
+        raw = generate(order, feedback)
+        action, errors = validate(raw, order)
+        trace.append({"attempt": attempt, "output": raw, "errors": errors})
+        if not errors:
+            return action, trace
+        # This condition cannot be fixed by asking the model again.
+        if not order["eligible"]:
+            raise ValidationFailure("Policy rejected this refund")
+        feedback = errors
+    raise ValidationFailure(f"No valid proposal after {max_attempts} attempts")
+
+
+if __name__ == "__main__":
+    responses = iter([
+        '{"order_id": "A1", "amount_cents": 9000}',
+        '{"order_id": "A1", "amount_cents": 4900}',
+    ])
+    order = {"id": "A1", "paid_cents": 4900, "eligible": True}
+    action, trace = propose_refund(lambda order, feedback: next(responses), order)
+    for row in trace:
+        print(f"attempt={row['attempt']} errors={row['errors']}")
+    print("validated_proposal=" + json.dumps(action, sort_keys=True))
+```
+
+The output is:
+
+```text
+attempt=1 errors=['amount_cents must be an integer from 1 to the paid amount']
+attempt=2 errors=[]
+validated_proposal={"amount_cents": 4900, "order_id": "A1"}
+```
+
+The integer check deliberately rejects booleans as amounts. In Python, `bool` is a subclass of `int`, so a broad integer check can accidentally accept `true` as one cent. This is the kind of small implementation detail that a prompt cannot reliably enforce.
+
+To connect a real model, replace the fixture callback with `generate(order, feedback)`. Return the model's raw response string and let the same validator decide whether it passes. Use request timeouts in that adapter, and keep the number of attempts bounded.
+
+## What to Retry and What to Stop
+
+Malformed output or an amount outside the allowed range may be correctable. An ineligible order will not become eligible because the model tries again. The example stops immediately on that policy failure.
+
+Other conditions need their own handling:
+
+- **Missing information:** ask the user or retrieve the required state.
+- **Denied permission:** stop or use the application's approval path.
+- **Temporary tool failure:** retry within a time and attempt budget.
+- **Ambiguous execution outcome:** check authoritative state before retrying a write.
+
+Do not put every failure into one generic retry branch. A model retry, a network retry, and a retry of a business action have different consequences.
+
+If you execute an accepted refund, use a stable idempotency key for the intended business operation. Recheck current eligibility and remaining refundable amount in the execution service, ideally within the same transaction or concurrency control boundary. Another process may have changed the order after the proposal was validated.
+
+## Close the Gap Between a Valid Proposal and a Correct Write
+
+Two proposals can each pass the 4,900-cent limit and still over-refund the order if they execute together. Validation against a snapshot does not protect the final write.
+
+The companion [refund ledger](/downloads/agent-guides/refund_ledger.py) uses SQLite to demonstrate that boundary. It checks eligibility and the remaining refundable balance inside the same transaction that records the refund. It also stores a receipt against an idempotency key scoped to the tenant.
 
 ```mermaid
-graph LR
-    A[Task] --> B[Generator Agent]
-    B --> C[Validator Agent]
-    C -->|Accept| D[Execute]
-    C -->|Reject| E[Feedback to Generator]
-    E --> B
+sequenceDiagram
+    accTitle: Record a refund once and replay its receipt on retry
+    accDescr: The refund service commits a refund in the database. Its response is lost. The agent retries with the same operation key and receives the stored receipt without another refund.
+    autonumber
+    participant A as Agent
+    participant L as Refund service
+    participant D as Database
+
+    rect rgb(246, 249, 247)
+        Note over A,D: Record the refund once
+        A->>+L: Refund A1<br/>3,000 cents, key K
+        L->>+D: Check balance and store refund<br/>Commit receipt K atomically
+        D-->>-L: Committed receipt K
+        L--x-A: Response lost
+    end
+
+    rect rgb(250, 248, 243)
+        Note over A,D: Replay the receipt on retry
+        A->>+L: Retry with the same payload<br/>and the same key K
+        L->>+D: Read existing receipt K
+        D-->>-L: Original receipt K
+        L-->>-A: Return receipt<br/>No second refund
+    end
 ```
 
-**Use when:** Validation requires complex reasoning (security review, logic checking)
+From the extracted [lab](/downloads/agent-reliability-lab.zip), run:
 
-### Hierarchical V&V
-
-```python
-class HierarchicalVV:
-    def __init__(self):
-        self.checks = [
-            ('syntax', fast_syntax_check),
-            ('type', type_checker),
-            ('logic', expensive_formal_verification),
-            ('security', security_scan)
-        ]
-
-    def validate(self, output):
-        """Run checks in order of cost/speed"""
-        for name, check in self.checks:
-            if not check(output):
-                return False, f"Failed {name} check"
-        return True, "All checks passed"
+```bash
+python refund_ledger.py
+python -m pytest test_lab.py -q
 ```
 
-**Use when:** Some checks are expensive. Fail fast on cheap checks first.
+The ledger demonstration prints:
 
-### Integration with Agent Architecture
-
-V&V loops fit into the Planner-Executor-Memory pattern:
-
-```
-Planner → Executor → [V&V Loop] → Memory
-                ↑_________|
+```text
+first_request: 3000 cents
+retry_same_receipt: True
+second_refund: amount exceeds remaining refundable balance
+total_refunded: 3000 cents
 ```
 
-The V&V loop gates entry to execution and memory storage, preventing bad outputs from propagating.
+The tests also send two distinct 3,000-cent requests concurrently. One succeeds and one is rejected. Reusing a key with a different amount is rejected too. A key identifies an intended operation; it is not permission to change that operation's meaning.
 
-## Practical Application
+This is a local ledger, not an external payment integration. A database transaction cannot make a remote provider call atomic. For a real payment system, you need a provider idempotency contract and a recovery design, such as an outbox and reconciliation of uncertain outcomes. The [Python SQLite documentation](https://docs.python.org/3/library/sqlite3.html) explains the transaction API used by this example.
 
-### Code Validation Example
+## Validating Generated Code
+{{< anchors ids="code-validation-example" >}}
 
-```python
-import ast
-import subprocess
-from typing import Tuple
+The same pattern applies to coding agents, but the checks change. Parse the code, run format and type checks where useful, and execute task-specific tests in a suitable isolated environment.
 
-class CodeValidator:
-    def __init__(self, llm):
-        self.llm = llm
+Running `python -c generated_code` in a child process is not a security sandbox. A timeout bounds runtime; it does not remove file or network access. Choose an execution environment with the permissions, resource limits, and reset behavior your application requires.
 
-    def generate_code(self, task: str, max_retries: int = 3) -> str:
-        """Generate Python code with V&V loop"""
-        prompt = task
+A test suite can check behavior more directly than asking a judge whether the code looks correct. A judge can still help identify missing cases or explain failures, but its approval does not substitute for execution evidence.
 
-        for attempt in range(max_retries):
-            # Generate
-            code = self.llm.generate(prompt)
+## Why a Second Agent Is Not Enough
+{{< anchors ids="probabilistic-formulation multi-validator-ensemble dual-agent-validator open-problems" >}}
 
-            # Verify: Syntax check
-            syntax_valid, syntax_error = self._verify_syntax(code)
-            if not syntax_valid:
-                prompt = f"{task}\n\nPrevious attempt had syntax error:\n{syntax_error}\n\nPlease fix."
-                continue
+A separate validator agent can review open-ended qualities, such as whether a response addresses the user's request. It can also repeat the generator's assumptions or miss the same error.
 
-            # Verify: Runs without error
-            runtime_valid, runtime_error = self._verify_runtime(code)
-            if not runtime_valid:
-                prompt = f"{task}\n\nPrevious code raised error:\n{runtime_error}\n\nPlease fix."
-                continue
+Use a narrow rubric and supply the evidence needed to apply it. Keep deterministic policy checks as hard gates. A majority vote among validators should not authorize an action that fails a business rule.
 
-            # Validate: Meets requirements
-            semantic_valid, semantic_feedback = self._validate_semantics(code, task)
-            if not semantic_valid:
-                prompt = f"{task}\n\nCode runs but: {semantic_feedback}\n\nPlease revise."
-                continue
+Retries are also correlated. If the task is ambiguous or the underlying tool result is wrong, repeated generation may reproduce the same failure. The familiar formula `1 - (1 - p)^n` assumes independent attempts with the same success probability. Do not use it to promise reliability for a feedback-driven agent loop without evidence that those assumptions fit.
 
-            return code
+## Measure the Loop Itself
+{{< anchors ids="latest-developments--research recent-research-2023-2025 cross-disciplinary-insight from-biology-immune-system" >}}
 
-        raise ValueError(f"Failed to generate valid code after {max_retries} attempts")
+Record the task ID, proposal, failed checks, feedback, attempt count, and final outcome. Redact sensitive fields before retaining traces. Inspect whether the agent corrects the reported problem or just changes wording.
 
-    def _verify_syntax(self, code: str) -> Tuple[bool, str]:
-        """Check if code is syntactically valid Python"""
-        try:
-            ast.parse(code)
-            return True, ""
-        except SyntaxError as e:
-            return False, str(e)
+Track first-attempt success, success after correction, exhausted retries, latency, and cost. Include cases where a valid-looking proposal should be rejected. If a loop reduces visible errors by silently abandoning difficult tasks, the evaluation needs to show that too.
 
-    def _verify_runtime(self, code: str) -> Tuple[bool, str]:
-        """Execute code in sandbox and catch errors"""
-        try:
-            result = subprocess.run(
-                ['python', '-c', code],
-                capture_output=True,
-                text=True,
-                timeout=5
-            )
-            if result.returncode != 0:
-                return False, result.stderr
-            return True, ""
-        except subprocess.TimeoutExpired:
-            return False, "Code execution timed out"
-
-    def _validate_semantics(self, code: str, task: str) -> Tuple[bool, str]:
-        """Use LLM to check if code solves the task"""
-        validation_prompt = f"""
-        Task: {task}
-
-        Generated code:
-        ```python
-        {code}
-        ```
-
-        Does this code correctly solve the task?
-        Answer with YES or NO, followed by explanation.
-        """
-
-        response = self.llm.generate(validation_prompt)
-        valid = response.strip().upper().startswith('YES')
-        feedback = response.split('\n', 1)[1] if '\n' in response else ""
-
-        return valid, feedback
-
-# Usage with LangChain
-from langchain.chat_models import ChatOpenAI
-
-validator = CodeValidator(ChatOpenAI(model="gpt-4", temperature=0))
-
-task = "Write a function that finds the longest palindromic substring"
-code = validator.generate_code(task)
-print(code)
-```
-
-### Integration with LangGraph
-
-```python
-from langgraph.graph import StateGraph, END
-
-def create_vv_agent():
-    workflow = StateGraph()
-
-    # Nodes
-    workflow.add_node("generate", generate_output)
-    workflow.add_node("verify", verify_output)
-    workflow.add_node("validate", validate_output)
-    workflow.add_node("correct", apply_corrections)
-
-    # Edges
-    workflow.set_entry_point("generate")
-    workflow.add_edge("generate", "verify")
-
-    # Conditional edges
-    workflow.add_conditional_edges(
-        "verify",
-        should_retry,
-        {
-            "pass": "validate",
-            "fail": "correct"
-        }
-    )
-
-    workflow.add_conditional_edges(
-        "validate",
-        should_retry,
-        {
-            "pass": END,
-            "fail": "correct"
-        }
-    )
-
-    workflow.add_edge("correct", "generate")
-
-    return workflow.compile()
-```
-
-## Latest Developments & Research
-
-### Recent Research (2023-2025)
-
-**Self-Debugging (Chen et al., 2023)**
-- Paper: "Teaching Large Language Models to Self-Debug"
-- Finding: GPT-4 improved code correctness from 48% to 68% with simple self-debugging loops
-- Key insight: Explicit error messages enable better self-correction than general prompts
-
-**Constitutional AI for Validation (Anthropic, 2024)**
-- Using structured critiques as validators
-- Reduces harmful outputs by 75% compared to base models
-- Combines rule-based and LLM-based validation
-
-**Formal Verification Integration (2024)**
-- Tools like Dafny and Coq integrated with LLM agents
-- Mathematically proven correctness for critical code paths
-- Hybrid approach: LLM generates, theorem prover verifies
-
-**Benchmarks**
-- **HumanEval+**: Extended code benchmark with validation tests (2023)
-- **AgentBench**: Multi-task agent benchmark with correctness metrics (2024)
-- Agents with V&V loops achieve 15-30% higher success rates
-
-### Open Problems
-
-1. **Validator training**: How to train specialized validator models?
-2. **Feedback quality**: What feedback maximizes correction success?
-3. **Optimal retry strategies**: When to give up vs. keep trying?
-4. **Cost optimization**: How to minimize validation overhead?
-
-## Cross-Disciplinary Insight
-
-### From Software Engineering: Design by Contract
-
-Bertrand Meyer's **Design by Contract** (1986) introduced preconditions, postconditions, and invariants. V&V loops are the runtime equivalent:
-
-```python
-def divide(a: float, b: float) -> float:
-    # Precondition (verify)
-    assert b != 0, "Divisor cannot be zero"
-
-    result = a / b
-
-    # Postcondition (validate)
-    assert abs(result * b - a) < 1e-10, "Result failed sanity check"
-
-    return result
-```
-
-### From Control Theory: Closed-Loop Control
-
-V&V loops implement **closed-loop control** where:
-- **Setpoint**: Desired output properties
-- **Process**: LLM generation
-- **Sensor**: Verification/validation checks
-- **Controller**: Feedback-based correction
-
-This provides stability and error correction.
-
-### From Biology: Immune System
-
-The immune system uses multi-layered validation:
-1. **Skin barrier** (syntax checks)
-2. **Innate immunity** (pattern matching)
-3. **Adaptive immunity** (learned validation)
-
-Effective V&V uses the same defense-in-depth approach.
+The [agent evaluation guide](/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/) explains how to compare these outcomes across versions. The [DeepEval tutorial](/2025/12/a-practical-guide-to-evaluating-your-ai-agents-with-deepeval/) adds framework-based checks for tool calls and answer quality.

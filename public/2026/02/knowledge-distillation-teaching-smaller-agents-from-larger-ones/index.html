@@ -2,38 +2,38 @@
 <html>
 <head>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Knowledge Distillation Teaching Smaller Agents From Larger Ones - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="canonical" href="https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/"><meta name="description" content="Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Knowledge Distillation for AI Agents: Train a Smaller Tool Router - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/"><meta name="description" content="Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.">
 	
-	<meta itemprop="name" content="Knowledge Distillation Teaching Smaller Agents From Larger Ones">
-	<meta itemprop="description" content="Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability">
+	<meta itemprop="name" content="Knowledge Distillation for AI Agents: Train a Smaller Tool Router">
+	<meta itemprop="description" content="Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.">
 	<meta itemprop="datePublished" content="2026-02-15T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-02-15T00:00:00+00:00">
-	<meta itemprop="wordCount" content="1055">
-	<meta itemprop="keywords" content="AI Agents,Knowledge-Distillation,Model-Compression,Transfer-Learning,Multi-Agent-Systems"><meta property="og:url" content="https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1591">
+	<meta itemprop="keywords" content="AI Agents,Knowledge-Distillation,Model-Compression,Transfer-Learning,Multi-Agent Systems"><meta property="og:url" content="https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
-	<meta property="og:title" content="Knowledge Distillation Teaching Smaller Agents From Larger Ones">
-	<meta property="og:description" content="Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability">
+	<meta property="og:title" content="Knowledge Distillation for AI Agents: Train a Smaller Tool Router">
+	<meta property="og:description" content="Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ai-agents">
 		<meta property="article:published_time" content="2026-02-15T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-02-15T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
 		<meta property="article:tag" content="AI Agents">
 		<meta property="article:tag" content="Knowledge-Distillation">
 		<meta property="article:tag" content="Model-Compression">
 		<meta property="article:tag" content="Transfer-Learning">
-		<meta property="article:tag" content="Multi-Agent-Systems">
+		<meta property="article:tag" content="Multi-Agent Systems">
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Knowledge Distillation Teaching Smaller Agents From Larger Ones">
-	<meta name="twitter:description" content="Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-02-15T00:00:00Z","datePublished":"2026-02-15T00:00:00Z","description":"Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability","headline":"Knowledge Distillation Teaching Smaller Agents From Larger Ones","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/"}</script>
+	<meta name="twitter:title" content="Knowledge Distillation for AI Agents: Train a Smaller Tool Router">
+	<meta name="twitter:description" content="Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-12-09T00:00:00Z","datePublished":"2026-02-15T00:00:00Z","description":"Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.","headline":"Knowledge Distillation for AI Agents: Train a Smaller Tool Router","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -41,62 +41,75 @@
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
     <div class="post-header">
     <div class="matter">
-        <h1 class="title">Knowledge Distillation Teaching Smaller Agents From Larger Ones</h1>
+        <h1 class="title">Knowledge Distillation for AI Agents: Train a Smaller Tool Router</h1>
         
         <div class="date">
             <span class="day">15</span>
@@ -113,114 +126,266 @@
 
     
     
-    <p><strong>Knowledge distillation</strong> trains a smaller, cheaper &ldquo;student&rdquo; agent to mimic the behavior of a larger &ldquo;teacher&rdquo; model. The result is a system that can handle most queries at a fraction of the cost and latency, while routing genuinely hard cases back to the full model.</p>
-<h2 id="concept-introduction">Concept Introduction</h2>
-<p>A large, powerful model (the &ldquo;teacher&rdquo;) generates training signals — not just correct answers, but the <em>distribution</em> of its confidence across all possible answers. A smaller model (the &ldquo;student&rdquo;) learns from these soft signals, absorbing the teacher&rsquo;s reasoning patterns in a compressed form.</p>
-<p>In the context of AI agents, distillation goes beyond single model outputs. An agent produces:</p>
-<ul>
-<li><strong>Action selections</strong>: which tool to call, what to say</li>
-<li><strong>Reasoning traces</strong>: chain-of-thought steps, planning sequences</li>
-<li><strong>Confidence distributions</strong>: soft probabilities over possible next actions</li>
-<li><strong>State assessments</strong>: how the agent evaluates the current situation</li>
-</ul>
-<p>Distilling an agent means transferring all of these behavioral patterns, not just the final answers, from a high-capability system to a leaner one that can operate in production at scale.</p>
-<h2 id="algorithms--math">Algorithms &amp; Math</h2>
-<h3 id="the-distillation-loss">The Distillation Loss</h3>
-<p>The standard distillation objective combines two losses:</p>
-<pre tabindex="0"><code>L = α · L_hard + (1 - α) · L_soft
-</code></pre><p>Where:</p>
-<ul>
-<li><strong>L_hard</strong> = Cross-entropy between student predictions and ground-truth labels</li>
-<li><strong>L_soft</strong> = KL divergence between softened teacher and student distributions</li>
-<li><strong>α</strong> = Weighting factor (typically 0.1–0.5)</li>
-</ul>
-<p>The &ldquo;softening&rdquo; uses a temperature parameter T:</p>
-<pre tabindex="0"><code>softmax(z_i / T) = exp(z_i / T) / Σ_j exp(z_j / T)
-</code></pre><p>Higher temperature (T &gt; 1) produces softer probability distributions, revealing more of the teacher&rsquo;s internal ranking of alternatives.</p>
-<h3 id="pseudocode-for-agent-distillation">Pseudocode for Agent Distillation</h3>
-<pre tabindex="0"><code>Algorithm: Agent Behavior Distillation
-─────────────────────────────────────
-Input: Teacher agent A_T, Student agent A_S, Task distribution D
-Output: Trained student agent A_S*
-
-1. COLLECT trajectories:
-   For each task t ~ D:
-     Run A_T on task t
-     Record: (state, action, reasoning_trace, confidence) tuples
-
-2. BUILD distillation dataset:
-   For each trajectory:
-     Extract (input_state, teacher_action_distribution, teacher_reasoning)
-
-3. TRAIN student:
-   For each epoch:
-     For each (state, teacher_dist, reasoning) in dataset:
-       student_dist = A_S.predict(state)
-       L_action = KL(teacher_dist || student_dist)
-       L_reasoning = CrossEntropy(reasoning, A_S.generate_reasoning(state))
-       L_total = α · L_action + (1 - α) · L_reasoning
-       Update A_S parameters via gradient descent on L_total
-
-4. EVALUATE:
-   Compare A_S* vs A_T on held-out tasks
-   Return A_S* if performance meets threshold
-</code></pre><h2 id="design-patterns--architectures">Design Patterns &amp; Architectures</h2>
-<h3 id="teacher-student-pipeline">Teacher-Student Pipeline</h3>
-<pre class="mermaid">graph LR
-    A[Task Distribution] --&gt; B[Teacher Agent&lt;br/&gt;Large Model]
-    B --&gt; C[Trajectory Store&lt;br/&gt;Actions + Reasoning]
-    C --&gt; D[Distillation&lt;br/&gt;Training Loop]
-    D --&gt; E[Student Agent&lt;br/&gt;Small Model]
-    E --&gt; F[Production&lt;br/&gt;Deployment]
-    F --&gt;|Hard cases| B
+    <p>Knowledge distillation trains a smaller student model using examples or predictions from a larger teacher. For an AI agent, the behavior you transfer might be a tool choice, a structured action, or a final response.</p>
+<p>I would start with a narrow decision that happens often. If a large model repeatedly decides whether a support request needs an order lookup or a policy search, you can train a small classifier to make that decision locally. You can then measure whether the smaller component is good enough for that part of the system.</p>
+<p>This guide builds that pipeline. The student really trains, but it learns only tool selection. It does not become a general-purpose assistant or learn to generate the teacher&rsquo;s answers.</p>
+<p>In this guide: <a href="#a-small-teacher-student-pipeline">Training example</a>, <a href="#break-the-student-before-trusting-the-score">Stress-test results</a>, <a href="#fallback-and-cost">Fallback costs</a>.</p>
+<h2 id="distillation-and-routing-solve-different-problems">Distillation and Routing Solve Different Problems</h2>
+<span id="concept-introduction" class="article-anchor" aria-hidden="true"></span><span id="design-patterns--architectures" class="article-anchor" aria-hidden="true"></span><span id="teacher-student-pipeline" class="article-anchor" aria-hidden="true"></span><span id="connection-to-existing-patterns" class="article-anchor" aria-hidden="true"></span>
+<p>Distillation changes a model&rsquo;s learned behavior. Routing chooses which existing model or component handles a request. You can use both in the same system, but sending simple questions to a smaller model does not, by itself, train that model.</p>
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
+    A[Representative requests] --&gt; B[Teacher labels]
+    B --&gt; C[Review and split data]
+    C --&gt; D[Train student]
+    D --&gt; E[Held-out evaluation]
+    E --&gt; F[Deploy selected behavior]
   </pre>
 
-<p>The key architectural element is <strong>fallback escalation</strong>: when the student agent encounters inputs outside its competence, it routes to the teacher. This creates a tiered system where most requests are handled cheaply and only edge cases incur full cost.</p>
-<h3 id="cascade-distillation">Cascade Distillation</h3>
-<p>Instead of a single teacher-student pair, arrange agents in a cascade:</p>
-<ol>
-<li><strong>Tier 1</strong> (smallest): Handles common, simple queries</li>
-<li><strong>Tier 2</strong> (medium): Handles moderate complexity</li>
-<li><strong>Tier 3</strong> (largest): Handles the long tail of difficult cases</li>
-</ol>
-<p>Each tier is distilled from the one above it, specialized for the difficulty level it serves.</p>
-<h3 id="connection-to-existing-patterns">Connection to Existing Patterns</h3>
-<ul>
-<li><strong>Mixture of Experts</strong>: Distillation can create specialized experts for different subdomains</li>
-<li><strong>Semantic Routing</strong>: A router decides which tier handles each request (see your semantic routing article)</li>
-<li><strong>Planner-Executor</strong>: The teacher can serve as the planner while distilled students serve as fast executors</li>
-</ul>
-<h2 id="practical-application">Practical Application</h2>
-<p>A minimal knowledge distillation pipeline for agent behavior has three stages: trajectory collection, dataset construction, and student fine-tuning. A <code>TeacherCollector</code> class drives a capable model (e.g., Claude claude-opus-4-6 or GPT-4o) through a set of representative queries, capturing the full chain-of-thought reasoning and any tool calls via the raw Anthropic SDK or OpenAI client. A <code>DatasetBuilder</code> function converts those <code>DistillationSample</code> records into JSONL fine-tuning format, pairing each user query with the teacher&rsquo;s reasoning trace and structured tool call sequence. The resulting file is uploaded for supervised fine-tuning of a smaller student model (e.g., GPT-4o-mini or a local Mistral variant), after which a <code>StudentAgent</code> wrapper runs the student in production with an optional fallback to the teacher when confidence is low. No orchestration framework is needed here — the raw SDK is the right fit because the workflow is a straight data pipeline, not a dynamic graph.</p>
-<p><strong>Try it</strong></p>
-<pre tabindex="0"><code>Using the raw Anthropic SDK (anthropic Python package), build a knowledge distillation
-pipeline with three functions: collect_teacher_trajectories(queries, model) that calls
-claude-opus-4-6 with tool use enabled and captures reasoning + tool calls per query,
-build_finetune_jsonl(samples, path) that writes each sample as a chat-format JSONL
-record, and run_student(query, model) that calls a smaller model trained on that data.
-Include inline comments explaining each step. Make the code runnable end-to-end with
-a short hardcoded query list as a demo.
-</code></pre><h2 id="latest-developments--research">Latest Developments &amp; Research</h2>
-<h3 id="distilling-reasoning-2024-2025">Distilling Reasoning (2024-2025)</h3>
-<p>A major trend is distilling not just outputs but <strong>chain-of-thought reasoning</strong>. OpenAI&rsquo;s approach with the o1 model family demonstrated that reasoning traces themselves are valuable training signals. Papers like <em>&ldquo;Orca 2: Teaching Small Language Models How to Reason&rdquo;</em> (Microsoft, 2023) showed that carefully curated reasoning demonstrations can make 13B-parameter models competitive with much larger ones on specific tasks.</p>
-<h3 id="constitutional-ai-distillation-anthropic-2024">Constitutional AI Distillation (Anthropic, 2024)</h3>
-<p>Anthropic explored distilling safety behaviors from large models into smaller ones, showing that alignment properties can partially transfer through distillation — though gaps remain in edge cases.</p>
-<h3 id="agent-specific-distillation-benchmarks">Agent-Specific Distillation Benchmarks</h3>
-<ul>
-<li><strong>AgentBench</strong> (2024): Evaluates distilled agents across web, code, and database tasks</li>
-<li><strong>τ-bench</strong> (2024): Tests whether distilled agents maintain tool-use accuracy</li>
-<li>The consistent finding: distilled agents retain 85-95% of teacher performance on in-distribution tasks but degrade on out-of-distribution inputs</li>
-</ul>
-<h3 id="open-problems">Open Problems</h3>
-<ul>
-<li><strong>Reasoning collapse</strong>: Students sometimes learn to produce reasoning-shaped text without actual reasoning</li>
-<li><strong>Calibration drift</strong>: Student confidence scores diverge from teacher calibration</li>
-<li><strong>Multi-step degradation</strong>: Errors compound faster in distilled agents over long trajectories</li>
-</ul>
-<h2 id="cross-disciplinary-insight">Cross-Disciplinary Insight</h2>
-<p>Knowledge distillation mirrors <strong>apprenticeship and institutional knowledge transfer</strong> in organizational theory. When a senior engineer leaves a company, their knowledge doesn&rsquo;t transfer through documentation alone — it transfers through <em>working alongside</em> juniors, showing not just what decisions to make but <em>how</em> to think about problems.</p>
-<p>In distributed computing, this maps to <strong>caching hierarchies</strong>. An L1 cache (student) handles most requests with low latency; cache misses escalate to L2 (teacher). The system works because most access patterns are predictable, just as most user queries follow common patterns that a distilled model can handle.</p>
-<p>From biology, distillation resembles <strong>genetic assimilation</strong> (the Baldwin effect): behaviors initially learned through expensive individual experience become encoded in simpler, faster mechanisms over generations.</p>
+<p>Keep runtime fallback separate from this training pipeline. A fallback can help with uncertain requests, but it does not repair a poorly trained student.</p>
+<h2 id="hard-labels-and-soft-targets">Hard Labels and Soft Targets</h2>
+<span id="algorithms--math" class="article-anchor" aria-hidden="true"></span><span id="the-distillation-loss" class="article-anchor" aria-hidden="true"></span>
+<p>In <a href="https://arxiv.org/abs/1503.02531">Hinton, Vinyals, and Dean&rsquo;s distillation paper</a>, a student learns from a teacher&rsquo;s softened output distribution. Instead of seeing only “class A,” it can learn how the teacher distributes probability across alternatives.</p>
+<p>A common objective combines ordinary supervised loss with a distillation term:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>loss = alpha * CE(true_labels, student_logits)
+</span></span><span style="display:flex;"><span>     + (1 - alpha) * T^2 * KL(teacher_probs_T || student_probs_T)
+</span></span></code></pre></div><p><code>T</code> is the temperature used to soften both distributions. <code>alpha</code> determines the balance between ground-truth labels and teacher targets. Tune these on validation data rather than treating one pair of values as universal.</p>
+<p>Hosted APIs do not necessarily expose the full logits or internal reasoning needed for that objective. If you have only the teacher&rsquo;s chosen answer, train on that answer as a hard label. That is the approach below. Do not assume an API can return its private reasoning trace, or that a generated explanation is a calibrated confidence score.</p>
+<h2 id="a-small-teacher-student-pipeline">A Small Teacher-Student Pipeline</h2>
+<span id="pseudocode-for-agent-distillation" class="article-anchor" aria-hidden="true"></span><span id="practical-application" class="article-anchor" aria-hidden="true"></span>
+<p>Our agent has two possible tools:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Tool</th>
+					<th>Responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>lookup_order</code></td>
+					<td>Retrieve the status of an order</td>
+			</tr>
+			<tr>
+					<td><code>search_policy</code></td>
+					<td>Find return, refund, or warranty policy information</td>
+			</tr>
+	</tbody>
+</table>
+<p>The training records contain a query and the teacher&rsquo;s selected tool. The student is a bag-of-words logistic regression model. It is much smaller in scope than a generative LLM, which is exactly why this is a useful first experiment.</p>
+<p>Use Python 3.11 or later. The local example was checked with scikit-learn 1.9.1:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m venv .venv
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">source</span> .venv/bin/activate
+</span></span><span style="display:flex;"><span>python -m pip install scikit-learn<span style="color:#0550ae">==</span>1.9.1
+</span></span></code></pre></div><p>Save the following as <code>distill_router.py</code>, or <a href="/downloads/agent-guides/distill_router.py">download the complete example</a>.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#0a3069">&#34;&#34;&#34;Distil teacher labels into a small text classifier; fixtures by default.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">argparse</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">json</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">os</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">pathlib</span> <span style="color:#cf222e">import</span> Path
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">sklearn.feature_extraction.text</span> <span style="color:#cf222e">import</span> CountVectorizer
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">sklearn.linear_model</span> <span style="color:#cf222e">import</span> LogisticRegression
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">sklearn.pipeline</span> <span style="color:#cf222e">import</span> make_pipeline
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>TRAIN <span style="color:#0550ae">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Where is my order?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Track order A1&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Check the delivery status&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Is my order delivered?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Track my delivery&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Show order status&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;What is the return policy?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Find the refund policy&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Can I return an unused item?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Explain the warranty policy&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Search the cancellation policy&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;How long is the return window?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>HELD_OUT <span style="color:#0550ae">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Check my order status&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Track delivery for order B2&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Show the return policy&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Find warranty policy details&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">collect</span><span style="color:#1f2328">(</span>live<span style="color:#0550ae">=</span><span style="color:#cf222e">False</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    client <span style="color:#0550ae">=</span> <span style="color:#cf222e">None</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> live<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">from</span> <span style="color:#24292e">openai</span> <span style="color:#cf222e">import</span> OpenAI
+</span></span><span style="display:flex;"><span>        client <span style="color:#0550ae">=</span> OpenAI<span style="color:#1f2328">(</span>timeout<span style="color:#0550ae">=</span><span style="color:#0550ae">30</span><span style="color:#1f2328">,</span> max_retries<span style="color:#0550ae">=</span><span style="color:#0550ae">1</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        model <span style="color:#0550ae">=</span> os<span style="color:#0550ae">.</span>environ<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;TEACHER_MODEL&#34;</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>    samples <span style="color:#0550ae">=</span> <span style="color:#1f2328">[]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> query<span style="color:#1f2328">,</span> fixture_label <span style="color:#0550ae">in</span> TRAIN<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">if</span> live<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>            response <span style="color:#0550ae">=</span> client<span style="color:#0550ae">.</span>responses<span style="color:#0550ae">.</span>create<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>                model<span style="color:#0550ae">=</span>model<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>                instructions<span style="color:#0550ae">=</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Classify the request. Return exactly lookup_order &#34;</span>
+</span></span><span style="display:flex;"><span>                              <span style="color:#0a3069">&#34;for order tracking or search_policy for policy &#34;</span>
+</span></span><span style="display:flex;"><span>                              <span style="color:#0a3069">&#34;questions. No explanation.&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#6639ba">input</span><span style="color:#0550ae">=</span>query<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>            label <span style="color:#0550ae">=</span> response<span style="color:#0550ae">.</span>output_text<span style="color:#0550ae">.</span>strip<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">else</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>            label <span style="color:#0550ae">=</span> fixture_label
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">if</span> label <span style="color:#0550ae">not</span> <span style="color:#0550ae">in</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;search_policy&#34;</span><span style="color:#1f2328">}:</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">raise</span> ValueError<span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;Unexpected teacher label: </span><span style="color:#0a3069">{</span>label<span style="color:#0a3069">!r}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        samples<span style="color:#0550ae">.</span>append<span style="color:#1f2328">({</span><span style="color:#0a3069">&#34;query&#34;</span><span style="color:#1f2328">:</span> query<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;label&#34;</span><span style="color:#1f2328">:</span> label<span style="color:#1f2328">})</span>
+</span></span><span style="display:flex;"><span>    Path<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;teacher_labels.jsonl&#34;</span><span style="color:#1f2328">)</span><span style="color:#0550ae">.</span>write_text<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;&#34;</span><span style="color:#0550ae">.</span>join<span style="color:#1f2328">(</span>json<span style="color:#0550ae">.</span>dumps<span style="color:#1f2328">(</span>row<span style="color:#1f2328">)</span> <span style="color:#0550ae">+</span> <span style="color:#0a3069">&#34;</span><span style="color:#0a3069">\n</span><span style="color:#0a3069">&#34;</span> <span style="color:#cf222e">for</span> row <span style="color:#0550ae">in</span> samples<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> samples
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">train</span><span style="color:#1f2328">(</span>samples<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    student <span style="color:#0550ae">=</span> make_pipeline<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>        CountVectorizer<span style="color:#1f2328">(</span>ngram_range<span style="color:#0550ae">=</span><span style="color:#1f2328">(</span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">2</span><span style="color:#1f2328">)),</span>
+</span></span><span style="display:flex;"><span>        LogisticRegression<span style="color:#1f2328">(</span>random_state<span style="color:#0550ae">=</span><span style="color:#0550ae">7</span><span style="color:#1f2328">,</span> max_iter<span style="color:#0550ae">=</span><span style="color:#0550ae">1000</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    student<span style="color:#0550ae">.</span>fit<span style="color:#1f2328">([</span>s<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;query&#34;</span><span style="color:#1f2328">]</span> <span style="color:#cf222e">for</span> s <span style="color:#0550ae">in</span> samples<span style="color:#1f2328">],</span> <span style="color:#1f2328">[</span>s<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;label&#34;</span><span style="color:#1f2328">]</span> <span style="color:#cf222e">for</span> s <span style="color:#0550ae">in</span> samples<span style="color:#1f2328">])</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> student
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#953800">__name__</span> <span style="color:#0550ae">==</span> <span style="color:#0a3069">&#34;__main__&#34;</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>    parser <span style="color:#0550ae">=</span> argparse<span style="color:#0550ae">.</span>ArgumentParser<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>    parser<span style="color:#0550ae">.</span>add_argument<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;--live&#34;</span><span style="color:#1f2328">,</span> action<span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;store_true&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    args <span style="color:#0550ae">=</span> parser<span style="color:#0550ae">.</span>parse_args<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>    student <span style="color:#0550ae">=</span> train<span style="color:#1f2328">(</span>collect<span style="color:#1f2328">(</span>args<span style="color:#0550ae">.</span>live<span style="color:#1f2328">))</span>
+</span></span><span style="display:flex;"><span>    correct <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> query<span style="color:#1f2328">,</span> expected <span style="color:#0550ae">in</span> HELD_OUT<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        prediction <span style="color:#0550ae">=</span> student<span style="color:#0550ae">.</span>predict<span style="color:#1f2328">([</span>query<span style="color:#1f2328">])[</span><span style="color:#0550ae">0</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>        correct <span style="color:#0550ae">+=</span> prediction <span style="color:#0550ae">==</span> expected
+</span></span><span style="display:flex;"><span>        <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;</span><span style="color:#0a3069">{</span>query<span style="color:#0a3069">}</span><span style="color:#0a3069"> -&gt; </span><span style="color:#0a3069">{</span>prediction<span style="color:#0a3069">}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;held_out_accuracy=</span><span style="color:#0a3069">{</span>correct<span style="color:#0a3069">}</span><span style="color:#0a3069">/</span><span style="color:#0a3069">{</span><span style="color:#6639ba">len</span><span style="color:#1f2328">(</span>HELD_OUT<span style="color:#1f2328">)</span><span style="color:#0a3069">}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;teacher_source=&#34;</span> <span style="color:#0550ae">+</span> <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;API&#34;</span> <span style="color:#cf222e">if</span> args<span style="color:#0550ae">.</span>live <span style="color:#cf222e">else</span> <span style="color:#0a3069">&#34;fixture&#34;</span><span style="color:#1f2328">))</span>
+</span></span></code></pre></div><p>Run the local version:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python distill_router.py
+</span></span></code></pre></div><p>It writes <code>teacher_labels.jsonl</code>, trains the student, and prints:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Check my order status -&gt; lookup_order
+</span></span><span style="display:flex;"><span>Track delivery for order B2 -&gt; lookup_order
+</span></span><span style="display:flex;"><span>Show the return policy -&gt; search_policy
+</span></span><span style="display:flex;"><span>Find warranty policy details -&gt; search_policy
+</span></span><span style="display:flex;"><span>held_out_accuracy=4/4
+</span></span><span style="display:flex;"><span>teacher_source=fixture
+</span></span></code></pre></div><p>The fixture labels let you check the pipeline without paying for a teacher. They were written for this example, not generated by a large model. Four closely related test sentences demonstrate the mechanics; they do not establish production accuracy.</p>
+<h3 id="collect-labels-from-a-model">Collect Labels from a Model</h3>
+<p>The same script has an optional API path. Install the OpenAI client and supply an available model ID through the environment:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m pip install <span style="color:#953800">openai</span><span style="color:#0550ae">==</span>3.66.0
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">export</span> <span style="color:#953800">TEACHER_MODEL</span><span style="color:#0550ae">=</span>your_available_teacher_model_id
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># Set OPENAI_API_KEY in your environment.</span>
+</span></span><span style="display:flex;"><span>python distill_router.py --live
+</span></span></code></pre></div><p>This makes one teacher call per training query. The <a href="https://platform.openai.com/docs/api-reference/responses/create">Responses API</a> returns the selected label as text. The collector rejects unexpected labels rather than training on malformed output. Review the resulting JSONL before using it for a larger training job.</p>
+<p>In production, retain the teacher model ID, prompt version, collection date, and label-review status with each dataset version. Check the provider&rsquo;s terms for your intended training use. Keep customer secrets out of a demonstration dataset.</p>
+<h2 id="evaluate-the-behavior-you-transferred">Evaluate the Behavior You Transferred</h2>
+<span id="agent-specific-distillation-benchmarks" class="article-anchor" aria-hidden="true"></span><span id="open-problems" class="article-anchor" aria-hidden="true"></span>
+<p>Separate train, validation, and test data before collection and tuning. Keep requests from the same conversation or template family together so near-duplicates do not appear on both sides of the split.</p>
+<p>Measure more than agreement with the teacher. A student can agree with a teacher that chose the wrong tool. Use human-reviewed expected tools and evaluate the complete agent after replacing its selector.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Check</th>
+					<th>What to inspect</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Tool accuracy</td>
+					<td>Correct tool on held-out, reviewed requests</td>
+			</tr>
+			<tr>
+					<td>Per-class errors</td>
+					<td>Order requests routed to policy search, and the reverse</td>
+			</tr>
+			<tr>
+					<td>Unsupported requests</td>
+					<td>Requests that need neither tool or need clarification</td>
+			</tr>
+			<tr>
+					<td>Task completion</td>
+					<td>Whether the full agent still solves the user&rsquo;s request</td>
+			</tr>
+			<tr>
+					<td>Cost and latency</td>
+					<td>Student inference, fallback calls, and downstream tool costs</td>
+			</tr>
+	</tbody>
+</table>
+<p>This two-class demo forces every request into one of two tools. A deployed version needs an explicit unknown or clarification path. Test requests such as “Cancel my order” and “Where is it?” before letting the selector trigger actions.</p>
+<h2 id="break-the-student-before-trusting-the-score">Break the Student Before Trusting the Score</h2>
+<p>The four easy examples are useful for checking the plumbing. A separate stress set asks harder questions, including “Cancel my order,” “Change the delivery address,” and “Where is it?” None of those can be safely resolved by choosing blindly between the two read-only tools.</p>
+<p>Run <code>python routing_experiment.py</code> from the <a href="/downloads/agent-reliability-lab.zip">companion lab</a>. The fixed synthetic set contains eight supported requests and four requests that should escalate. With the pinned package versions, it produces:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Threshold</th>
+					<th style="text-align: right">Local</th>
+					<th style="text-align: right">Wrong</th>
+					<th style="text-align: right">Escalated</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0.5</td>
+					<td style="text-align: right">12</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>0.7</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">7</td>
+			</tr>
+			<tr>
+					<td>0.9</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">12</td>
+			</tr>
+	</tbody>
+</table>
+
+<figure >
+    
+		<img src="/images/agent-guides/router-coverage.svg" alt="On twelve synthetic stress requests, threshold 0.5 produces seven correct and five wrong local choices. Threshold 0.7 produces four correct, one wrong and seven escalations. Threshold 0.9 escalates all twelve." loading="lazy" decoding="async" />
+    
+    
+    
+        <figcaption>
+            
+            
+            
+                <p style="margin: -0.5rem 0 0 0;">
+                    Coverage and errors must be read together. Escalating every request removes local errors by removing all local work.
+                
+                
+                
+                
+                
+                
+            </p> 
+            
+        </figcaption>
+    
+</figure>
+
+
+<p>At 0.7, one wrong choice remains among five accepted requests. At 0.9, there are no accepted requests, so local accuracy is undefined. Reporting that last row as “100% accurate” would hide the fact that the student is doing no work.</p>
+<p>These thresholds are a diagnostic sweep, not a selected deployment policy. Choose a threshold on validation data, freeze it, then evaluate on a fresh test set. Inspect <a href="/downloads/agent-guides/routing_experiment.py">the cases and experiment code</a> before interpreting the counts.</p>
+<p>The next improvement might be a better taxonomy, an explicit clarification class, or a more representative dataset. A larger student is only one option. The useful question is which failure mechanism the change addresses.</p>
+<h2 id="fallback-and-cost">Fallback and Cost</h2>
+<span id="cascade-distillation" class="article-anchor" aria-hidden="true"></span><span id="cross-disciplinary-insight" class="article-anchor" aria-hidden="true"></span>
+<p>You can escalate low-confidence cases to the teacher. Logistic regression exposes <code>predict_proba</code>, but its probability is not a guarantee of correctness. Choose a threshold using validation data and inspect the errors that remain above it.</p>
+<p>Report the fallback rate alongside accuracy. If nearly every request escalates, a good final success rate can hide an ineffective student.</p>
+<p>For a hypothetical workload of 100,000 requests, assume a teacher call costs $0.002, student inference costs $0.00005, and 10% of requests fall back:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>teacher-only cost = 100,000 * 0.002 = $200
+</span></span><span style="display:flex;"><span>student + fallback = 100,000 * 0.00005 + 10,000 * 0.002 = $25
+</span></span></code></pre></div><p>These are illustrative prices, not measured savings or current provider rates. Add data collection, training, hosting, and evaluation costs before deciding whether the change is worthwhile.</p>
+<h2 id="extending-this-to-a-generative-student">Extending This to a Generative Student</h2>
+<span id="latest-developments--research" class="article-anchor" aria-hidden="true"></span><span id="distilling-reasoning-2024-2025" class="article-anchor" aria-hidden="true"></span><span id="constitutional-ai-distillation-anthropic-2024" class="article-anchor" aria-hidden="true"></span>
+<p>For answer generation or multi-step tool use, the dataset and training method become more involved. Preserve the conversation, tool schemas, arguments, observations, and expected response in the format supported by the chosen student trainer. Train on reviewed successful trajectories, then evaluate on unseen tasks in a resettable environment.</p>
+<p>Do not mix teacher-specific API payloads directly into another model&rsquo;s fine-tuning format. Map the fields deliberately and validate the resulting records. Also test long trajectories: a student that makes a good first tool choice can still lose track of state after several steps.</p>
+<p>The <a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">agent evaluation guide</a> provides a harness for that comparison. Keep <a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">runtime validation</a> around the student just as you would around the teacher. A smaller model still needs the same execution boundaries.</p>
 
     
 
@@ -266,7 +431,7 @@ a short hardcoded query list as a demo.
         
         <li><a href="/2025/11/agent-communication-protocols-and-message-passing-patterns-for-coordination/">Agent Communication Protocols and Message-Passing Patterns for Coordination</a><span>Master the protocols and patterns that enable AI agents to communicate, coordinate, and collaborate effectively in multi-agent systems</span></li>
         
-        <li><a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">Verification and Validation Loops for Agent Reliability Through Runtime Checks</a><span>Learn how modern AI agents use verification and validation loops to ensure output quality, catch errors at runtime, and build reliable production systems.</span></li>
+        <li><a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">AI Agent Verification Loops: Validate, Retry and Recover</a><span>Build a bounded generate-validate-retry loop in Python. Check schemas and business rules, return useful feedback, and stop before invalid actions execute.</span></li>
         
     </ul>
 </section>
@@ -299,38 +464,95 @@ a short hardcoded query list as a demo.
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2026   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 <script type="module">
 	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
 
 	mermaid.initialize({
-		startOnLoad: true,
-		theme: 'default',
-		handDrawn: true
-	});
-
-	const applyTheme = () => {
-		const newTheme = 'default';
-		mermaid.initialize({
-			startOnLoad: true,
-			theme: newTheme,
-			handDrawn: true
-		});
-	};
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === 'scheme') {
-			applyTheme();
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
 		}
 	});
 
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+	
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
 </script>
 
 

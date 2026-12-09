@@ -10,7 +10,7 @@
 	<meta itemprop="datePublished" content="2026-02-28T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-02-28T00:00:00+00:00">
 	<meta itemprop="wordCount" content="7380">
-	<meta itemprop="keywords" content="AI Agents,Multi-Agent-Systems,Plugin Architecture,Orchestration,Langgraph,Python,System Design,SaaS,Subscription Platform,Agentic-Ai"><meta property="og:url" content="https://notes.muthu.co/2026/02/conceptual-ai-agents-universe-system-design-document/">
+	<meta itemprop="keywords" content="AI Agents,Multi-Agent Systems,Plugin Architecture,Orchestration,Langgraph,Python,System Design,SaaS,Subscription Platform,Agentic AI"><meta property="og:url" content="https://notes.muthu.co/2026/02/conceptual-ai-agents-universe-system-design-document/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
 	<meta property="og:title" content="Conceptual AI Agents Universe — System Design Document">
 	<meta property="og:description" content="A plugin-based platform architecture where each AI agent system is an independently subscribable capability. One interface, one orchestrator, unlimited agents — added without touching existing code.">
@@ -20,7 +20,7 @@
 		<meta property="article:published_time" content="2026-02-28T00:00:00+00:00">
 		<meta property="article:modified_time" content="2026-02-28T00:00:00+00:00">
 		<meta property="article:tag" content="AI Agents">
-		<meta property="article:tag" content="Multi-Agent-Systems">
+		<meta property="article:tag" content="Multi-Agent Systems">
 		<meta property="article:tag" content="Plugin Architecture">
 		<meta property="article:tag" content="Orchestration">
 		<meta property="article:tag" content="Langgraph">
@@ -32,9 +32,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-02-28T00:00:00Z","datePublished":"2026-02-28T00:00:00Z","description":"A plugin-based platform architecture where each AI agent system is an independently subscribable capability. One interface, one orchestrator, unlimited agents — added without touching existing code.","headline":"Conceptual AI Agents Universe — System Design Document","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/conceptual-ai-agents-universe-system-design-document/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/conceptual-ai-agents-universe-system-design-document/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -42,56 +42,69 @@
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
@@ -274,7 +287,7 @@
 </table>
 <hr>
 <h2 id="3-system-overview">3. System Overview</h2>
-<pre class="mermaid">flowchart TB
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TB
     subgraph External[&#34;External Channels&#34;]
         direction LR
         CLI --- API --- WEB --- SLACK --- WEBHOOK
@@ -336,7 +349,7 @@
 <h3 id="layer-1-interface-auth--rate-limiting">Layer 1: Interface, Auth &amp; Rate Limiting</h3>
 <p>The platform is a <strong>single FastAPI application</strong>. Auth middleware and rate limiting run in-process before route handlers — no separate gateway pod, no internal HTTP hop, no serialisation of auth context between services.</p>
 <h4 id="api-key-authentication">API Key Authentication</h4>
-<pre class="mermaid">sequenceDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">sequenceDiagram
     participant Client
     participant App as FastAPI App
     participant Cache as Redis
@@ -365,7 +378,7 @@
 
 <p><strong>Key format:</strong> <code>sk_live_&lt;32-char random hex&gt;</code> for production; <code>sk_test_&lt;32-char random hex&gt;</code> for sandbox. The <strong>lookup prefix is the first 8 characters of the random part</strong> (the hex after <code>sk_live_</code>), not <code>sk_live_</code> itself which is identical on every key. SHA-256 is used for hashing — API keys are long random strings, not passwords; SHA-256 runs in microseconds and is cryptographically sufficient for this use case. bcrypt&rsquo;s brute-force resistance adds nothing over a 32-byte random value.</p>
 <h4 id="api-key-lifecycle">API Key Lifecycle</h4>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     CREATE[&#34;POST /v1/api-keys&lt;br/&gt;&lt;i&gt;Generate random key&lt;br/&gt;SHA-256 hash → store&lt;br/&gt;Return plaintext once only&lt;/i&gt;&#34;]
     --&gt; ACTIVE[&#34;Active&lt;br/&gt;&lt;i&gt;5-min Redis auth cache&lt;/i&gt;&#34;]
     ACTIVE --&gt;|&#34;Manual rotation&#34;| ROTATE[&#34;New key issued&lt;br/&gt;&lt;i&gt;Old key valid for 24h grace period&lt;/i&gt;&#34;]
@@ -378,7 +391,7 @@
 
 <h4 id="rate-limiting">Rate Limiting</h4>
 <p><code>slowapi</code> runs as FastAPI middleware in the same process. Every response includes standard rate limit headers.</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     REQ[&#34;Incoming Request&lt;br/&gt;&lt;i&gt;tenant_id from auth state&lt;/i&gt;&#34;]
     --&gt; KEY[&#34;Build limit key&lt;br/&gt;&lt;i&gt;rate:{tenant_id}:{plugin_name}:{window_start}&lt;/i&gt;&#34;]
     --&gt; INCR[&#34;Redis INCR + EXPIREAT&lt;br/&gt;&lt;i&gt;atomic sliding window&lt;/i&gt;&#34;]
@@ -430,7 +443,7 @@
 </ul>
 <hr>
 <h2 id="5-request-lifecycle">5. Request Lifecycle</h2>
-<pre class="mermaid">sequenceDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">sequenceDiagram
     participant User
     participant App as FastAPI App (auth + orchestrator)
     participant Router as Intent Router
@@ -777,7 +790,7 @@
 <p><strong>Subscription enforcement position:</strong> The intent router checks the tenant&rsquo;s subscription immediately after scoring plugins — before building an execution plan.</p>
 <h3 id="72-plugin-marketplace">7.2 Plugin Marketplace</h3>
 <p>Third-party plugins are <strong>invite-only at launch</strong>. Marketplace infrastructure is a v2 deliverable.</p>
-<pre class="mermaid">graph LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">graph LR
     subgraph Marketplace[&#34;Plugin Marketplace (v1 — first-party only)&#34;]
         CATALOG[&#34;Plugin Catalog&lt;br/&gt;&lt;i&gt;Browse &amp; search&lt;/i&gt;&#34;]
         DETAIL[&#34;Product Page&lt;br/&gt;&lt;i&gt;Capabilities, use cases, pricing&lt;/i&gt;&#34;]
@@ -857,7 +870,7 @@
 <hr>
 <h2 id="9-database-schema">9. Database Schema</h2>
 <h3 id="91-entity-relationship-diagram">9.1 Entity Relationship Diagram</h3>
-<pre class="mermaid">erDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">erDiagram
     tenants {
         uuid id PK
         text name
@@ -1176,7 +1189,7 @@
 <hr>
 <h2 id="10-plugin-architecture--deep-dive">10. Plugin Architecture — Deep Dive</h2>
 <h3 id="101-plugin-internal-structure">10.1 Plugin Internal Structure</h3>
-<pre class="mermaid">graph TB
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">graph TB
     subgraph PluginShell[&#34;Plugin Shell (Visible to Orchestrator)&#34;]
         META[&#34;Identity &amp; Manifest&lt;br/&gt;&lt;i&gt;name, version, capabilities, schema&lt;/i&gt;&#34;]
         CONFIG[&#34;Configuration&lt;br/&gt;&lt;i&gt;model, limits, token_budget, required_secret_names&lt;/i&gt;&#34;]
@@ -1364,7 +1377,7 @@
 <hr>
 <h2 id="11-standardized-envelopes">11. Standardized Envelopes</h2>
 <h3 id="111-inputenvelope">11.1 InputEnvelope</h3>
-<pre class="mermaid">classDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">classDiagram
     class InputEnvelope {
         +string task_id
         +string task_description
@@ -1453,7 +1466,7 @@
 	</tbody>
 </table>
 <h3 id="112-outputenvelope">11.2 OutputEnvelope</h3>
-<pre class="mermaid">classDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">classDiagram
     class OutputEnvelope {
         +string task_id
         +string envelope_version
@@ -1492,7 +1505,7 @@
 <li><strong>Multi-version support:</strong> Current + one prior major version. Plugins on older versions receive <code>deprecation_warning</code> in <code>execution_meta</code>.</li>
 </ul>
 <h3 id="122-adapter-flow">12.2 Adapter Flow</h3>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     ORCH[&#34;Orchestrator&lt;br/&gt;&lt;i&gt;speaks v2&lt;/i&gt;&#34;]
     ADAPT[&#34;Version Adapter&lt;br/&gt;&lt;i&gt;in-process dict lookup&lt;/i&gt;&#34;]
     PLUGIN[&#34;Plugin&lt;br/&gt;&lt;i&gt;speaks v1&lt;/i&gt;&#34;]
@@ -1507,7 +1520,7 @@
 <hr>
 <h2 id="13-plugin-registration--discovery">13. Plugin Registration &amp; Discovery</h2>
 <h3 id="131-plugin-deployment-models">13.1 Plugin Deployment Models</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     subgraph Dev[&#34;Local Development (Docker Compose)&#34;]
         FILE[&#34;Plugin .py file&#34;] --&gt; WATCH[&#34;aau plugin dev&lt;br/&gt;&lt;i&gt;File watcher + hot-reload&lt;/i&gt;&#34;]
         WATCH --&gt; STUB[&#34;Local app stub&lt;br/&gt;&lt;i&gt;Sends test InputEnvelopes, prints OutputEnvelopes&lt;/i&gt;&#34;]
@@ -1546,7 +1559,7 @@
 <h2 id="14-orchestrator--deep-dive">14. Orchestrator — Deep Dive</h2>
 <h3 id="141-intent-routing-architecture">14.1 Intent Routing Architecture</h3>
 <p>The router uses <strong>two configurable thresholds</strong>: <code>CONFIDENCE_MIN</code> (below which asks for clarification or falls back to LLM) and <code>CHAIN_THRESHOLD</code> (above which routes directly; between the two, considers chaining). Both are environment config values with documented defaults.</p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     CMD[&#34;Incoming Command&#34;] --&gt; CACHE{&#34;Route cache hit?&lt;br/&gt;&lt;i&gt;Redis, TTL: 5 min&lt;/i&gt;&#34;}
     CACHE --&gt;|&#34;Hit&#34;| CACHED[&#34;Use cached plugin route&#34;]
     CACHE --&gt;|&#34;Miss&#34;| EMBED[&#34;Embed command&lt;br/&gt;&lt;i&gt;text-embedding-3-small&lt;/i&gt;&#34;]
@@ -1585,7 +1598,7 @@
 <p><strong>Threshold calibration:</strong> <code>CHAIN_THRESHOLD</code> and <code>CONFIDENCE_MIN</code> are set in environment config. Calibrate by running a labeled command corpus through the router and adjusting to maximise precision while keeping recall above 95%. Two values are easier to tune and reason about than three.</p>
 <p><strong>LLM routing cost target:</strong> &lt; 5% of requests. Tracked via <code>routing_method</code> in every <code>execution_meta</code>. Grafana alert fires if LLM fallback rate exceeds 10%.</p>
 <h3 id="142-multi-plugin-task-sequencing">14.2 Multi-Plugin Task Sequencing</h3>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     subgraph Example[&#34;Example: Review PR + create tickets for each issue&#34;]
         direction TB
         CMD2[&#34;Command&#34;] --&gt; DECOMPOSE[&#34;Task Sequencer&#34;]
@@ -1607,7 +1620,7 @@
 </ul>
 <h3 id="143-shared-context-store">14.3 Shared Context Store</h3>
 <h4 id="context-assembly-pipeline">Context Assembly Pipeline</h4>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     REQ[&#34;Request (tenant_id, user_id, task, plugin_name)&#34;] --&gt; PARALLEL[&#34;Parallel lookups&#34;]
 
     PARALLEL --&gt; HIST[&#34;Conversation history&lt;br/&gt;&lt;i&gt;Redis: ctx:{tenant_id}:{user_id}:history (last 20)&lt;/i&gt;&#34;]
@@ -1626,7 +1639,7 @@
   </pre>
 
 <h4 id="rag-pipeline--org-knowledge-indexing">RAG Pipeline — Org Knowledge Indexing</h4>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     UPLOAD[&#34;POST /v1/knowledge {content, source_url}&#34;]
     --&gt; CHUNK[&#34;Chunker&lt;br/&gt;&lt;i&gt;~512-token chunks with overlap&lt;/i&gt;&#34;]
     --&gt; EMBED2[&#34;Embed each chunk&lt;br/&gt;&lt;i&gt;text-embedding-3-small → vector(1536)&lt;/i&gt;&#34;]
@@ -1638,7 +1651,7 @@
   </pre>
 
 <h4 id="rag-pipeline--retrieval-at-request-time">RAG Pipeline — Retrieval at Request Time</h4>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     TASK[&#34;task_description&#34;]
     --&gt; EMBED3[&#34;Embed task (text-embedding-3-small)&#34;]
     --&gt; SEARCH[&#34;pgvector HNSW cosine search&lt;br/&gt;&lt;i&gt;WHERE tenant_id = $1 ORDER BY embedding &amp;lt;=&amp;gt; $2 LIMIT 8&lt;/i&gt;&#34;]
@@ -1648,7 +1661,7 @@
   </pre>
 
 <h4 id="async-history-summarisation">Async History Summarisation</h4>
-<pre class="mermaid">sequenceDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">sequenceDiagram
     participant Agent as Any Agent
     participant Redis
     participant Stream as Redis Stream
@@ -1674,7 +1687,7 @@
   </pre>
 
 <h3 id="144-async-task-delivery-redis-streams">14.4 Async Task Delivery (Redis Streams)</h3>
-<pre class="mermaid">sequenceDiagram
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">sequenceDiagram
     participant User
     participant App
     participant Stream as Redis Stream
@@ -1710,7 +1723,7 @@
   </pre>
 
 <h4 id="webhook-security-detail">Webhook Security Detail</h4>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     PAYLOAD[&#34;Webhook payload JSON&#34;]
     --&gt; SIGN[&#34;HMAC-SHA256(payload, webhook.secret)&lt;br/&gt;&lt;i&gt;secret from webhooks.secret_hash (decrypted)&lt;/i&gt;&#34;]
     --&gt; HEADER[&#34;X-AAU-Signature: sha256={digest}&#34;]
@@ -1730,7 +1743,7 @@
 <hr>
 <h2 id="15-failure-handling--resilience">15. Failure Handling &amp; Resilience</h2>
 <h3 id="151-failure-strategy">15.1 Failure Strategy</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     EXEC2[&#34;Plugin Execution&#34;] --&gt; OUTCOME{&#34;Outcome?&#34;}
 
     OUTCOME --&gt;|&#34;Success&#34;| RETURN[&#34;OutputEnvelope status: success&#34;]
@@ -1758,7 +1771,7 @@
   </pre>
 
 <h3 id="152-token-budget-enforcement">15.2 Token Budget Enforcement</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     NODE_START[&#34;LangGraph node starts&#34;]
     --&gt; SDK_CHECK{&#34;tokens_used / token_budget&#34;}
 
@@ -1776,7 +1789,7 @@
   </pre>
 
 <h3 id="153-circuit-breaker-per-plugin">15.3 Circuit Breaker per Plugin</h3>
-<pre class="mermaid">stateDiagram-v2
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">stateDiagram-v2
     [*] --&gt; Closed
     Closed --&gt; Open : 3 consecutive failures
     Open --&gt; HalfOpen : 60s cooldown elapsed
@@ -1829,7 +1842,7 @@
 </table>
 <p><strong>Note on secrets:</strong> Plugin pods never access the database or call a secrets endpoint. The orchestrator resolves and decrypts secrets from <code>tenant_secrets</code> before building the <code>InputEnvelope</code>, and injects them as <code>context.secrets</code>. Secrets leave the orchestrator only inside a request, over an in-cluster encrypted channel to the plugin pod.</p>
 <h3 id="162-runtime-isolation">16.2 Runtime Isolation</h3>
-<pre class="mermaid">flowchart TB
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TB
     subgraph App2[&#34;Platform App&#34;]
         EXEC3[&#34;execute(InputEnvelope)&lt;br/&gt;&lt;i&gt;secrets already injected, tenant_id embedded&lt;/i&gt;&#34;]
     end
@@ -1854,7 +1867,7 @@
 <p><strong>Network policy:</strong> Kubernetes <code>NetworkPolicy</code> restricts plugin pod egress to only the endpoints declared in <code>required_secret_names</code>. No direct database or secret store access from plugin pods.</p>
 <p><strong>Plugin signing:</strong> All plugins are signed with <code>cosign</code> during <code>aau plugin publish</code>. The registration endpoint verifies the signature before accepting.</p>
 <h3 id="163-plugin-signing--publish-flow">16.3 Plugin Signing &amp; Publish Flow</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     CODE[&#34;Plugin code (my_plugin.py)&#34;]
     --&gt; SDKBUILD[&#34;aau plugin publish&lt;br/&gt;&lt;i&gt;Step 1: docker build using aau-base image&lt;/i&gt;&#34;]
     --&gt; IMAGE2[&#34;Container image built&#34;]
@@ -1871,7 +1884,7 @@
 <hr>
 <h2 id="17-subscription-enforcement--deep-dive">17. Subscription Enforcement — Deep Dive</h2>
 <h3 id="171-enforcement-flow">17.1 Enforcement Flow</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     REQ[&#34;Incoming Request (tenant_id from API key)&#34;]
     --&gt; LOOKUP[&#34;Lookup subscription&lt;br/&gt;&lt;i&gt;Redis cache → PostgreSQL subscriptions&lt;/i&gt;&#34;]
     --&gt; CHECK{&#34;Plugin in subscription?&#34;}
@@ -1952,7 +1965,7 @@
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
 </span></span></code></pre></div><p>At plan-build time: resolve versions → check subscriptions → DFS cycle detection → topological sort → execute.</p>
 <h3 id="182-circular-dependency-detection">18.2 Circular Dependency Detection</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     PLAN[&#34;Build Execution Plan&#34;] --&gt; DFS[&#34;DFS over dependency graph&#34;]
     DFS --&gt; CYCLE{&#34;Cycle detected?&#34;}
     CYCLE --&gt;|&#34;Yes&#34;| REJECT2[&#34;422 CIRCULAR_DEPENDENCY&lt;br/&gt;&lt;i&gt;error message includes full cycle path&lt;/i&gt;&#34;]
@@ -1962,7 +1975,7 @@
 
 <hr>
 <h2 id="19-plugin-deprecation-lifecycle">19. Plugin Deprecation Lifecycle</h2>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     ACTIVE[&#34;Active&#34;] --&gt;|&#34;Owner initiates&#34;| DEPRECATED[&#34;Deprecated&lt;br/&gt;&lt;i&gt;90-day warning&lt;/i&gt;&#34;]
     DEPRECATED --&gt;|&#34;90 days elapsed&#34;| SUNSET[&#34;Sunset&lt;br/&gt;&lt;i&gt;No new subscriptions&lt;/i&gt;&#34;]
     SUNSET --&gt;|&#34;Zero active subscribers&#34;| RETIRED[&#34;Retired&lt;br/&gt;&lt;i&gt;Removed from registry&lt;/i&gt;&#34;]
@@ -1995,7 +2008,7 @@
     └── publish.py        # build → trivy scan → cosign sign → Zot push → register
 </code></pre><h3 id="202-local-development-stack">20.2 Local Development Stack</h3>
 <p><code>aau plugin dev</code> runs <code>docker compose up</code>. All services are local — no external dependencies.</p>
-<pre class="mermaid">graph TB
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">graph TB
     subgraph DockerCompose[&#34;Docker Compose — Local Dev Stack&#34;]
         subgraph AppLayer[&#34;Application&#34;]
             LAPP[&#34;Platform App (FastAPI :8080)&lt;br/&gt;&lt;i&gt;auth + orchestrator + registration routes&lt;/i&gt;&#34;]
@@ -2036,7 +2049,7 @@
 <li><code>&lt;YOUR_STRIPE_TEST_KEY_2&gt;</code> — <code>test-tenant-2</code> (Starter tier)</li>
 </ul>
 <h3 id="203-plugin-development-flow">20.3 Plugin Development Flow</h3>
-<pre class="mermaid">flowchart LR
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
     SCAFFOLD[&#34;aau plugin new my-plugin&lt;br/&gt;&lt;i&gt;Scaffolds: my_plugin.py, tests/, Dockerfile, manifest.json&lt;/i&gt;&#34;]
     --&gt; CODE[&#34;Implement LangGraph nodes&lt;br/&gt;&lt;i&gt;extend BasePlugin, define GraphState&lt;/i&gt;&#34;]
     --&gt; DEV[&#34;aau plugin dev&lt;br/&gt;&lt;i&gt;docker compose up + hot-reload&lt;/i&gt;&#34;]
@@ -2113,7 +2126,7 @@
 </span></span></code></pre></div><hr>
 <h2 id="21-plugin-example--code-review-pro-detailed">21. Plugin Example — Code Review Pro (Detailed)</h2>
 <h3 id="211-internal-langgraph-agent-graph">21.1 Internal LangGraph Agent Graph</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     INPUT[&#34;InputEnvelope&lt;br/&gt;&lt;i&gt;PR URL + context.secrets.github_token&lt;br/&gt;+ context.plugin_config.coding_standards&lt;/i&gt;&#34;]
     --&gt; FETCH[&#34;Diff Fetcher Node&lt;br/&gt;&lt;i&gt;GitHub API (token from context.secrets) → parsed diff&lt;/i&gt;&#34;]
     --&gt; SPLIT[&#34;File Splitter Node&lt;br/&gt;&lt;i&gt;Groups files by type/module&lt;/i&gt;&#34;]
@@ -2197,7 +2210,7 @@
 </table>
 <hr>
 <h2 id="22-data-storage-architecture">22. Data Storage Architecture</h2>
-<pre class="mermaid">graph TB
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">graph TB
     subgraph DataStores[&#34;Data Layer&#34;]
         subgraph Primary[&#34;Primary Stores&#34;]
             PG4[&#34;PostgreSQL 16&lt;br/&gt;&lt;i&gt;tenants, users, api_keys, tenant_secrets,&lt;br/&gt;plugins, plugin_versions, envelope_schemas,&lt;br/&gt;subscriptions, tenant_plugin_config,&lt;br/&gt;tasks, webhooks, execution_events&lt;/i&gt;&#34;]
@@ -2264,7 +2277,7 @@
 	</tbody>
 </table>
 <h4 id="gdpr-erasure-flow">GDPR Erasure Flow</h4>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     REQUEST[&#34;POST /v1/gdpr/erasure-request {user_id}&#34;]
     --&gt; VALIDATE2[&#34;Verify requester is user or tenant admin&#34;]
     --&gt; STREAM2[&#34;XADD stream:erasure {user_id, tenant_id}&#34;]
@@ -2281,7 +2294,7 @@
 
 <hr>
 <h2 id="23-deployment-architecture">23. Deployment Architecture</h2>
-<pre class="mermaid">graph TB
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">graph TB
     subgraph K8s[&#34;Kubernetes Cluster (cloud-agnostic, plain Deployments + PVCs)&#34;]
         subgraph AppLayer2[&#34;Application (single replica — v1)&#34;]
             APP3[&#34;Platform App&lt;br/&gt;&lt;i&gt;FastAPI + Uvicorn :8080&lt;br/&gt;auth, rate limiting, orchestrator,&lt;br/&gt;registration routes&lt;/i&gt;&#34;]
@@ -2407,7 +2420,7 @@
 	</tbody>
 </table>
 <h3 id="242-alerting-pipeline">24.2 Alerting Pipeline</h3>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart TD
     PROM3[&#34;Prometheus (scrapes every 15s)&#34;]
     --&gt; RULES[&#34;PrometheusRule alerts&#34;]
 
@@ -2628,7 +2641,7 @@
         
         <li><a href="/2025/12/crewai-vs-langgraph-building-the-same-multi-agent-system-in-both/">CrewAI vs LangGraph Building the Same Multi-Agent System in Both</a><span>A side-by-side comparison of CrewAI and LangGraph by implementing the same research assistant workflow in both frameworks.</span></li>
         
-        <li><a href="/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/">AI Agent Communication Protocols MCP, ACP, A2A, and ANP</a><span>An overview of the most important communication protocols for multi-agent systems, and how they enable interoperability and scalability.</span></li>
+        <li><a href="/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/">AI Agent Communication Protocols: MCP vs A2A, ACP and ANP</a><span>Compare MCP, A2A, ACP and ANP by purpose, discovery and task handling. Understand the ACP merger and choose a protocol for your agent architecture.</span></li>
         
     </ul>
 </section>
@@ -2661,38 +2674,95 @@
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2026   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 <script type="module">
 	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
 
 	mermaid.initialize({
-		startOnLoad: true,
-		theme: 'default',
-		handDrawn: true
-	});
-
-	const applyTheme = () => {
-		const newTheme = 'default';
-		mermaid.initialize({
-			startOnLoad: true,
-			theme: newTheme,
-			handDrawn: true
-		});
-	};
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === 'scheme') {
-			applyTheme();
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
 		}
 	});
 
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+	
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
 </script>
 
 

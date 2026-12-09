@@ -2,40 +2,37 @@
 <html>
 <head>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Building a Multi-Agent Debate System with LangGraph - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="canonical" href="https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/"><meta name="description" content="Practical guides to AI agents, agentic systems, and AI-native software engineering from Muthukrishnan.">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Build a Multi-Agent Debate System with LangGraph and Python - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/"><meta name="description" content="Build a runnable LangGraph debate with shared state, two debaters, a judge and bounded rounds. Test locally, then connect a model API.">
 	
-	<meta itemprop="name" content="Building a Multi-Agent Debate System with LangGraph">
-	<meta itemprop="description" content="Introduction Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. One interesting application of this paradigm is the concept of a “debate,” where different AI agents take on distinct personas to argue a topic from various viewpoints. This approach can help to uncover nuanced perspectives and lead to more robust and well-reasoned conclusions.
-In this article, we’ll explore a minimal multi-agent debate system built with Python and the powerful langgraph library. This system orchestrates a debate between two AI agents, with a third agent acting as a judge to determine the most accurate answer. We’ll dive into the product requirements, the system architecture, and the implementation details.">
+	<meta itemprop="name" content="Build a Multi-Agent Debate System with LangGraph and Python">
+	<meta itemprop="description" content="Build a runnable LangGraph debate with shared state, two debaters, a judge and bounded rounds. Test locally, then connect a model API.">
 	<meta itemprop="datePublished" content="2025-10-22T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2025-10-22T00:00:00+00:00">
-	<meta itemprop="wordCount" content="1032">
-	<meta itemprop="keywords" content="Ai,Multi-Agent-Systems,Langgraph,Python"><meta property="og:url" content="https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1460">
+	<meta itemprop="keywords" content="AI,Multi-Agent Systems,Langgraph,Python"><meta property="og:url" content="https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
-	<meta property="og:title" content="Building a Multi-Agent Debate System with LangGraph">
-	<meta property="og:description" content="Introduction Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. One interesting application of this paradigm is the concept of a “debate,” where different AI agents take on distinct personas to argue a topic from various viewpoints. This approach can help to uncover nuanced perspectives and lead to more robust and well-reasoned conclusions.
-In this article, we’ll explore a minimal multi-agent debate system built with Python and the powerful langgraph library. This system orchestrates a debate between two AI agents, with a third agent acting as a judge to determine the most accurate answer. We’ll dive into the product requirements, the system architecture, and the implementation details.">
+	<meta property="og:title" content="Build a Multi-Agent Debate System with LangGraph and Python">
+	<meta property="og:description" content="Build a runnable LangGraph debate with shared state, two debaters, a judge and bounded rounds. Test locally, then connect a model API.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-22T00:00:00+00:00">
-		<meta property="article:modified_time" content="2025-10-22T00:00:00+00:00">
-		<meta property="article:tag" content="Ai">
-		<meta property="article:tag" content="Multi-Agent-Systems">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
+		<meta property="article:tag" content="AI">
+		<meta property="article:tag" content="Multi-Agent Systems">
 		<meta property="article:tag" content="Langgraph">
 		<meta property="article:tag" content="Python">
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Building a Multi-Agent Debate System with LangGraph">
-	<meta name="twitter:description" content="Introduction Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. One interesting application of this paradigm is the concept of a “debate,” where different AI agents take on distinct personas to argue a topic from various viewpoints. This approach can help to uncover nuanced perspectives and lead to more robust and well-reasoned conclusions.
-In this article, we’ll explore a minimal multi-agent debate system built with Python and the powerful langgraph library. This system orchestrates a debate between two AI agents, with a third agent acting as a judge to determine the most accurate answer. We’ll dive into the product requirements, the system architecture, and the implementation details.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2025-10-22T00:00:00Z","datePublished":"2025-10-22T00:00:00Z","description":"Introduction Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. …","headline":"Building a Multi-Agent Debate System with LangGraph","mainEntityOfPage":{"@id":"https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/"}</script>
+	<meta name="twitter:title" content="Build a Multi-Agent Debate System with LangGraph and Python">
+	<meta name="twitter:description" content="Build a runnable LangGraph debate with shared state, two debaters, a judge and bounded rounds. Test locally, then connect a model API.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-12-09T00:00:00Z","datePublished":"2025-10-22T00:00:00Z","description":"Build a runnable LangGraph debate with shared state, two debaters, a judge and bounded rounds. Test locally, then connect a model API.","headline":"Build a Multi-Agent Debate System with LangGraph and Python","mainEntityOfPage":{"@id":"https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2025/10/building-a-multi-agent-debate-system-with-langgraph/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -43,62 +40,75 @@ In this article, we’ll explore a minimal multi-agent debate system built with 
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
     <div class="post-header">
     <div class="matter">
-        <h1 class="title">Building a Multi-Agent Debate System with LangGraph</h1>
+        <h1 class="title">Build a Multi-Agent Debate System with LangGraph and Python</h1>
         
         <div class="date">
             <span class="day">22</span>
@@ -115,157 +125,234 @@ In this article, we’ll explore a minimal multi-agent debate system built with 
 
     
     
-    <h2 id="introduction">Introduction</h2>
-<p>Multi-agent systems are a fascinating area of AI development, where multiple autonomous agents collaborate or compete to solve complex problems. One interesting application of this paradigm is the concept of a &ldquo;debate,&rdquo; where different AI agents take on distinct personas to argue a topic from various viewpoints. This approach can help to uncover nuanced perspectives and lead to more robust and well-reasoned conclusions.</p>
-<p>In this article, we&rsquo;ll explore a minimal multi-agent debate system built with Python and the powerful <code>langgraph</code> library. This system orchestrates a debate between two AI agents, with a third agent acting as a judge to determine the most accurate answer. We&rsquo;ll dive into the product requirements, the system architecture, and the implementation details.</p>
-<h2 id="project-overview">Project Overview</h2>
-<p>The goal of this project is to create a lightweight system that can host a structured debate on a given question. The system is designed to be simple, with a clear and predictable flow. The core idea is to leverage the different perspectives of the AI agents to produce a more comprehensive answer than a single agent could provide.</p>
-<h3 id="system-architecture">System Architecture</h3>
-<p>The system is composed of four main components:</p>
-<ul>
-<li><strong>Two Debater Agents:</strong> These agents have distinct &ldquo;personalities&rdquo; or reasoning approaches. In this implementation, we have:
-<ul>
-<li><strong>Agent 1 (Analytical):</strong> Focuses on data, evidence, and logical reasoning.</li>
-<li><strong>Agent 2 (Philosophical):</strong> Considers ethical implications, values, and broader perspectives.</li>
-</ul>
-</li>
-<li><strong>One Judge Agent:</strong> This agent&rsquo;s role is to evaluate the arguments presented by the debaters and provide a final, reasoned judgment.</li>
-<li><strong>A Moderator:</strong> This is not an agent itself, but rather the orchestration logic that manages the debate flow.</li>
-</ul>
+    <p>A multi-agent debate gives different agents a chance to challenge a proposed answer before a judge makes a recommendation. It can help expose missing assumptions, but agreement between agents is not proof that the answer is correct.</p>
+<p>The useful part is the workflow: each participant sees the evidence, responds to the previous arguments, and stops after a defined number of rounds. LangGraph gives us an explicit way to represent that state and control flow.</p>
+<p>Here is a complete Python example with two debaters and one judge. It runs locally with fixture responses, then uses the same graph for optional model calls.</p>
+<p>In this guide: <a href="#install-and-run">Complete implementation</a>, <a href="#connect-a-model">Model connection</a>, <a href="#make-the-judge-respond-to-evidence-not-agreement">Evidence sensitivity</a>.</p>
+<h2 id="the-debate-we-will-build">The Debate We Will Build</h2>
+<span id="introduction" class="article-anchor" aria-hidden="true"></span><span id="project-overview" class="article-anchor" aria-hidden="true"></span><span id="system-architecture" class="article-anchor" aria-hidden="true"></span>
+<p>The question is whether to add an index on <code>orders.customer_id</code>. We know the endpoint filters by that column, but we do not have an execution plan. One agent argues for the change, another challenges it, and the judge identifies what the evidence supports.</p>
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
+    A[Start] --&gt; B[Pro: propose and respond]
+    B --&gt; C[Con: challenge assumptions]
+    C --&gt; D{More rounds?}
+    D --&gt;|Yes| B
+    D --&gt;|No| E[Judge]
+    E --&gt; F[End]
+  </pre>
 
-<figure >
-    <a href="/images/langgraph-debate/architecture.svg">
-		<img src="/images/langgraph-debate/architecture.svg" alt="A question and optional context enter the LangGraph moderator, which controls three agents: an analytical debater focused on evidence and logic, a philosophical debater focused on values and implications, and a judge. The moderator is orchestration code, not a fourth LLM agent." loading="lazy" decoding="async" />
-    </a>
-    
-    
-</figure>
-
-
-<p>The debate follows a structured format:</p>
-<ol>
-<li><strong>Opening Arguments:</strong> Each debater presents their initial position.</li>
-<li><strong>Rebuttal Phase:</strong> The debaters respond to each other&rsquo;s arguments for a set number of rounds (in this case, two).</li>
-<li><strong>Conclusion:</strong> Each debater provides a final summary of their position.</li>
-<li><strong>Judgment:</strong> The judge evaluates the entire debate and provides a final answer, along with reasoning and a confidence score.</li>
-</ol>
-
-<figure >
-    <a href="/images/langgraph-debate/flow.svg">
-		<img src="/images/langgraph-debate/flow.svg" alt="Fixed debate flow: Agent 1 then Agent 2 give openings, rebuttal round one, rebuttal round two, and conclusions. The judge then reads the full debate and the graph reaches END. This example uses a fixed sequence rather than response-based stopping." loading="lazy" decoding="async" />
-    </a>
-    
-    
-</figure>
-
-
-<h2 id="implementation-with-langgraph">Implementation with <code>langgraph</code></h2>
-<p>The orchestration of the debate is handled by <code>langgraph</code>, a library that allows you to build stateful, multi-agent applications. At its core, <code>langgraph</code> uses a state machine approach, where each step in the debate is a node in the graph.</p>
-<p>The state of our debate is managed in a <code>GraphState</code> object, which is a TypedDict that holds information such as the current round, the debate log, and the messages from each agent.</p>
-<p>Here&rsquo;s a simplified view of how the debate graph is constructed:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>workflow <span style="color:#0550ae">=</span> StateGraph<span style="color:#1f2328">(</span>GraphState<span style="color:#1f2328">)</span>
+<p>This is sequential deliberation. The second debater sees the first response, and later rounds see the full transcript. Two rounds mean four debater calls and one judge call.</p>
+<h2 id="state-and-node-responsibilities">State and Node Responsibilities</h2>
+<span id="input-and-output" class="article-anchor" aria-hidden="true"></span><span id="input" class="article-anchor" aria-hidden="true"></span>
+<table>
+	<thead>
+			<tr>
+					<th>State field</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>question</code></td>
+					<td>The decision being discussed</td>
+			</tr>
+			<tr>
+					<td><code>evidence</code></td>
+					<td>Facts supplied to every participant</td>
+			</tr>
+			<tr>
+					<td><code>history</code></td>
+					<td>Public arguments accumulated in order</td>
+			</tr>
+			<tr>
+					<td><code>round</code></td>
+					<td>Completed pro turns</td>
+			</tr>
+			<tr>
+					<td><code>max_rounds</code></td>
+					<td>The configured stopping point</td>
+			</tr>
+			<tr>
+					<td><code>verdict</code></td>
+					<td>The judge&rsquo;s final recommendation</td>
+			</tr>
+	</tbody>
+</table>
+<p>The history uses an append reducer. Each node returns only the new entry, and LangGraph combines it with the existing list. Returning the entire history from a node with this reducer would duplicate earlier messages.</p>
+<p>The <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph Graph API documentation</a> explains state updates, reducers, and conditional edges. Our graph uses those pieces to keep the loop visible rather than hiding it inside a prompt.</p>
+<h2 id="install-and-run">Install and Run</h2>
+<span id="implementation-with-langgraph" class="article-anchor" aria-hidden="true"></span><span id="how-to-run-the-system" class="article-anchor" aria-hidden="true"></span><span id="output" class="article-anchor" aria-hidden="true"></span>
+<p>Use Python 3.11 or later. The example was checked with LangGraph 1.2.25:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m venv .venv
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">source</span> .venv/bin/activate
+</span></span><span style="display:flex;"><span>python -m pip install <span style="color:#953800">langgraph</span><span style="color:#0550ae">==</span>1.2.25
+</span></span></code></pre></div><p>Save this as <code>debate.py</code>, or <a href="/downloads/agent-guides/debate.py">download the complete script</a>.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#0a3069">&#34;&#34;&#34;A bounded LangGraph debate. Recorded fixture responses unless --live.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">typing</span> <span style="color:#cf222e">import</span> Annotated<span style="color:#1f2328">,</span> TypedDict
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">argparse</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">operator</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">os</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">langgraph.graph</span> <span style="color:#cf222e">import</span> StateGraph<span style="color:#1f2328">,</span> START<span style="color:#1f2328">,</span> END
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># Add nodes for each debate phase</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent1_opening&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>_agent1_opening<span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent2_opening&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>_agent2_opening<span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent1_rebuttal1&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>_agent1_rebuttal1<span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent2_rebuttal1&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>_agent2_rebuttal1<span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># ... and so on for all rounds</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>_judge<span style="color:#1f2328">)</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># Define the debate flow</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>set_entry_point<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent1_opening&#34;</span><span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent1_opening&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;agent2_opening&#34;</span><span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent2_opening&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;agent1_rebuttal1&#34;</span><span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># ... and so on, linking all the steps in sequence</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;agent2_conclusion&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span>workflow<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">,</span> END<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">class</span> <span style="color:#1f2328">DebateState</span><span style="color:#1f2328">(</span>TypedDict<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    question<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
+</span></span><span style="display:flex;"><span>    evidence<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
+</span></span><span style="display:flex;"><span>    history<span style="color:#1f2328">:</span> Annotated<span style="color:#1f2328">[</span><span style="color:#6639ba">list</span><span style="color:#1f2328">[</span><span style="color:#6639ba">str</span><span style="color:#1f2328">],</span> operator<span style="color:#0550ae">.</span>add<span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">round</span><span style="color:#1f2328">:</span> <span style="color:#6639ba">int</span>
+</span></span><span style="display:flex;"><span>    max_rounds<span style="color:#1f2328">:</span> <span style="color:#6639ba">int</span>
+</span></span><span style="display:flex;"><span>    verdict<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>graph <span style="color:#0550ae">=</span> workflow<span style="color:#0550ae">.</span>compile<span style="color:#1f2328">()</span>
-</span></span></code></pre></div><p>Each node in the graph is a function that takes the current state as input, invokes the appropriate agent, and returns an update to the state. This makes it easy to manage the flow of the debate and keep track of the conversation history.</p>
-
-<figure >
-    <a href="/images/langgraph-debate/state.svg">
-		<img src="/images/langgraph-debate/state.svg" alt="A debate node receives the current GraphState, including round and history, invokes its agent, and returns an update recording the response. The next graph node reads the updated state. Conceptually, the state carries the round, debate log, and each agent&#39;s messages." loading="lazy" decoding="async" />
-    </a>
-    
-    
-</figure>
-
-
-<h2 id="agent-prompts">Agent Prompts</h2>
-<p>The behavior of each agent is guided by a carefully crafted system prompt. These prompts define the agent&rsquo;s persona, its role in the debate, and the guidelines it should follow.</p>
-<h3 id="debater-1-analytical">Debater 1 (Analytical)</h3>
-<pre tabindex="0"><code>You are Agent 1 in a structured debate. Your approach is analytical and data-driven.
-
-Your role:
-- Present arguments based on empirical evidence, statistics, and logical reasoning
-- Focus on practical implications and real-world outcomes
-- Challenge opposing arguments with concrete counterexamples
-- Remain objective and fact-focused in your analysis
-</code></pre><h3 id="debater-2-philosophical">Debater 2 (Philosophical)</h3>
-<pre tabindex="0"><code>You are Agent 2 in a structured debate. Your approach is philosophical and ethical.
-
-Your role:
-- Consider broader implications, values, and long-term consequences
-- Examine underlying assumptions and principles
-- Explore edge cases and potential unintended effects
-- Consider multiple stakeholder perspectives
-</code></pre><h3 id="judge">Judge</h3>
-<pre tabindex="0"><code>You are an impartial judge evaluating a debate between two agents.
-
-Your task:
-- Carefully review all arguments presented by both debaters
-- Evaluate the logical consistency, evidence quality, and persuasiveness of each side
-- Determine which position is most accurate or well-supported
-- Provide a clear judgment with detailed reasoning
-</code></pre><p>These prompts are combined with the debate question and the conversation history to generate the full prompt for each agent at each step of the debate.</p>
-<h2 id="input-and-output">Input and Output</h2>
-<p>The system is designed to be simple to use, with a single API endpoint for initiating a debate. The input is a JSON object containing the debate question and an optional context string.</p>
-<h3 id="input">Input</h3>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#1f2328">{</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;question&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Is nuclear energy a good solution to climate change?&#34;</span><span style="color:#1f2328">,</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;context&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Optional background information relevant to the question&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>FIXTURES <span style="color:#0550ae">=</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;An index can reduce reads for the frequent customer_id filter.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0a3069">&#34;con&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;We lack an execution plan. An index also adds write overhead.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Inspect EXPLAIN ANALYZE on representative data before deciding.&#34;</span><span style="color:#1f2328">,</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
-</span></span></code></pre></div><p>The output is also a JSON object, which includes the complete debate log, the final judgment from the judge, the reasoning behind the judgment, and a confidence score.</p>
-<h3 id="output">Output</h3>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#1f2328">{</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;debate_log&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">{</span><span style="color:#0550ae">&#34;agent&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;agent1&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;message&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;...&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;round&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">1</span><span style="color:#1f2328">},</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">{</span><span style="color:#0550ae">&#34;agent&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;agent2&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;message&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;...&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;round&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">1</span><span style="color:#1f2328">},</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">...</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">],</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;final_judgment&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Based on the arguments presented, nuclear energy is...&#34;</span><span style="color:#1f2328">,</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;reasoning&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;The judge&#39;s reasoning for the decision&#34;</span><span style="color:#1f2328">,</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;confidence&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">0.85</span>
-</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
-</span></span></code></pre></div><h2 id="how-to-run-the-system">How to Run the System</h2>
-<p>Running a debate is straightforward. You simply instantiate the <code>DebateOrchestrator</code> and call the <code>run_debate</code> method with your question.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">src.orchestrator</span> <span style="color:#cf222e">import</span> DebateOrchestrator
-</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">src.models</span> <span style="color:#cf222e">import</span> DebateInput
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># Initialize the orchestrator</span>
-</span></span><span style="display:flex;"><span>orchestrator <span style="color:#0550ae">=</span> DebateOrchestrator<span style="color:#1f2328">()</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># Define the debate input</span>
-</span></span><span style="display:flex;"><span>debate_input <span style="color:#0550ae">=</span> DebateInput<span style="color:#1f2328">(</span>
-</span></span><span style="display:flex;"><span>    question<span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;Is nuclear energy a good solution to climate change?&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">build_graph</span><span style="color:#1f2328">(</span>complete<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">speak</span><span style="color:#1f2328">(</span>state<span style="color:#1f2328">,</span> role<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        prompt <span style="color:#0550ae">=</span> <span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;Question: </span><span style="color:#0a3069">{</span>state<span style="color:#1f2328">[</span><span style="color:#0a3069">&#39;question&#39;</span><span style="color:#1f2328">]</span><span style="color:#0a3069">}</span><span style="color:#0a3069">\n</span><span style="color:#0a3069">Evidence: </span><span style="color:#0a3069">{</span>state<span style="color:#1f2328">[</span><span style="color:#0a3069">&#39;evidence&#39;</span><span style="color:#1f2328">]</span><span style="color:#0a3069">}</span><span style="color:#0a3069">\n</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;Prior discussion:</span><span style="color:#0a3069">\n</span><span style="color:#0a3069">&#34;</span> <span style="color:#0550ae">+</span> <span style="color:#0a3069">&#34;</span><span style="color:#0a3069">\n</span><span style="color:#0a3069">&#34;</span><span style="color:#0550ae">.</span>join<span style="color:#1f2328">(</span>state<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;history&#34;</span><span style="color:#1f2328">])</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> complete<span style="color:#1f2328">(</span>role<span style="color:#1f2328">,</span> prompt<span style="color:#1f2328">)</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># Run the debate</span>
-</span></span><span style="display:flex;"><span>result <span style="color:#0550ae">=</span> orchestrator<span style="color:#0550ae">.</span>run_debate<span style="color:#1f2328">(</span>debate_input<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">pro</span><span style="color:#1f2328">(</span>state<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;history&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;pro: &#34;</span> <span style="color:#0550ae">+</span> speak<span style="color:#1f2328">(</span>state<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">)],</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#0a3069">&#34;round&#34;</span><span style="color:#1f2328">:</span> state<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;round&#34;</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">+</span> <span style="color:#0550ae">1</span><span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># Print the results</span>
-</span></span><span style="display:flex;"><span><span style="color:#6639ba">print</span><span style="color:#1f2328">(</span>result<span style="color:#0550ae">.</span>final_judgment<span style="color:#1f2328">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#6639ba">print</span><span style="color:#1f2328">(</span>result<span style="color:#0550ae">.</span>reasoning<span style="color:#1f2328">)</span>
-</span></span></code></pre></div><p>This minimal multi-agent debate system demonstrates how <code>langgraph</code> can be used to create sophisticated, multi-agent workflows. By orchestrating a debate between agents with different perspectives, we can generate more comprehensive and well-reasoned answers to complex questions.</p>
-<p>While this system is simple, it provides a solid foundation for more advanced applications. Future improvements could include:</p>
-<ul>
-<li><strong>Tool Use:</strong> Allowing agents to access external tools for fact-checking or data retrieval.</li>
-<li><strong>Dynamic Routing:</strong> Implementing more complex logic to control the flow of the debate based on the agents&rsquo; responses.</li>
-<li><strong>More Agents:</strong> Adding more agents with different personas to further enrich the debate.</li>
-</ul>
-<p>Multi-agent systems are a powerful tool for tackling complex problems, and the debate paradigm is a compelling way to leverage their potential.</p>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">con</span><span style="color:#1f2328">(</span>state<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;history&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;con: &#34;</span> <span style="color:#0550ae">+</span> speak<span style="color:#1f2328">(</span>state<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;con&#34;</span><span style="color:#1f2328">)]}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">judge</span><span style="color:#1f2328">(</span>state<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;verdict&#34;</span><span style="color:#1f2328">:</span> speak<span style="color:#1f2328">(</span>state<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">)}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">next_step</span><span style="color:#1f2328">(</span>state<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;pro&#34;</span> <span style="color:#cf222e">if</span> state<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;round&#34;</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">&lt;</span> state<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;max_rounds&#34;</span><span style="color:#1f2328">]</span> <span style="color:#cf222e">else</span> <span style="color:#0a3069">&#34;judge&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    graph <span style="color:#0550ae">=</span> StateGraph<span style="color:#1f2328">(</span>DebateState<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">,</span> pro<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;con&#34;</span><span style="color:#1f2328">,</span> con<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_node<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">,</span> judge<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span>START<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;con&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_conditional_edges<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;con&#34;</span><span style="color:#1f2328">,</span> next_step<span style="color:#1f2328">,</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">})</span>
+</span></span><span style="display:flex;"><span>    graph<span style="color:#0550ae">.</span>add_edge<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">,</span> END<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> graph<span style="color:#0550ae">.</span>compile<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">live_completion</span><span style="color:#1f2328">():</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">from</span> <span style="color:#24292e">openai</span> <span style="color:#cf222e">import</span> OpenAI
+</span></span><span style="display:flex;"><span>    client <span style="color:#0550ae">=</span> OpenAI<span style="color:#1f2328">(</span>timeout<span style="color:#0550ae">=</span><span style="color:#0550ae">30</span><span style="color:#1f2328">,</span> max_retries<span style="color:#0550ae">=</span><span style="color:#0550ae">1</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    model <span style="color:#0550ae">=</span> os<span style="color:#0550ae">.</span>environ<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;DEBATE_MODEL&#34;</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>    roles <span style="color:#0550ae">=</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;pro&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Propose the strongest case for the change. Address objections.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;con&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Challenge the change. Identify missing evidence and alternatives.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;judge&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Compare the claims with the supplied evidence. State uncertainty &#34;</span>
+</span></span><span style="display:flex;"><span>                 <span style="color:#0a3069">&#34;and recommend a next step. Agreement does not prove correctness.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">complete</span><span style="color:#1f2328">(</span>role<span style="color:#1f2328">,</span> prompt<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        response <span style="color:#0550ae">=</span> client<span style="color:#0550ae">.</span>responses<span style="color:#0550ae">.</span>create<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>            model<span style="color:#0550ae">=</span>model<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>            instructions<span style="color:#0550ae">=</span>roles<span style="color:#1f2328">[</span>role<span style="color:#1f2328">]</span> <span style="color:#0550ae">+</span> <span style="color:#0a3069">&#34; Use at most 100 words. Do not invent evidence.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#6639ba">input</span><span style="color:#0550ae">=</span>prompt<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>            max_output_tokens<span style="color:#0550ae">=</span><span style="color:#0550ae">500</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">if</span> response<span style="color:#0550ae">.</span>status <span style="color:#0550ae">!=</span> <span style="color:#0a3069">&#34;completed&#34;</span> <span style="color:#0550ae">or</span> <span style="color:#0550ae">not</span> response<span style="color:#0550ae">.</span>output_text<span style="color:#0550ae">.</span>strip<span style="color:#1f2328">():</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">raise</span> RuntimeError<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Model did not return a complete response&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> response<span style="color:#0550ae">.</span>output_text
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> complete
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>DEFAULT_QUESTION <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;Should we add an index on orders.customer_id?&#34;</span>
+</span></span><span style="display:flex;"><span>DEFAULT_EVIDENCE <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;The endpoint filters by customer_id. No query plan is available.&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">run_debate</span><span style="color:#1f2328">(</span>complete<span style="color:#1f2328">,</span> rounds<span style="color:#0550ae">=</span><span style="color:#0550ae">2</span><span style="color:#1f2328">,</span> question<span style="color:#0550ae">=</span>DEFAULT_QUESTION<span style="color:#1f2328">,</span> evidence<span style="color:#0550ae">=</span>DEFAULT_EVIDENCE<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> <span style="color:#0550ae">not</span> <span style="color:#0550ae">1</span> <span style="color:#0550ae">&lt;=</span> rounds <span style="color:#0550ae">&lt;=</span> <span style="color:#0550ae">5</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">raise</span> ValueError<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;rounds must be between 1 and 5&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> build_graph<span style="color:#1f2328">(</span>complete<span style="color:#1f2328">)</span><span style="color:#0550ae">.</span>invoke<span style="color:#1f2328">({</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;question&#34;</span><span style="color:#1f2328">:</span> question<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;evidence&#34;</span><span style="color:#1f2328">:</span> evidence<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;history&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[],</span> <span style="color:#0a3069">&#34;round&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;max_rounds&#34;</span><span style="color:#1f2328">:</span> rounds<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;verdict&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">},</span> config<span style="color:#0550ae">=</span><span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;recursion_limit&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">20</span><span style="color:#1f2328">})</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#953800">__name__</span> <span style="color:#0550ae">==</span> <span style="color:#0a3069">&#34;__main__&#34;</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>    parser <span style="color:#0550ae">=</span> argparse<span style="color:#0550ae">.</span>ArgumentParser<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>    parser<span style="color:#0550ae">.</span>add_argument<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;--live&#34;</span><span style="color:#1f2328">,</span> action<span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;store_true&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    parser<span style="color:#0550ae">.</span>add_argument<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;--rounds&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6639ba">type</span><span style="color:#0550ae">=</span><span style="color:#6639ba">int</span><span style="color:#1f2328">,</span> default<span style="color:#0550ae">=</span><span style="color:#0550ae">2</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    parser<span style="color:#0550ae">.</span>add_argument<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;--question&#34;</span><span style="color:#1f2328">,</span> default<span style="color:#0550ae">=</span>DEFAULT_QUESTION<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    parser<span style="color:#0550ae">.</span>add_argument<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;--evidence&#34;</span><span style="color:#1f2328">,</span> default<span style="color:#0550ae">=</span>DEFAULT_EVIDENCE<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    args <span style="color:#0550ae">=</span> parser<span style="color:#0550ae">.</span>parse_args<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>    complete <span style="color:#0550ae">=</span> live_completion<span style="color:#1f2328">()</span> <span style="color:#cf222e">if</span> args<span style="color:#0550ae">.</span>live <span style="color:#cf222e">else</span> <span style="color:#cf222e">lambda</span> role<span style="color:#1f2328">,</span> prompt<span style="color:#1f2328">:</span> FIXTURES<span style="color:#1f2328">[</span>role<span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>    result <span style="color:#0550ae">=</span> run_debate<span style="color:#1f2328">(</span>complete<span style="color:#1f2328">,</span> args<span style="color:#0550ae">.</span>rounds<span style="color:#1f2328">,</span> args<span style="color:#0550ae">.</span>question<span style="color:#1f2328">,</span> args<span style="color:#0550ae">.</span>evidence<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;mode=&#34;</span> <span style="color:#0550ae">+</span> <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;live&#34;</span> <span style="color:#cf222e">if</span> args<span style="color:#0550ae">.</span>live <span style="color:#cf222e">else</span> <span style="color:#0a3069">&#34;fixture&#34;</span><span style="color:#1f2328">))</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;</span><span style="color:#0a3069">\n</span><span style="color:#0a3069">&#34;</span><span style="color:#0550ae">.</span>join<span style="color:#1f2328">(</span>result<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;history&#34;</span><span style="color:#1f2328">]))</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;judge: &#34;</span> <span style="color:#0550ae">+</span> result<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;verdict&#34;</span><span style="color:#1f2328">])</span>
+</span></span></code></pre></div><p>Run the local fixture:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python debate.py
+</span></span></code></pre></div><p>It prints this transcript:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>mode=fixture
+</span></span><span style="display:flex;"><span>pro: An index can reduce reads for the frequent customer_id filter.
+</span></span><span style="display:flex;"><span>con: We lack an execution plan. An index also adds write overhead.
+</span></span><span style="display:flex;"><span>pro: An index can reduce reads for the frequent customer_id filter.
+</span></span><span style="display:flex;"><span>con: We lack an execution plan. An index also adds write overhead.
+</span></span><span style="display:flex;"><span>judge: Inspect EXPLAIN ANALYZE on representative data before deciding.
+</span></span></code></pre></div><p>These are fixed responses for checking the graph. The repeated arguments are expected because the fixture ignores its prompt. This output demonstrates state accumulation and stopping behavior, not a measured improvement from debate.</p>
+<h2 id="connect-a-model">Connect a Model</h2>
+<span id="agent-prompts" class="article-anchor" aria-hidden="true"></span><span id="debater-1-analytical" class="article-anchor" aria-hidden="true"></span><span id="debater-2-philosophical" class="article-anchor" aria-hidden="true"></span><span id="judge" class="article-anchor" aria-hidden="true"></span>
+<p>The <code>complete(role, prompt)</code> boundary separates orchestration from generation. The graph does not need to know which provider produces the text.</p>
+<p>The included live adapter uses the <a href="https://platform.openai.com/docs/api-reference/responses/create">OpenAI Responses API</a>. Install the client, choose a model available to your account, and run:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m pip install <span style="color:#953800">openai</span><span style="color:#0550ae">==</span>3.66.0
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">export</span> <span style="color:#953800">DEBATE_MODEL</span><span style="color:#0550ae">=</span>your_available_model_id
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># Set OPENAI_API_KEY in your environment.</span>
+</span></span><span style="display:flex;"><span>python debate.py --live
+</span></span></code></pre></div><p>Live output will vary and incurs API costs. The adapter limits output tokens, sets a request timeout, and rejects incomplete responses. It asks the debaters to address the supplied evidence rather than invent facts to defend a persona.</p>
+<p>The program stops if a model call fails. For a production service, record that failed run and return a clear incomplete result. Repeating the entire debate after a transient error may duplicate work and cost; add retries deliberately at the appropriate boundary.</p>
+<h2 id="why-bound-the-rounds">Why Bound the Rounds?</h2>
+<p>More discussion does not necessarily create more information. Agents can repeat themselves, become more confident, or converge on the same mistake. Here <code>max_rounds</code> is checked before execution, and the graph has a recursion limit as a second guard against an unintended loop.</p>
+<p>If you change the graph, keep its recursion limit consistent with the maximum path length. Also set a total deadline and cost budget around the full request. A per-call timeout alone does not bound an arbitrarily long workflow.</p>
+<p>For larger transcripts, decide what context each participant actually needs. A summary can reduce input cost, but it can also remove the evidence behind an objection. Preserve the original transcript for inspection even if later rounds use a shorter working context.</p>
+<h2 id="make-the-judge-respond-to-evidence-not-agreement">Make the Judge Respond to Evidence, Not Agreement</h2>
+<p>The same question can require different recommendations as evidence changes. Use this as a small evaluation design:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Supplied evidence</th>
+					<th>A defensible recommendation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>No execution plan or representative timings</td>
+					<td>Request measurement before deciding</td>
+			</tr>
+			<tr>
+					<td>Selective reads, measured latency reduction, acceptable write overhead</td>
+					<td>Consider the index, subject to the deployment constraints</td>
+			</tr>
+			<tr>
+					<td>Mostly writes, low selectivity, no measured read benefit</td>
+					<td>Question the index and investigate alternatives</td>
+			</tr>
+	</tbody>
+</table>
+<p>These are expected reasoning conditions, not results from a model benchmark. Test whether the verdict changes for the right reason. A judge that recommends the index in all three cases may be following the pro agent rather than the evidence.</p>
+<p>The script accepts a custom question, evidence, and round count:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python debate.py --rounds <span style="color:#0550ae">1</span> <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  --question <span style="color:#0a3069">&#34;Should we add an index on orders.customer_id?&#34;</span> <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  --evidence <span style="color:#0a3069">&#34;No query plan or representative timing is available.&#34;</span>
+</span></span></code></pre></div><p>The fixture mode still returns its recorded text. Add <code>--live</code> after configuring the model to test evidence sensitivity. Compare one round with two rounds using the same tasks and evaluator. Record whether the extra discussion improved the decision enough to justify its cost.</p>
+<p>The <a href="/downloads/agent-guides/test_lab.py">lab&rsquo;s tests</a> check the mechanical requirements separately: later speakers receive earlier arguments, the transcript is appended once, and the judge runs after the configured number of rounds. Those tests can pass even when the reasoning is poor. Keeping the two evaluations separate makes failures easier to diagnose.</p>
+<h2 id="how-to-evaluate-whether-debate-helps">How to Evaluate Whether Debate Helps</h2>
+<p>Compare debate with a single-agent baseline on a held-out set of decisions. Give both versions the same evidence and report their execution budgets. A five-call workflow should not get credit for an unexplained advantage over a one-call baseline.</p>
+<p>Measure answer correctness where it is checkable, unsupported claims, missed constraints, latency, and total cost. Have a separate evaluator review the result. The debate judge is part of the system being tested, so its own confidence should not become the ground-truth label.</p>
+<p>For coding decisions, run relevant tests or measurements after the discussion. In this index example, an actual execution plan and representative timings are more useful than a third agent expressing agreement.</p>
+<p>Use the <a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">agent evaluation harness</a> to organize that comparison. If a verdict proposes an action, pass it through a <a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">validation loop</a> before execution. The graph produces a recommendation; the application still owns the decision to act.</p>
 
     
 
@@ -340,12 +427,97 @@ Your task:
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2025   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
+
+<script type="module">
+	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
+
+	mermaid.initialize({
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
+		}
+	});
+
+	
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
+</script>
+
 
 	
 </body>

@@ -2,40 +2,37 @@
 <html>
 <head>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Monte Carlo Tree Search from Games to LLMs - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="canonical" href="https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/"><meta name="description" content="Practical guides to AI agents, agentic systems, and AI-native software engineering from Muthukrishnan.">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Monte Carlo Tree Search Explained: UCT, Python and LLM Planning - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/"><meta name="description" content="Understand the four MCTS steps, work through a UCT calculation, and run a complete Python example before applying tree search to LLM agents.">
 	
-	<meta itemprop="name" content="Monte Carlo Tree Search from Games to LLMs">
-	<meta itemprop="description" content="Concept Introduction Monte Carlo Tree Search (MCTS) is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search tree incrementally, guided by the results of random simulations (the “Monte Carlo” part), balancing exploration of new paths against exploitation of paths that have proven successful.
-Unlike minimax, MCTS does not require a handcrafted evaluation function for game states. Instead, it estimates state values by sampling the outcomes of many simulated playthroughs. This makes it applicable to games like Go with astronomical branching factors, and more recently to reasoning problems in LLMs.">
+	<meta itemprop="name" content="Monte Carlo Tree Search Explained: UCT, Python and LLM Planning">
+	<meta itemprop="description" content="Understand the four MCTS steps, work through a UCT calculation, and run a complete Python example before applying tree search to LLM agents.">
 	<meta itemprop="datePublished" content="2025-10-07T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2025-10-07T00:00:00+00:00">
-	<meta itemprop="wordCount" content="856">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1568">
 	<meta itemprop="keywords" content="AI Agents,Algorithms,MCTS,Planning"><meta property="og:url" content="https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
-	<meta property="og:title" content="Monte Carlo Tree Search from Games to LLMs">
-	<meta property="og:description" content="Concept Introduction Monte Carlo Tree Search (MCTS) is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search tree incrementally, guided by the results of random simulations (the “Monte Carlo” part), balancing exploration of new paths against exploitation of paths that have proven successful.
-Unlike minimax, MCTS does not require a handcrafted evaluation function for game states. Instead, it estimates state values by sampling the outcomes of many simulated playthroughs. This makes it applicable to games like Go with astronomical branching factors, and more recently to reasoning problems in LLMs.">
+	<meta property="og:title" content="Monte Carlo Tree Search Explained: UCT, Python and LLM Planning">
+	<meta property="og:description" content="Understand the four MCTS steps, work through a UCT calculation, and run a complete Python example before applying tree search to LLM agents.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ai-agents">
 		<meta property="article:published_time" content="2025-10-07T00:00:00+00:00">
-		<meta property="article:modified_time" content="2025-10-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
 		<meta property="article:tag" content="AI Agents">
 		<meta property="article:tag" content="Algorithms">
 		<meta property="article:tag" content="MCTS">
 		<meta property="article:tag" content="Planning">
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Monte Carlo Tree Search from Games to LLMs">
-	<meta name="twitter:description" content="Concept Introduction Monte Carlo Tree Search (MCTS) is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search tree incrementally, guided by the results of random simulations (the “Monte Carlo” part), balancing exploration of new paths against exploitation of paths that have proven successful.
-Unlike minimax, MCTS does not require a handcrafted evaluation function for game states. Instead, it estimates state values by sampling the outcomes of many simulated playthroughs. This makes it applicable to games like Go with astronomical branching factors, and more recently to reasoning problems in LLMs.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2025-10-07T00:00:00Z","datePublished":"2025-10-07T00:00:00Z","description":"Concept Introduction Monte Carlo Tree Search (MCTS) is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search …","headline":"Monte Carlo Tree Search from Games to LLMs","mainEntityOfPage":{"@id":"https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/"}</script>
+	<meta name="twitter:title" content="Monte Carlo Tree Search Explained: UCT, Python and LLM Planning">
+	<meta name="twitter:description" content="Understand the four MCTS steps, work through a UCT calculation, and run a complete Python example before applying tree search to LLM agents.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-12-09T00:00:00Z","datePublished":"2025-10-07T00:00:00Z","description":"Understand the four MCTS steps, work through a UCT calculation, and run a complete Python example before applying tree search to LLM agents.","headline":"Monte Carlo Tree Search Explained: UCT, Python and LLM Planning","mainEntityOfPage":{"@id":"https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2025/10/monte-carlo-tree-search-from-games-to-llms/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -43,62 +40,75 @@ Unlike minimax, MCTS does not require a handcrafted evaluation function for game
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
     <div class="post-header">
     <div class="matter">
-        <h1 class="title">Monte Carlo Tree Search from Games to LLMs</h1>
+        <h1 class="title">Monte Carlo Tree Search Explained: UCT, Python and LLM Planning</h1>
         
         <div class="date">
             <span class="day">07</span>
@@ -115,53 +125,255 @@ Unlike minimax, MCTS does not require a handcrafted evaluation function for game
 
     
     
-    <h2 id="concept-introduction">Concept Introduction</h2>
-<p><strong>Monte Carlo Tree Search (MCTS)</strong> is a heuristic search algorithm for finding optimal decisions in large search spaces. It builds a search tree incrementally, guided by the results of random simulations (the &ldquo;Monte Carlo&rdquo; part), balancing exploration of new paths against exploitation of paths that have proven successful.</p>
-<p>Unlike minimax, MCTS does not require a handcrafted evaluation function for game states. Instead, it estimates state values by sampling the outcomes of many simulated playthroughs. This makes it applicable to games like Go with astronomical branching factors, and more recently to reasoning problems in LLMs.</p>
-<h2 id="algorithms--math">Algorithms &amp; Math</h2>
-<p>The MCTS algorithm iterates through four main steps:</p>
+    <p>Monte Carlo Tree Search (MCTS) is a way to choose an action when exploring every possible future is too expensive. It builds a search tree gradually, tries possible continuations, and spends more of its search budget on paths that look promising.</p>
+<p>For an AI agent, a node might represent a partial plan and an edge might represent the next tool call. Before connecting it to an LLM, it helps to understand the search loop in an environment where you can calculate the reward yourself.</p>
+<p>In this guide: <a href="#uct-with-actual-numbers">UCT calculation</a>, <a href="#a-complete-python-example">Python example</a>, <a href="#check-the-search-against-an-exact-reference">Exact reference</a>, <a href="#applying-mcts-to-llm-agents">LLM planning</a>.</p>
+<h2 id="the-four-steps-of-mcts">The Four Steps of MCTS</h2>
+<span id="concept-introduction" class="article-anchor" aria-hidden="true"></span>
+<p>Each iteration does four things:</p>
 <ol>
-<li><strong>Selection</strong>: Starting from the root of the tree (the current state), we traverse down the tree by selecting the most promising child node at each step until we reach a leaf node. The &ldquo;most promising&rdquo; child is typically chosen using the UCT formula.</li>
-<li><strong>Expansion</strong>: If the selected leaf node is not a terminal state (i.e., the game isn&rsquo;t over), we expand the tree by creating one or more new child nodes representing possible next moves.</li>
-<li><strong>Simulation</strong>: From one of the new child nodes, we run a simulation (also called a &ldquo;playout&rdquo; or &ldquo;rollout&rdquo;). This involves choosing moves (often randomly or with a simple heuristic) until the end of the game.</li>
-<li><strong>Backpropagation</strong>: The outcome of the simulation (win, loss, or draw) is then propagated back up the tree from the new node to the root. We update the statistics (number of visits and wins) of each node along the path.</li>
+<li><strong>Selection:</strong> Follow existing branches using a rule that balances observed reward with exploration.</li>
+<li><strong>Expansion:</strong> Add an action that has not been tried at the selected node.</li>
+<li><strong>Simulation:</strong> Continue from that action until a terminal state or evaluation limit.</li>
+<li><strong>Backpropagation:</strong> Update visit counts and accumulated reward along the path back to the root.</li>
 </ol>
-<p>This process is repeated many times. To make a move, we simply choose the child of the root node with the highest number of visits.</p>
-<pre class="mermaid">graph TD
-    A[Root] --&gt; B{Selection};
-    B --&gt; C{Expansion};
-    C --&gt; D{Simulation};
-    D --&gt; E{Backpropagation};
-    E --&gt; A;
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
+    A[Select a path] --&gt; B[Expand one action]
+    B --&gt; C[Simulate a continuation]
+    C --&gt; D[Update ancestors]
+    D --&gt; A
   </pre>
 
-<p>The magic of balancing exploration and exploitation happens in the <strong>Selection</strong> phase, thanks to the <strong>UCT formula</strong>:</p>
-<p><code>UCT = (W / N) + C * sqrt(ln(T) / N)</code></p>
-<p>Where:</p>
-<ul>
-<li><code>W</code> is the number of wins for the node.</li>
-<li><code>N</code> is the number of visits to the node.</li>
-<li><code>T</code> is the total number of simulations run so far.</li>
-<li><code>C</code> is an exploration parameter (a constant that can be tuned).</li>
-</ul>
-<p>The first part of the formula, <code>(W / N)</code>, is the <strong>exploitation</strong> term. It favors nodes that have a high win rate. The second part is the <strong>exploration</strong> term. It favors nodes that have been visited less frequently.</p>
-<h2 id="design-patterns--architectures">Design Patterns &amp; Architectures</h2>
-<p>MCTS fits naturally into a <strong>planner-executor</strong> agent architecture. The MCTS algorithm acts as the planner, exploring possible futures and recommending a course of action. The executor carries out the recommended action, leading to a new state from which the planner begins its search again.</p>
-<p><strong>AlphaGo</strong> combined MCTS with deep neural networks in this way. A policy network guided the initial selection of moves, and a value network evaluated board positions at the end of the simulation phase, replacing pure random rollouts with learned estimates.</p>
-<h2 id="practical-application">Practical Application</h2>
-<p>A minimal MCTS implementation for LLM reasoning defines a <code>Node</code> class to hold a reasoning state (prompt + partial response) along with visit count and accumulated reward, then wires together four functions — <code>select</code> (UCT scoring over children), <code>expand</code> (sample candidate continuations from the LLM), <code>simulate</code> (run a lightweight rollout to a terminal state), and <code>backpropagate</code> (update win/visit counts up the tree). The raw Anthropic SDK is the best fit here: <code>expand</code> and <code>simulate</code> each call <code>client.messages.create</code>, with temperature controlling exploration width. A thin loop drives the four phases for a fixed budget of iterations, then returns the child of the root with the highest visit count as the chosen next reasoning step.</p>
-<p><strong>Try it</strong></p>
-<pre tabindex="0"><code>Using the Anthropic Python SDK, build a minimal Monte Carlo Tree Search (MCTS) reasoner.
-Define a Node class with fields: state (str), parent, children (list), visits (int), value (float).
-Implement select (UCT formula), expand (call claude-haiku-4-5-20251001 to sample 2 child states),
-simulate (one greedy rollout to a short answer, scored by a simple heuristic), and backpropagate.
-Run 8 MCTS iterations on the root question &#34;What is the fastest route from A to B?&#34; and print
-the chosen next reasoning step. Add inline comments explaining each MCTS phase.
-</code></pre><h2 id="latest-developments--research">Latest Developments &amp; Research</h2>
-<p>The most significant breakthrough involving MCTS was <strong>DeepMind&rsquo;s AlphaGo</strong>, which defeated world champion Lee Sedol in 2016. This work demonstrated the power of combining MCTS with deep learning. The successor, <strong>AlphaZero</strong>, generalized this approach to learn Chess, Shogi, and Go from scratch, achieving superhuman performance.</p>
-<p>More recently, researchers are applying MCTS-like principles to improve the reasoning and planning capabilities of Large Language Models. The <strong>Tree of Thoughts (ToT)</strong> framework explicitly uses a tree-based search to explore different reasoning paths, and some implementations use MCTS for the search strategy. This is an active area of research, with the goal of making LLMs more deliberate and less prone to hallucination.</p>
-<h2 id="cross-disciplinary-insight">Cross-Disciplinary Insight</h2>
-<p>The <strong>exploration-exploitation tradeoff</strong> that MCTS addresses is a fundamental problem across many fields. In economics, businesses must decide whether to invest in new, unproven products or focus on existing profitable ones. In neuroscience, this tradeoff is thought to be managed by dopamine systems in the brain.</p>
+<p>After the search budget is exhausted, a common choice is the root action with the most visits. Selection during search and final action selection serve different purposes: the exploration bonus helps gather evidence, but you do not need to keep rewarding uncertainty when choosing the final move.</p>
+<h2 id="uct-with-actual-numbers">UCT with Actual Numbers</h2>
+<span id="algorithms--math" class="article-anchor" aria-hidden="true"></span>
+<p>UCT, or Upper Confidence bounds applied to Trees, gives a child node this score:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>UCT(child) = W / N + C * sqrt(ln(parent_visits) / N)
+</span></span></code></pre></div><p><code>W</code> is the child&rsquo;s accumulated reward, <code>N</code> is its visit count, and <code>C</code> controls exploration. <code>parent_visits</code> is the visit count of that child&rsquo;s parent. It is only the total root count when you are comparing the root&rsquo;s children.</p>
+<p>Suppose the parent has 100 visits and <code>C = sqrt(2)</code>:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th style="text-align: right">Child A</th>
+					<th style="text-align: right">Child B</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Accumulated reward W</td>
+					<td style="text-align: right">30</td>
+					<td style="text-align: right">12</td>
+			</tr>
+			<tr>
+					<td>Visits N</td>
+					<td style="text-align: right">50</td>
+					<td style="text-align: right">20</td>
+			</tr>
+			<tr>
+					<td>Mean reward</td>
+					<td style="text-align: right">0.600</td>
+					<td style="text-align: right">0.600</td>
+			</tr>
+			<tr>
+					<td>Exploration bonus</td>
+					<td style="text-align: right">0.429</td>
+					<td style="text-align: right">0.679</td>
+			</tr>
+			<tr>
+					<td>UCT score</td>
+					<td style="text-align: right">1.029</td>
+					<td style="text-align: right">1.279</td>
+			</tr>
+	</tbody>
+</table>
+<p>Both children have the same observed mean reward. B receives the next visit because it has been explored less. An unvisited child gets priority rather than dividing by zero. Keep the reward scale consistent when tuning <code>C</code>.</p>
+<h2 id="a-complete-python-example">A Complete Python Example</h2>
+<span id="practical-application" class="article-anchor" aria-hidden="true"></span>
+<p>Our task is to reach a total of 7 in exactly three moves. Each move adds 1, 2, or 3. A finished plan earns 1 if its total is 7, otherwise 0.</p>
+<p>This is intentionally small. You could enumerate every plan. That makes it easier to see whether MCTS is updating the right state before using it on a problem where exhaustive search is impractical.</p>
+<p>Save this as <code>mcts.py</code>, or <a href="/downloads/agent-guides/mcts.py">download it</a>. It needs Python 3.11 or later and no additional packages.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python mcts.py
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#0a3069">&#34;&#34;&#34;Search a small single-player planning problem using UCT.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">dataclasses</span> <span style="color:#cf222e">import</span> dataclass<span style="color:#1f2328">,</span> field
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">math</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">random</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>TARGET <span style="color:#0550ae">=</span> <span style="color:#0550ae">7</span>
+</span></span><span style="display:flex;"><span>HORIZON <span style="color:#0550ae">=</span> <span style="color:#0550ae">3</span>
+</span></span><span style="display:flex;"><span>ACTIONS <span style="color:#0550ae">=</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">2</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">3</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#0550ae">@dataclass</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">class</span> <span style="color:#1f2328">Node</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>    total<span style="color:#1f2328">:</span> <span style="color:#6639ba">int</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span>
+</span></span><span style="display:flex;"><span>    depth<span style="color:#1f2328">:</span> <span style="color:#6639ba">int</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span>
+</span></span><span style="display:flex;"><span>    action<span style="color:#1f2328">:</span> <span style="color:#6639ba">int</span> <span style="color:#0550ae">|</span> <span style="color:#cf222e">None</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">None</span>
+</span></span><span style="display:flex;"><span>    parent<span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Node | None&#34;</span> <span style="color:#0550ae">=</span> field<span style="color:#1f2328">(</span>default<span style="color:#0550ae">=</span><span style="color:#cf222e">None</span><span style="color:#1f2328">,</span> <span style="color:#6639ba">repr</span><span style="color:#0550ae">=</span><span style="color:#cf222e">False</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    children<span style="color:#1f2328">:</span> <span style="color:#6639ba">list</span> <span style="color:#0550ae">=</span> field<span style="color:#1f2328">(</span>default_factory<span style="color:#0550ae">=</span><span style="color:#6639ba">list</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    untried<span style="color:#1f2328">:</span> <span style="color:#6639ba">list</span> <span style="color:#0550ae">=</span> field<span style="color:#1f2328">(</span>default_factory<span style="color:#0550ae">=</span><span style="color:#cf222e">lambda</span><span style="color:#1f2328">:</span> <span style="color:#6639ba">list</span><span style="color:#1f2328">(</span>ACTIONS<span style="color:#1f2328">))</span>
+</span></span><span style="display:flex;"><span>    visits<span style="color:#1f2328">:</span> <span style="color:#6639ba">int</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span>
+</span></span><span style="display:flex;"><span>    value<span style="color:#1f2328">:</span> <span style="color:#6639ba">float</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0.0</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">def</span> <span style="color:#6639ba">terminal</span><span style="color:#1f2328">(</span><span style="color:#6a737d">self</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> <span style="color:#6a737d">self</span><span style="color:#0550ae">.</span>depth <span style="color:#0550ae">==</span> HORIZON
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">uct</span><span style="color:#1f2328">(</span>child<span style="color:#1f2328">,</span> parent_visits<span style="color:#1f2328">,</span> exploration<span style="color:#0550ae">=</span>math<span style="color:#0550ae">.</span>sqrt<span style="color:#1f2328">(</span><span style="color:#0550ae">2</span><span style="color:#1f2328">)):</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> child<span style="color:#0550ae">.</span>visits <span style="color:#0550ae">==</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">return</span> math<span style="color:#0550ae">.</span>inf
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> <span style="color:#1f2328">(</span>child<span style="color:#0550ae">.</span>value <span style="color:#0550ae">/</span> child<span style="color:#0550ae">.</span>visits
+</span></span><span style="display:flex;"><span>            <span style="color:#0550ae">+</span> exploration <span style="color:#0550ae">*</span> math<span style="color:#0550ae">.</span>sqrt<span style="color:#1f2328">(</span>math<span style="color:#0550ae">.</span>log<span style="color:#1f2328">(</span>parent_visits<span style="color:#1f2328">)</span> <span style="color:#0550ae">/</span> child<span style="color:#0550ae">.</span>visits<span style="color:#1f2328">))</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">search</span><span style="color:#1f2328">(</span>iterations<span style="color:#0550ae">=</span><span style="color:#0550ae">1000</span><span style="color:#1f2328">,</span> seed<span style="color:#0550ae">=</span><span style="color:#0550ae">7</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> iterations <span style="color:#0550ae">&lt;</span> <span style="color:#6639ba">len</span><span style="color:#1f2328">(</span>ACTIONS<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">raise</span> ValueError<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;Give every root action at least one visit&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    rng <span style="color:#0550ae">=</span> random<span style="color:#0550ae">.</span>Random<span style="color:#1f2328">(</span>seed<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    root <span style="color:#0550ae">=</span> Node<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> _ <span style="color:#0550ae">in</span> <span style="color:#6639ba">range</span><span style="color:#1f2328">(</span>iterations<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        node <span style="color:#0550ae">=</span> root
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a"># Selection: descend through fully expanded nodes.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">while</span> <span style="color:#0550ae">not</span> node<span style="color:#0550ae">.</span>terminal<span style="color:#1f2328">()</span> <span style="color:#0550ae">and</span> <span style="color:#0550ae">not</span> node<span style="color:#0550ae">.</span>untried<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>            node <span style="color:#0550ae">=</span> <span style="color:#6639ba">max</span><span style="color:#1f2328">(</span>node<span style="color:#0550ae">.</span>children<span style="color:#1f2328">,</span> key<span style="color:#0550ae">=</span><span style="color:#cf222e">lambda</span> c<span style="color:#1f2328">:</span> uct<span style="color:#1f2328">(</span>c<span style="color:#1f2328">,</span> node<span style="color:#0550ae">.</span>visits<span style="color:#1f2328">))</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a"># Expansion: try one action that has not been sampled here.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">if</span> <span style="color:#0550ae">not</span> node<span style="color:#0550ae">.</span>terminal<span style="color:#1f2328">():</span>
+</span></span><span style="display:flex;"><span>            action <span style="color:#0550ae">=</span> node<span style="color:#0550ae">.</span>untried<span style="color:#0550ae">.</span>pop<span style="color:#1f2328">(</span>rng<span style="color:#0550ae">.</span>randrange<span style="color:#1f2328">(</span><span style="color:#6639ba">len</span><span style="color:#1f2328">(</span>node<span style="color:#0550ae">.</span>untried<span style="color:#1f2328">)))</span>
+</span></span><span style="display:flex;"><span>            child <span style="color:#0550ae">=</span> Node<span style="color:#1f2328">(</span>node<span style="color:#0550ae">.</span>total <span style="color:#0550ae">+</span> action<span style="color:#1f2328">,</span> node<span style="color:#0550ae">.</span>depth <span style="color:#0550ae">+</span> <span style="color:#0550ae">1</span><span style="color:#1f2328">,</span> action<span style="color:#1f2328">,</span> node<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>            node<span style="color:#0550ae">.</span>children<span style="color:#0550ae">.</span>append<span style="color:#1f2328">(</span>child<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>            node <span style="color:#0550ae">=</span> child
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a"># Simulation: finish this plan with random actions.</span>
+</span></span><span style="display:flex;"><span>        total<span style="color:#1f2328">,</span> depth <span style="color:#0550ae">=</span> node<span style="color:#0550ae">.</span>total<span style="color:#1f2328">,</span> node<span style="color:#0550ae">.</span>depth
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">while</span> depth <span style="color:#0550ae">&lt;</span> HORIZON<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>            total <span style="color:#0550ae">+=</span> rng<span style="color:#0550ae">.</span>choice<span style="color:#1f2328">(</span>ACTIONS<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>            depth <span style="color:#0550ae">+=</span> <span style="color:#0550ae">1</span>
+</span></span><span style="display:flex;"><span>        reward <span style="color:#0550ae">=</span> <span style="color:#6639ba">float</span><span style="color:#1f2328">(</span>total <span style="color:#0550ae">==</span> TARGET<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a"># Backpropagation: every ancestor receives the same reward.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">while</span> node <span style="color:#0550ae">is</span> <span style="color:#0550ae">not</span> <span style="color:#cf222e">None</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>            node<span style="color:#0550ae">.</span>visits <span style="color:#0550ae">+=</span> <span style="color:#0550ae">1</span>
+</span></span><span style="display:flex;"><span>            node<span style="color:#0550ae">.</span>value <span style="color:#0550ae">+=</span> reward
+</span></span><span style="display:flex;"><span>            node <span style="color:#0550ae">=</span> node<span style="color:#0550ae">.</span>parent
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> root<span style="color:#1f2328">,</span> <span style="color:#6639ba">max</span><span style="color:#1f2328">(</span>root<span style="color:#0550ae">.</span>children<span style="color:#1f2328">,</span> key<span style="color:#0550ae">=</span><span style="color:#cf222e">lambda</span> c<span style="color:#1f2328">:</span> c<span style="color:#0550ae">.</span>visits<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#953800">__name__</span> <span style="color:#0550ae">==</span> <span style="color:#0a3069">&#34;__main__&#34;</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>    root<span style="color:#1f2328">,</span> best <span style="color:#0550ae">=</span> search<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> child <span style="color:#0550ae">in</span> <span style="color:#6639ba">sorted</span><span style="color:#1f2328">(</span>root<span style="color:#0550ae">.</span>children<span style="color:#1f2328">,</span> key<span style="color:#0550ae">=</span><span style="color:#cf222e">lambda</span> c<span style="color:#1f2328">:</span> c<span style="color:#0550ae">.</span>action<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;action=</span><span style="color:#0a3069">{</span>child<span style="color:#0550ae">.</span>action<span style="color:#0a3069">}</span><span style="color:#0a3069"> visits=</span><span style="color:#0a3069">{</span>child<span style="color:#0550ae">.</span>visits<span style="color:#0a3069">}</span><span style="color:#0a3069"> &#34;</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;mean_reward=</span><span style="color:#0a3069">{</span>child<span style="color:#0550ae">.</span>value <span style="color:#0550ae">/</span> child<span style="color:#0550ae">.</span>visits<span style="color:#0a3069">:</span><span style="color:#0a3069">.3f</span><span style="color:#0a3069">}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;chosen_next_action=</span><span style="color:#0a3069">{</span>best<span style="color:#0550ae">.</span>action<span style="color:#0a3069">}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">)</span>
+</span></span></code></pre></div><p>With the default seed and budget, the output is:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>action=1 visits=48 mean_reward=0.542
+</span></span><span style="display:flex;"><span>action=2 visits=532 mean_reward=0.917
+</span></span><span style="display:flex;"><span>action=3 visits=420 mean_reward=0.895
+</span></span><span style="display:flex;"><span>chosen_next_action=2
+</span></span></code></pre></div><p>The means describe rollouts collected while the search policy was changing. They are not the probability that an arbitrary random plan will succeed. All three first moves can lead to 7 with suitable later moves; the search is allocating a finite budget, not proving that 2 is the unique best move.</p>
+<p>Reduce the budget to 30 and try several seeds. Then increase it to 1,000. Inspect the visit counts and decisions. This is a useful way to see why a single successful run is weak evidence about a search algorithm.</p>
+<p>The example uses one shared reward for a single-player task. In a two-player zero-sum game, the value perspective needs to account for whose turn it is. Reusing this backpropagation rule unchanged can make an opponent appear to cooperate with you.</p>
+<h2 id="check-the-search-against-an-exact-reference">Check the Search Against an Exact Reference</h2>
+<p>There are only 27 complete plans in this example. We can enumerate them and ask a precise question: if the first action is fixed and the remaining actions are uniformly random, how often do we reach 7?</p>
+<p>After adding 1, only (3, 3) succeeds. After adding 2, (2, 3) and (3, 2) succeed. After adding 3, (1, 3), (2, 2), and (3, 1) succeed. Each first move has nine possible random continuations.</p>
+<table>
+	<thead>
+			<tr>
+					<th>First move</th>
+					<th style="text-align: right">Random success</th>
+					<th style="text-align: right">MCTS mean</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Add 1</td>
+					<td style="text-align: right">1/9 = 11.1%</td>
+					<td style="text-align: right">54.2%</td>
+			</tr>
+			<tr>
+					<td>Add 2</td>
+					<td style="text-align: right">2/9 = 22.2%</td>
+					<td style="text-align: right">91.7%</td>
+			</tr>
+			<tr>
+					<td>Add 3</td>
+					<td style="text-align: right">3/9 = 33.3%</td>
+					<td style="text-align: right">89.5%</td>
+			</tr>
+	</tbody>
+</table>
+
+<figure >
+    
+		<img src="/images/agent-guides/mcts-policies.svg" alt="For first actions 1, 2 and 3, exact random continuation success is 11.1, 22.2 and 33.3 percent. Observed adaptive MCTS reward is 54.2, 91.7 and 89.5 percent. The values describe different continuation policies." loading="lazy" decoding="async" />
+    
+    
+    
+        <figcaption>
+            
+            
+            
+                <p style="margin: -0.5rem 0 0 0;">
+                    Exact random continuations and observed adaptive search measure different policies. Synthetic three-move environment; seed 7 and 1,000 search iterations.
+                
+                
+                
+                
+                
+                
+            </p> 
+            
+        </figcaption>
+    
+</figure>
+
+
+<p>The numbers differ because MCTS learns which later moves to take. The tree increasingly replaces random continuations with selected actions. Its accumulated rewards mix the policies used at different times during search.</p>
+<p>This distinction matters when debugging an agent planner. A value estimate is always a value under some continuation policy. Comparing it with a random baseline without naming that policy can make a correct implementation look broken, or a broken implementation look better than it is.</p>
+<p>Run <code>python mcts_audit.py</code> from the <a href="/downloads/agent-reliability-lab.zip">downloadable lab</a> to reproduce the exact counts and search statistics. The <a href="/downloads/agent-guides/mcts_audit.py">audit source</a> uses exhaustive enumeration, independently of the UCT selection rule.</p>
+<h3 id="two-useful-experiments">Two Useful Experiments</h3>
+<p>First, change the reward to give partial credit for getting close to 7. Keep the reward scale between 0 and 1, and compare visit allocation across several seeds. You have changed the objective, so check whether the resulting behavior still matches the task you intended.</p>
+<p>Then add a cost to one action. Include the accumulated cost in the state and the terminal reward, and compare the selected plan with exhaustive enumeration. This catches a common mistake in agent search: rewarding a successful outcome while forgetting the resources used to reach it.</p>
+<h2 id="applying-mcts-to-llm-agents">Applying MCTS to LLM Agents</h2>
+<span id="design-patterns--architectures" class="article-anchor" aria-hidden="true"></span>
+<p>The search algorithm can stay similar, but you need explicit definitions for four parts:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Search component</th>
+					<th>LLM-agent equivalent</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>State</td>
+					<td>Task, observations, remaining budget, and partial plan</td>
+			</tr>
+			<tr>
+					<td>Action</td>
+					<td>A candidate next step or allowed tool invocation</td>
+			</tr>
+			<tr>
+					<td>Transition</td>
+					<td>The observation after simulating or executing that action</td>
+			</tr>
+			<tr>
+					<td>Reward</td>
+					<td>A checkable outcome, test result, or calibrated evaluator score</td>
+			</tr>
+	</tbody>
+</table>
+<p>An LLM can propose candidate actions in <code>expand</code>. A rollout can continue the task with a cheaper policy. A validator can score the resulting artifact. Store the actual observations in each state so two paths with different tool results do not accidentally become the same node.</p>
+<p>The difficult part is often the environment. Searching over database writes, purchases, or messages can create real side effects. Use a resettable test environment or a simulator for speculative actions. Execute the selected plan through the normal authorization and validation path.</p>
+<p>Also budget the search explicitly. If every expansion makes two model calls and every rollout makes three, 100 iterations can become expensive quickly. Record total calls, tokens, tool executions, and elapsed time. Compare the result with a simpler baseline using a similar budget.</p>
+<h2 id="mcts-tree-of-thoughts-and-lats">MCTS, Tree of Thoughts, and LATS</h2>
+<span id="latest-developments--research" class="article-anchor" aria-hidden="true"></span>
+<p><a href="https://arxiv.org/abs/2305.10601">Tree of Thoughts</a> explores intermediate text states and evaluates alternative reasoning paths. Tree search alone does not make a method MCTS: the search policy and value-update rules matter.</p>
+<p><a href="https://arxiv.org/abs/2310.04406">Language Agent Tree Search</a> explicitly combines MCTS with language-model reasoning, actions, and environment feedback. It is a useful reference for seeing how the search loop changes when states include observations from tools.</p>
+<p>Use the papers to understand the method and experimental setup. Results on their tasks do not tell you whether adding search will improve your own agent.</p>
+<h2 id="when-i-would-use-it">When I Would Use It</h2>
+<span id="cross-disciplinary-insight" class="article-anchor" aria-hidden="true"></span>
+<p>MCTS is worth trying when early choices matter, there are several plausible next actions, and you have a useful way to evaluate continuations. It is less attractive when each branch is expensive, the environment cannot be reset, or the reward is mostly another model agreeing with itself.</p>
+<p>For a known weighted graph, a shortest-path algorithm may solve the problem more directly. For a simple request with one obvious tool call, a bounded workflow is easier to operate.</p>
+<p>Evaluate the extra search against task success and cost using the <a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">agent evaluation harness</a>. If the reward depends on checking generated artifacts, the <a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">verification loop guide</a> covers the validation side.</p>
 
     
 
@@ -236,38 +448,95 @@ the chosen next reasoning step. Add inline comments explaining each MCTS phase.
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2025   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 <script type="module">
 	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
 
 	mermaid.initialize({
-		startOnLoad: true,
-		theme: 'default',
-		handDrawn: true
-	});
-
-	const applyTheme = () => {
-		const newTheme = 'default';
-		mermaid.initialize({
-			startOnLoad: true,
-			theme: newTheme,
-			handDrawn: true
-		});
-	};
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === 'scheme') {
-			applyTheme();
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
 		}
 	});
 
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+	
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
 </script>
 
 

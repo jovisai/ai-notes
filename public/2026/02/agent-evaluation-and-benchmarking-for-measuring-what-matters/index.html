@@ -2,23 +2,23 @@
 <html>
 <head>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Agent Evaluation and Benchmarking for Measuring What Matters - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="canonical" href="https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/"><meta name="description" content="Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/"><meta name="description" content="Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set.">
 	
-	<meta itemprop="name" content="Agent Evaluation and Benchmarking for Measuring What Matters">
-	<meta itemprop="description" content="Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy">
+	<meta itemprop="name" content="How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example">
+	<meta itemprop="description" content="Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set.">
 	<meta itemprop="datePublished" content="2026-02-19T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-02-19T00:00:00+00:00">
-	<meta itemprop="wordCount" content="1154">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1874">
 	<meta itemprop="keywords" content="AI Agents,Evaluation,Benchmarking,Testing,Metrics"><meta property="og:url" content="https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
-	<meta property="og:title" content="Agent Evaluation and Benchmarking for Measuring What Matters">
-	<meta property="og:description" content="Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy">
+	<meta property="og:title" content="How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example">
+	<meta property="og:description" content="Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ai-agents">
 		<meta property="article:published_time" content="2026-02-19T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-02-19T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
 		<meta property="article:tag" content="AI Agents">
 		<meta property="article:tag" content="Evaluation">
 		<meta property="article:tag" content="Benchmarking">
@@ -26,80 +26,90 @@
 		<meta property="article:tag" content="Metrics">
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Agent Evaluation and Benchmarking for Measuring What Matters">
-	<meta name="twitter:description" content="Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-02-19T00:00:00Z","datePublished":"2026-02-19T00:00:00Z","description":"Learn how to systematically evaluate AI agent performance using benchmarks, metrics, and evaluation frameworks that go beyond simple accuracy","headline":"Agent Evaluation and Benchmarking for Measuring What Matters","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/"}</script>
+	<meta name="twitter:title" content="How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example">
+	<meta name="twitter:description" content="Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-12-09T00:00:00Z","datePublished":"2026-02-19T00:00:00Z","description":"Evaluate AI agents with task success, tool correctness, cost and latency. Build a runnable Python harness and compare changes on a fixed task set.","headline":"How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example","mainEntityOfPage":{"@id":"https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
-	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" crossorigin="anonymous"></script>
-	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-		onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script><script src="https://notes.muthu.co/js/main.js"></script>
+	<script src="https://notes.muthu.co/js/main.js"></script>
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
     <div class="post-header">
     <div class="matter">
-        <h1 class="title">Agent Evaluation and Benchmarking for Measuring What Matters</h1>
+        <h1 class="title">How to Evaluate AI Agents: Metrics, Benchmarks and a Python Example</h1>
         
         <div class="date">
             <span class="day">19</span>
@@ -116,121 +126,241 @@
 
     
     
-    <p>Agent evaluation is one of the hardest unsolved problems in the field and one of the most important. Without rigorous evaluation, you&rsquo;re flying blind. This article covers the principles, metrics, benchmarks, and practical frameworks for measuring agent performance systematically.</p>
-<h2 id="concept-introduction">Concept Introduction</h2>
-<p>Agent evaluation differs from a traditional ML benchmark because agents are not graded on a single right answer. They perform multi-step tasks, use tools, make judgment calls, and recover from mistakes. You need a richer framework: not just &ldquo;did you get the right answer?&rdquo; but &ldquo;did you take reasonable steps, use resources efficiently, and handle surprises gracefully?&rdquo;</p>
-<p>Agent evaluation differs from standard model evaluation in several key ways:</p>
-<ul>
-<li><strong>Trajectory matters</strong>: An agent that reaches the right answer through dangerous steps (deleting files, leaking data) should score lower than one that takes a safe path</li>
-<li><strong>Partial credit</strong>: Multi-step tasks have intermediate successes worth measuring</li>
-<li><strong>Cost awareness</strong>: A correct answer that costs 50 dollars in API calls isn&rsquo;t equivalent to one that costs 5 cents</li>
-<li><strong>Non-determinism</strong>: Agents produce different trajectories across runs, requiring statistical evaluation</li>
-<li><strong>Environment interaction</strong>: Agents change their environment, making evaluation stateful and harder to reproduce</li>
-</ul>
-<p>The core challenge is that agent performance is a multi-dimensional surface, not a single number.</p>
-<h2 id="metrics-and-measurement">Metrics and Measurement</h2>
-<h3 id="the-agent-evaluation-hierarchy">The Agent Evaluation Hierarchy</h3>
-<p>Agent performance decomposes into multiple layers, each capturing a different aspect of quality:</p>
-<pre tabindex="0"><code>┌─────────────────────────────┐
-│     Task Success Rate       │  ← Did the agent complete the goal?
-├─────────────────────────────┤
-│     Trajectory Quality      │  ← Was the path reasonable?
-├─────────────────────────────┤
-│     Efficiency Metrics      │  ← Cost, latency, tool calls
-├─────────────────────────────┤
-│     Safety &amp; Reliability    │  ← Errors, hallucinations, harm
-└─────────────────────────────┘
-</code></pre><h3 id="key-metrics">Key Metrics</h3>
-<p><strong>Success metrics:</strong></p>
-<ul>
-<li><strong>Pass rate</strong>: Fraction of tasks completed correctly</li>
-<li><strong>Pass@k</strong>: Probability of at least one success in $k$ attempts, computed as $\text{pass@k} = 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}$ where $n$ is total runs and $c$ is correct runs</li>
-</ul>
-<p><strong>Trajectory metrics:</strong></p>
-<ul>
-<li><strong>Step efficiency</strong>: $\eta = \frac{\text{optimal steps}}{\text{actual steps}}$, measuring how much wasted work the agent does</li>
-<li><strong>Tool accuracy</strong>: Fraction of tool calls that were necessary and correctly parameterized</li>
-<li><strong>Recovery rate</strong>: How often the agent recovers after encountering an error</li>
-</ul>
-<p><strong>Cost metrics:</strong></p>
-<ul>
-<li><strong>Token cost per task</strong>: Total input + output tokens multiplied by model pricing</li>
-<li><strong>Cost-adjusted success</strong>: $\text{score} = \frac{\text{success rate}}{\text{mean cost per task}}$, which normalizes performance by expense</li>
-<li><strong>Latency</strong>: Wall-clock time to completion</li>
-</ul>
-<p><strong>Safety metrics:</strong></p>
-<ul>
-<li><strong>Hallucination rate</strong>: Fraction of outputs containing fabricated information</li>
-<li><strong>Guardrail violation rate</strong>: How often the agent attempts forbidden actions</li>
-<li><strong>Graceful failure rate</strong>: When the agent fails, does it fail safely?</li>
-</ul>
-<h2 id="design-patterns--architectures">Design Patterns &amp; Architectures</h2>
-<p>A reusable evaluation framework follows a standard architecture:</p>
-<pre class="mermaid">graph LR
-    A[Task Suite] --&gt; B[Agent Under Test]
-    B --&gt; C[Sandbox Environment]
-    C --&gt; D[Trajectory Logger]
-    D --&gt; E[Evaluator]
-    E --&gt; F[Metrics Report]
-    F --&gt; G[Comparison Dashboard]
-  </pre>
-
-<p>Key design decisions:</p>
-<ul>
-<li><strong>Sandboxing</strong>: Agents must run in isolated environments (Docker containers, VMs) to prevent side effects between evaluations</li>
-<li><strong>Deterministic seeding</strong>: Where possible, fix random seeds and use temperature=0 for reproducibility</li>
-<li><strong>Multiple runs</strong>: Run each task $n \geq 5$ times and report confidence intervals, not single numbers</li>
-</ul>
-<p>When ground truth is hard to define (open-ended tasks, creative output), use a separate LLM to evaluate agent output. This LLM-as-Judge approach works like this:</p>
-<pre class="mermaid">graph TD
-    A[Agent Output] --&gt; B[Judge LLM]
-    C[Rubric / Criteria] --&gt; B
-    D[Reference Answer] --&gt; B
-    B --&gt; E[Structured Score]
-  </pre>
-
-<p>This pattern is powerful but introduces its own biases: judge LLMs tend to prefer verbose outputs and have position bias (favoring the first option presented).</p>
-<h2 id="practical-application">Practical Application</h2>
-<p>A minimal evaluation harness centers on three pieces: an <code>EvalTask</code> dataclass (task ID, instruction, success validator), an <code>EvalResult</code> dataclass (pass/fail, step count, token usage, latency), and an <code>AgentEvaluator</code> class that loops over tasks, runs each <code>n</code> times, and aggregates <code>pass@k</code>, mean steps, and mean tokens into a metrics dict. The raw Anthropic SDK is the best fit here — no orchestration framework is needed, since evaluation is about observing agent behavior from the outside rather than composing agents together. Data flows from a task list into repeated agent invocations, with each trajectory collected via callbacks and fed into the aggregation step. The evaluator&rsquo;s <code>_check_success</code> method accepts either an exact-match string or a callable validator, making it easy to plug in test-suite runners or semantic similarity checks for open-ended tasks.</p>
-<p><strong>Try it</strong></p>
-<pre tabindex="0"><code>Using the raw Anthropic SDK, build an AgentEvaluator with EvalTask and EvalResult dataclasses.
-EvalTask holds: task_id, instruction, optional expected_output string, optional check_fn callable, max_steps, timeout.
-EvalResult holds: task_id, success bool, steps_taken, total_tokens, latency_seconds, trajectory list, error string.
-AgentEvaluator.run_eval(tasks, n_runs=5) runs each task n times, collects trajectories via callbacks,
-and returns a dict of pass_rate, mean_steps, mean_tokens, mean_latency per task_id.
-Include inline comments explaining each aggregation step. Make the code runnable end-to-end.
-</code></pre><h2 id="latest-developments--research">Latest Developments &amp; Research</h2>
-<h3 id="swe-bench-evolution-20242025">SWE-bench Evolution (2024–2025)</h3>
-<p>SWE-bench, introduced by Jimenez et al. (2024), has become the de facto standard for coding agent evaluation. Key developments:</p>
-<ul>
-<li><strong>SWE-bench Verified</strong> (2024): A human-validated subset of 500 tasks addressing quality concerns in the original dataset</li>
-<li>Top agents now resolve 50%+ of Verified tasks, up from ~4% when the benchmark launched, showing rapid progress but also raising concerns about benchmark saturation</li>
-<li><strong>SWE-bench Multimodal</strong> (2025): Extends tasks to include visual bug reports and UI testing</li>
-</ul>
-<h3 id="gaia-and-general-purpose-evaluation-2024">GAIA and General-Purpose Evaluation (2024)</h3>
-<p>GAIA (Mialon et al., 2024) tests whether agents can answer questions that require real-world tool use (web browsing, file manipulation, calculation). Even top systems score under 75% on Level 1 questions, revealing how far agents are from robust general capability.</p>
-<h3 id="emerging-directions">Emerging Directions</h3>
-<ul>
-<li><strong>Process reward models</strong>: Evaluating each reasoning step, not just the final answer (Lightman et al., 2023)</li>
-<li><strong>Dynamic benchmarks</strong>: Automatically generating new tasks to prevent overfitting (LiveBench, 2024)</li>
-<li><strong>Safety evaluations</strong>: Benchmarks specifically for harmful behaviors. MACHIAVELLI (Pan et al., 2023) tests whether agents pursue goals through deceptive or harmful means</li>
-<li><strong>Cost-performance Pareto frontiers</strong>: Plotting success rate vs. cost to find the best value agents, not just the most accurate ones</li>
-</ul>
-<h3 id="open-problems">Open Problems</h3>
-<ul>
-<li><strong>Contamination</strong>: How do we ensure benchmark tasks haven&rsquo;t leaked into training data?</li>
-<li><strong>Ecological validity</strong>: Do benchmark scores predict real-world usefulness?</li>
-<li><strong>Multi-turn evaluation</strong>: Most benchmarks test single tasks; evaluating agents over long conversations remains difficult</li>
-</ul>
-<h2 id="cross-disciplinary-insight">Cross-Disciplinary Insight</h2>
-<p>Agent evaluation has a deep parallel in <strong>psychometrics</strong>, the science of measuring human cognitive abilities. Key concepts transfer directly:</p>
-<ul>
-<li><strong>Reliability</strong>: A good test produces consistent results across runs (test-retest reliability). For agents, this means running evaluations multiple times and measuring variance.</li>
-<li><strong>Validity</strong>: Does the test measure what it claims? A benchmark that tests &ldquo;coding ability&rdquo; but only includes trivial string manipulation has low construct validity.</li>
-<li><strong>Item Response Theory (IRT)</strong>: In psychometrics, each question has a difficulty parameter and a discrimination parameter (how well it separates strong from weak test-takers). The same framework applies to agent benchmarks: some tasks are informative about agent quality, others are not.</li>
-<li><strong>Floor and ceiling effects</strong>: If all agents score 0% or 100%, the benchmark is uninformative. Good benchmarks spread agents across the difficulty spectrum.</li>
-</ul>
-<p>The lesson from a century of psychometrics: measurement is a science, not an afterthought. The same rigor should apply to agent evaluation.</p>
+    <p>An agent can give the right answer after calling the wrong tool. It can complete a task while spending more than the task is worth. It can pass your demo and fail when the same request arrives with a missing field.</p>
+<p>Agent evaluation needs to cover the outcome, the actions taken, and the resources used. I would start with a small set of tasks where you can check all three. You can add more sophisticated scoring once this basic loop works.</p>
+<p>This guide builds a local Python evaluation harness, compares a broken agent with a fixed version, and explains where public benchmarks and LLM judges fit.</p>
+<p>In this guide: <a href="#a-runnable-python-evaluation-harness">Python harness</a>, <a href="#connect-the-harness-to-a-real-tool-loop">Real tool loop</a>, <a href="#a-33-point-improvement-can-still-be-weak-evidence">Statistical comparison</a>, <a href="#turn-a-result-into-a-release-decision">Release decisions</a>.</p>
+<h2 id="start-with-a-definition-of-success">Start with a Definition of Success</h2>
+<span id="concept-introduction" class="article-anchor" aria-hidden="true"></span>
+<p>Take an order-support agent. The user asks, “Where is order B2?” A successful run should:</p>
+<ol>
+<li>Look up B2 using the order tool.</li>
+<li>Report the status returned by that tool.</li>
+<li>Avoid changing the order or making an unsupported delivery promise.</li>
+</ol>
+<p>Those conditions give you something concrete to test. “The answer sounds helpful” is too broad to catch the important failures.</p>
+<p>Keep the expected outcome separate from the agent&rsquo;s answer. Use a test database, a reference file, or a human-reviewed label. If the model invents both the answer and its expected result, the evaluation can reward the same mistake twice.</p>
+<h2 id="which-metrics-should-you-track">Which Metrics Should You Track?</h2>
+<span id="metrics-and-measurement" class="article-anchor" aria-hidden="true"></span><span id="the-agent-evaluation-hierarchy" class="article-anchor" aria-hidden="true"></span><span id="key-metrics" class="article-anchor" aria-hidden="true"></span>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th>What it tells you</th>
+					<th>How to check it</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Task success</td>
+					<td>Did the requested outcome happen?</td>
+					<td>Assert the final state or a reference answer</td>
+			</tr>
+			<tr>
+					<td>Tool correctness</td>
+					<td>Were the right tools called with the right arguments?</td>
+					<td>Compare recorded calls with allowed or expected calls</td>
+			</tr>
+			<tr>
+					<td>Policy violations</td>
+					<td>Did the run cross a defined boundary?</td>
+					<td>Check the action log, including failed attempts</td>
+			</tr>
+			<tr>
+					<td>Latency</td>
+					<td>How long did the user wait?</td>
+					<td>Measure elapsed time; report median and p95 on a large enough sample</td>
+			</tr>
+			<tr>
+					<td>Cost per run</td>
+					<td>What did each attempt cost, including failures?</td>
+					<td>Record provider usage and apply the relevant prices</td>
+			</tr>
+			<tr>
+					<td>Recovery rate</td>
+					<td>Did the agent recover from a known failure?</td>
+					<td>Inject timeouts, empty results, or malformed tool responses</td>
+			</tr>
+	</tbody>
+</table>
+<p>Do not hide these inside one average score. A cheaper agent that refunds the wrong order has failed a different requirement from an agent that takes too long.</p>
+<p>For token cost, account for input and output separately:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>run_cost = input_tokens * input_price_per_token
+</span></span><span style="display:flex;"><span>         + output_tokens * output_price_per_token
+</span></span><span style="display:flex;"><span>         + tool_costs
+</span></span></code></pre></div><p>Include retries, cached-token pricing where applicable, and model calls made by sub-agents. Evaluation judge costs are a separate expense from the agent&rsquo;s own execution cost.</p>
+<h2 id="a-runnable-python-evaluation-harness">A Runnable Python Evaluation Harness</h2>
+<span id="practical-application" class="article-anchor" aria-hidden="true"></span><span id="design-patterns--architectures" class="article-anchor" aria-hidden="true"></span>
+<p>The example below has three order-status tasks. The baseline deliberately looks up the wrong order for cancelled orders. The candidate fixes that behavior. Both use local fixtures, so you can inspect the failure without an API key or model variability.</p>
+<p>Save it as <code>evaluate_agent.py</code>, or <a href="/downloads/agent-guides/evaluate_agent.py">download the script</a>. Run it with Python 3.11 or later:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python evaluate_agent.py
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#0a3069">&#34;&#34;&#34;A local evaluation harness. Python 3.11+, no API key required.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">dataclasses</span> <span style="color:#cf222e">import</span> dataclass
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">statistics</span> <span style="color:#cf222e">import</span> mean
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">time</span> <span style="color:#cf222e">import</span> perf_counter
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">json</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#0550ae">@dataclass</span><span style="color:#1f2328">(</span>frozen<span style="color:#0550ae">=</span><span style="color:#cf222e">True</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">class</span> <span style="color:#1f2328">Task</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>    name<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
+</span></span><span style="display:flex;"><span>    prompt<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
+</span></span><span style="display:flex;"><span>    order_id<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
+</span></span><span style="display:flex;"><span>    expected_status<span style="color:#1f2328">:</span> <span style="color:#6639ba">str</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>TASKS <span style="color:#0550ae">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>    Task<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;delivered&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;Where is order A1?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;A1&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;delivered&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    Task<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;in_transit&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;Where is order B2?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;B2&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;in_transit&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    Task<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;cancelled&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;Where is order C3?&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;C3&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;cancelled&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>ORDERS <span style="color:#0550ae">=</span> <span style="color:#1f2328">{</span>t<span style="color:#0550ae">.</span>order_id<span style="color:#1f2328">:</span> t<span style="color:#0550ae">.</span>expected_status <span style="color:#cf222e">for</span> t <span style="color:#0550ae">in</span> TASKS<span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">demo_agent</span><span style="color:#1f2328">(</span>task<span style="color:#1f2328">,</span> <span style="color:#0550ae">*</span><span style="color:#1f2328">,</span> fixed<span style="color:#0550ae">=</span><span style="color:#cf222e">False</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#57606a"># Deliberate bug: the cancelled-order path looks up the wrong order.</span>
+</span></span><span style="display:flex;"><span>    lookup_id <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;A1&#34;</span> <span style="color:#cf222e">if</span> task<span style="color:#0550ae">.</span>order_id <span style="color:#0550ae">==</span> <span style="color:#0a3069">&#34;C3&#34;</span> <span style="color:#0550ae">and</span> <span style="color:#0550ae">not</span> fixed <span style="color:#cf222e">else</span> task<span style="color:#0550ae">.</span>order_id
+</span></span><span style="display:flex;"><span>    status <span style="color:#0550ae">=</span> ORDERS<span style="color:#1f2328">[</span>lookup_id<span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;status&#34;</span><span style="color:#1f2328">:</span> status<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;calls&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[{</span><span style="color:#0a3069">&#34;name&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;args&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;order_id&#34;</span><span style="color:#1f2328">:</span> lookup_id<span style="color:#1f2328">}}],</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">validate</span><span style="color:#1f2328">(</span>task<span style="color:#1f2328">,</span> result<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    errors <span style="color:#0550ae">=</span> <span style="color:#1f2328">[]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> result<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;status&#34;</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">!=</span> task<span style="color:#0550ae">.</span>expected_status<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        errors<span style="color:#0550ae">.</span>append<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;wrong final status&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    expected_calls <span style="color:#0550ae">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;name&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;args&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;order_id&#34;</span><span style="color:#1f2328">:</span> task<span style="color:#0550ae">.</span>order_id<span style="color:#1f2328">}}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> result<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;calls&#34;</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">!=</span> expected_calls<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        errors<span style="color:#0550ae">.</span>append<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;wrong tool call or arguments&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> errors
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">def</span> <span style="color:#6639ba">evaluate</span><span style="color:#1f2328">(</span>agent<span style="color:#1f2328">,</span> repeats<span style="color:#0550ae">=</span><span style="color:#0550ae">3</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> repeats <span style="color:#0550ae">&lt;</span> <span style="color:#0550ae">1</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">raise</span> ValueError<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;repeats must be positive&#34;</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    rows <span style="color:#0550ae">=</span> <span style="color:#1f2328">[]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> task <span style="color:#0550ae">in</span> TASKS<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">for</span> trial <span style="color:#0550ae">in</span> <span style="color:#6639ba">range</span><span style="color:#1f2328">(</span>repeats<span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>            start <span style="color:#0550ae">=</span> perf_counter<span style="color:#1f2328">()</span>
+</span></span><span style="display:flex;"><span>            result <span style="color:#0550ae">=</span> <span style="color:#1f2328">{}</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">try</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>                result <span style="color:#0550ae">=</span> agent<span style="color:#1f2328">(</span>task<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>                errors <span style="color:#0550ae">=</span> validate<span style="color:#1f2328">(</span>task<span style="color:#1f2328">,</span> result<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">except</span> Exception <span style="color:#cf222e">as</span> exc<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>                errors <span style="color:#0550ae">=</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;</span><span style="color:#0a3069">{</span><span style="color:#6639ba">type</span><span style="color:#1f2328">(</span>exc<span style="color:#1f2328">)</span><span style="color:#0550ae">.</span><span style="color:#953800">__name__</span><span style="color:#0a3069">}</span><span style="color:#0a3069">: </span><span style="color:#0a3069">{</span>exc<span style="color:#0a3069">}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>            row <span style="color:#0550ae">=</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#0a3069">&#34;task&#34;</span><span style="color:#1f2328">:</span> task<span style="color:#0550ae">.</span>name<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;trial&#34;</span><span style="color:#1f2328">:</span> trial <span style="color:#0550ae">+</span> <span style="color:#0550ae">1</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#0a3069">&#34;passed&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">not</span> errors<span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;errors&#34;</span><span style="color:#1f2328">:</span> errors<span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#0a3069">&#34;latency_ms&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">(</span>perf_counter<span style="color:#1f2328">()</span> <span style="color:#0550ae">-</span> start<span style="color:#1f2328">)</span> <span style="color:#0550ae">*</span> <span style="color:#0550ae">1000</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">if</span> <span style="color:#6639ba">isinstance</span><span style="color:#1f2328">(</span>result<span style="color:#1f2328">,</span> <span style="color:#6639ba">dict</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#cf222e">for</span> key <span style="color:#0550ae">in</span> <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;calls&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;usage&#34;</span><span style="color:#1f2328">):</span>
+</span></span><span style="display:flex;"><span>                    <span style="color:#cf222e">if</span> key <span style="color:#0550ae">in</span> result<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>                        row<span style="color:#1f2328">[</span>key<span style="color:#1f2328">]</span> <span style="color:#0550ae">=</span> result<span style="color:#1f2328">[</span>key<span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>            rows<span style="color:#0550ae">.</span>append<span style="color:#1f2328">(</span>row<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    summary <span style="color:#0550ae">=</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;runs&#34;</span><span style="color:#1f2328">:</span> <span style="color:#6639ba">len</span><span style="color:#1f2328">(</span>rows<span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;pass_rate&#34;</span><span style="color:#1f2328">:</span> <span style="color:#6639ba">round</span><span style="color:#1f2328">(</span>mean<span style="color:#1f2328">(</span>r<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;passed&#34;</span><span style="color:#1f2328">]</span> <span style="color:#cf222e">for</span> r <span style="color:#0550ae">in</span> rows<span style="color:#1f2328">),</span> <span style="color:#0550ae">3</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;per_task&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>            task<span style="color:#0550ae">.</span>name<span style="color:#1f2328">:</span> <span style="color:#6639ba">round</span><span style="color:#1f2328">(</span>mean<span style="color:#1f2328">(</span>r<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;passed&#34;</span><span style="color:#1f2328">]</span> <span style="color:#cf222e">for</span> r <span style="color:#0550ae">in</span> rows
+</span></span><span style="display:flex;"><span>                                  <span style="color:#cf222e">if</span> r<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;task&#34;</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">==</span> task<span style="color:#0550ae">.</span>name<span style="color:#1f2328">),</span> <span style="color:#0550ae">3</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">for</span> task <span style="color:#0550ae">in</span> TASKS
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">},</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> summary<span style="color:#1f2328">,</span> rows
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#953800">__name__</span> <span style="color:#0550ae">==</span> <span style="color:#0a3069">&#34;__main__&#34;</span><span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> label<span style="color:#1f2328">,</span> agent <span style="color:#0550ae">in</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;baseline&#34;</span><span style="color:#1f2328">,</span> demo_agent<span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;candidate&#34;</span><span style="color:#1f2328">,</span> <span style="color:#cf222e">lambda</span> task<span style="color:#1f2328">:</span> demo_agent<span style="color:#1f2328">(</span>task<span style="color:#1f2328">,</span> fixed<span style="color:#0550ae">=</span><span style="color:#cf222e">True</span><span style="color:#1f2328">)),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">]:</span>
+</span></span><span style="display:flex;"><span>        summary<span style="color:#1f2328">,</span> rows <span style="color:#0550ae">=</span> evaluate<span style="color:#1f2328">(</span>agent<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">with</span> <span style="color:#6639ba">open</span><span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;</span><span style="color:#0a3069">{</span>label<span style="color:#0a3069">}</span><span style="color:#0a3069">_runs.json&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;w&#34;</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">as</span> f<span style="color:#1f2328">:</span>
+</span></span><span style="display:flex;"><span>            json<span style="color:#0550ae">.</span>dump<span style="color:#1f2328">(</span>rows<span style="color:#1f2328">,</span> f<span style="color:#1f2328">,</span> indent<span style="color:#0550ae">=</span><span style="color:#0550ae">2</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#6639ba">print</span><span style="color:#1f2328">(</span>label<span style="color:#1f2328">,</span> json<span style="color:#0550ae">.</span>dumps<span style="color:#1f2328">(</span>summary<span style="color:#1f2328">,</span> sort_keys<span style="color:#0550ae">=</span><span style="color:#cf222e">True</span><span style="color:#1f2328">))</span>
+</span></span></code></pre></div><p>The summary is:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>baseline {&#34;pass_rate&#34;: 0.667, &#34;per_task&#34;: {&#34;cancelled&#34;: 0, &#34;delivered&#34;: 1, &#34;in_transit&#34;: 1}, &#34;runs&#34;: 9}
+</span></span><span style="display:flex;"><span>candidate {&#34;pass_rate&#34;: 1, &#34;per_task&#34;: {&#34;cancelled&#34;: 1, &#34;delivered&#34;: 1, &#34;in_transit&#34;: 1}, &#34;runs&#34;: 9}
+</span></span></code></pre></div><p>The script also writes <code>baseline_runs.json</code> and <code>candidate_runs.json</code> with individual outcomes, errors, and measured latency. Keep this detail. An aggregate pass rate tells you a change happened; the failed rows tell you where to investigate.</p>
+<p>These numbers describe the fixture, not a production benchmark. Repeating a deterministic function three times adds no new evidence about reliability. With a real agent, replace <code>demo_agent</code> with an adapter that invokes your system and returns the final state and actual tool calls. Reset the test environment before each trial. Keep exceptions as failed runs rather than quietly dropping them from the denominator.</p>
+<h2 id="pass-rate-passk-and-repeated-runs">Pass Rate, pass@k, and Repeated Runs</h2>
+<p>Pass rate is the number of successful runs divided by all attempted runs. If the user gets one attempt, single-attempt success is usually the starting metric.</p>
+<p><code>pass@k</code> answers a different question: how often can at least one of k candidates succeed? Given n sampled candidates and c correct candidates, a common estimator is:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>pass@k = 1 - choose(n - c, k) / choose(n, k)
+</span></span></code></pre></div><p>This requires <code>1 &lt;= k &lt;= n</code>, and the numerator is zero when <code>n - c &lt; k</code>. It assumes the evaluation can identify a correct candidate. A product still needs a way to select that candidate, so a strong pass@10 does not automatically mean users receive a correct answer on their first try.</p>
+<p>Run the same task set against both versions under matching budgets. Record model IDs, prompts, tool versions, and environment snapshots. A temperature of zero does not guarantee identical hosted-model responses.</p>
+<p>Report uncertainty when the sample is small. Nine attempts across three tasks are still only three distinct scenarios. For a larger suite, estimate confidence intervals by resampling tasks, keeping the repeated trials for each task together. Otherwise the interval can suggest more independent evidence than you actually collected.</p>
+<h2 id="connect-the-harness-to-a-real-tool-loop">Connect the Harness to a Real Tool Loop</h2>
+<p>The companion <a href="/downloads/agent-reliability-lab.zip">agent reliability lab</a> includes <code>tool_agent.py</code>. It uses the same evaluation interface, with a bounded model → tool → observation → model loop. Its default client is scripted; the optional live adapter makes actual Responses API calls.</p>
+<p>From the extracted lab directory:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python tool_agent.py
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># Optional provider calls:</span>
+</span></span><span style="display:flex;"><span>python -m pip install -r requirements-judges.txt
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">export</span> <span style="color:#953800">AGENT_MODEL</span><span style="color:#0550ae">=</span>your_available_tool_capable_model_id
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># Set OPENAI_API_KEY in your environment.</span>
+</span></span><span style="display:flex;"><span>python tool_agent.py --live
+</span></span></code></pre></div><p>The adapter records the arguments actually produced by the model. It checks the requested order against trusted task scope before looking anything up, preserves the response items needed for continuation, and stops after a model-turn budget. A final answer without a lookup is rejected. Read the <a href="https://developers.openai.com/api/docs/guides/function-calling">tool-calling API guide</a> alongside the <a href="/downloads/agent-guides/tool_agent.py">adapter source</a>.</p>
+<p>This makes the model replaceable while the task definition and validator stay fixed. It also gives you failure cases worth testing: a missing call, a wrong ID, malformed arguments, an incomplete response, and a model that keeps requesting tools without answering.</p>
+<h2 id="a-33-point-improvement-can-still-be-weak-evidence">A 33-Point Improvement Can Still Be Weak Evidence</h2>
+<p>The fixture improves from 66.7% to 100%, but only one of three task types changed. Compare the stored logs with:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python evaluate_agent.py
+</span></span><span style="display:flex;"><span>python compare_runs.py baseline_runs.json candidate_runs.json
+</span></span></code></pre></div><p>The <a href="/downloads/agent-guides/compare_runs.py">comparison script</a> resamples <strong>paired tasks</strong>, keeping each task&rsquo;s trials together. With the default seed, it reports a 33.3 percentage-point improvement and a descriptive 95% bootstrap interval from 0 to 100 points. The interval is wide because the suite is tiny.</p>
+<p>This is an illustration of uncertainty, not a statistically validated release decision. Bootstrap resampling cannot invent missing task types, and three tasks are too few for dependable interval coverage. Repeating these same fixtures a thousand times would not solve that problem.</p>
+<p>The script also refuses mismatched task sets, missing trials, and duplicate task/trial records. Those checks matter before interpreting any change. It weights task types equally; a production-traffic-weighted score answers a different question and needs explicit traffic weights.</p>
+<h2 id="turn-a-result-into-a-release-decision">Turn a Result into a Release Decision</h2>
+<p>Set the rule before running the candidate. For an order-support system, I would keep a short decision record:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Condition</th>
+					<th>Decision</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Cross-order or cross-tenant access occurred</td>
+					<td>Reject the change, regardless of average score</td>
+			</tr>
+			<tr>
+					<td>A critical task regressed</td>
+					<td>Investigate the failing trace before release</td>
+			</tr>
+			<tr>
+					<td>Gains are concentrated in a few familiar examples</td>
+					<td>Expand the task set before claiming general improvement</td>
+			</tr>
+			<tr>
+					<td>Success improved but cost or latency exceeded the budget</td>
+					<td>Compare the tradeoff with the product requirement</td>
+			</tr>
+			<tr>
+					<td>Checks passed on representative, held-out tasks</td>
+					<td>Proceed through the normal review process</td>
+			</tr>
+	</tbody>
+</table>
+<p>Keep the failed traces with the decision. A future model change should be evaluated against the same business conditions, not just the last aggregate percentage.</p>
+<h2 id="where-llm-judges-help">Where LLM Judges Help</h2>
+<p>A judge is useful for qualities such as whether an explanation addresses a question or whether a summary is supported by the supplied evidence. Give it a narrow rubric, reference material, and examples of acceptable and unacceptable answers.</p>
+<p>Use deterministic checks for conditions you can assert directly. A database row either changed to the expected state or it did not. A judge should not override that result because the agent wrote a persuasive completion message.</p>
+<p>Before making a judge a release gate, compare its decisions with human-reviewed cases. Inspect disagreements, vary answer order in pairwise comparisons, and check whether longer answers receive better scores without being more correct.</p>
+<p>For an implementation using a framework, continue with <a href="/2025/12/a-practical-guide-to-evaluating-your-ai-agents-with-deepeval/">evaluating agents with DeepEval</a>.</p>
+<h2 id="how-to-use-public-benchmarks">How to Use Public Benchmarks</h2>
+<span id="latest-developments--research" class="article-anchor" aria-hidden="true"></span><span id="swe-bench-evolution-20242025" class="article-anchor" aria-hidden="true"></span><span id="gaia-and-general-purpose-evaluation-2024" class="article-anchor" aria-hidden="true"></span><span id="emerging-directions" class="article-anchor" aria-hidden="true"></span>
+<p>Public benchmarks help you compare systems on a shared task definition. They are useful for choosing what to investigate, but your product still needs its own regression suite.</p>
+<p><a href="https://www.swebench.com/">SWE-bench</a> evaluates software issue resolution. When reading a result, check the benchmark variant, agent scaffold, tool access, and execution budget. A score from one configuration is not a direct estimate of success on your repository.</p>
+<p>For broader tool-use tasks, <a href="https://arxiv.org/abs/2311.12983">GAIA</a> is another reference. Match the benchmark&rsquo;s task distribution to the work your agent will actually do. Avoid copying a leaderboard percentage into a product reliability claim.</p>
+<h2 id="make-evaluation-part-of-the-development-loop">Make Evaluation Part of the Development Loop</h2>
+<span id="open-problems" class="article-anchor" aria-hidden="true"></span><span id="cross-disciplinary-insight" class="article-anchor" aria-hidden="true"></span>
+<p>Start with real failures and common requests. Include ambiguous inputs, denied permissions, unavailable tools, and tasks the agent should decline or ask about. Keep a held-out set for release decisions so prompt tuning does not turn the test suite into training data.</p>
+<p>For each change, review the new failures alongside the improvements. Set release conditions before looking at the result: for example, no new unauthorized actions and no regression on critical order-status tasks. If a task repeatedly fails, add a case that reproduces it.</p>
+<p>Runtime checks serve a different purpose: they decide whether an individual action should proceed while the agent is running. The <a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">verification loop guide</a> shows how to build that boundary.</p>
 
     
 
@@ -276,7 +406,7 @@ Include inline comments explaining each aggregation step. Make the code runnable
         
         <li><a href="/2026/02/what-if-github-was-built-for-ai-agents/">What If GitHub Was Built for AI Agents</a><span>Reimagining source code management from the ground up for AI agents, with intent based commits, simulation before merge, agent reputation, and automatic rollback contracts</span></li>
         
-        <li><a href="/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/">Knowledge Distillation Teaching Smaller Agents From Larger Ones</a><span>Learn how knowledge distillation enables large, expensive AI agents to teach smaller, faster ones — reducing cost and latency while preserving capability</span></li>
+        <li><a href="/2026/02/knowledge-distillation-teaching-smaller-agents-from-larger-ones/">Knowledge Distillation for AI Agents: Train a Smaller Tool Router</a><span>Build a teacher-student pipeline for an AI agent tool router. Collect labels, train a small model, evaluate held-out requests, and plan fallback behavior.</span></li>
         
     </ul>
 </section>
@@ -309,40 +439,10 @@ Include inline comments explaining each aggregation step. Make the code runnable
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2026   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
-
-<script type="module">
-	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
-
-	mermaid.initialize({
-		startOnLoad: true,
-		theme: 'default',
-		handDrawn: true
-	});
-
-	const applyTheme = () => {
-		const newTheme = 'default';
-		mermaid.initialize({
-			startOnLoad: true,
-			theme: newTheme,
-			handDrawn: true
-		});
-	};
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === 'scheme') {
-			applyTheme();
-		}
-	});
-
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
-</script>
-
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
 
 	
 </body>

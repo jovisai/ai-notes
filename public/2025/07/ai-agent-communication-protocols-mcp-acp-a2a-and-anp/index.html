@@ -2,39 +2,39 @@
 <html>
 <head>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>AI Agent Communication Protocols MCP, ACP, A2A, and ANP - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="canonical" href="https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/"><meta name="description" content="An overview of the most important communication protocols for multi-agent systems, and how they enable interoperability and scalability.">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>AI Agent Communication Protocols: MCP vs A2A, ACP and ANP - AI Agent Engineering Notes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/"><meta name="description" content="Compare MCP, A2A, ACP and ANP by purpose, discovery and task handling. Understand the ACP merger and choose a protocol for your agent architecture.">
 	
-	<meta itemprop="name" content="AI Agent Communication Protocols MCP, ACP, A2A, and ANP">
-	<meta itemprop="description" content="An overview of the most important communication protocols for multi-agent systems, and how they enable interoperability and scalability.">
+	<meta itemprop="name" content="AI Agent Communication Protocols: MCP vs A2A, ACP and ANP">
+	<meta itemprop="description" content="Compare MCP, A2A, ACP and ANP by purpose, discovery and task handling. Understand the ACP merger and choose a protocol for your agent architecture.">
 	<meta itemprop="datePublished" content="2025-07-09T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2025-07-09T00:00:00+00:00">
-	<meta itemprop="wordCount" content="553">
-	<meta itemprop="keywords" content="Ai,Agentic-Ai,LLMs,Multi-Agent-Systems,Interoperability,Scalability"><meta property="og:url" content="https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1325">
+	<meta itemprop="keywords" content="AI,Agentic AI,LLMs,Multi-Agent Systems,Interoperability,Scalability"><meta property="og:url" content="https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/">
 	<meta property="og:site_name" content="AI Agent Engineering Notes">
-	<meta property="og:title" content="AI Agent Communication Protocols MCP, ACP, A2A, and ANP">
-	<meta property="og:description" content="An overview of the most important communication protocols for multi-agent systems, and how they enable interoperability and scalability.">
+	<meta property="og:title" content="AI Agent Communication Protocols: MCP vs A2A, ACP and ANP">
+	<meta property="og:description" content="Compare MCP, A2A, ACP and ANP by purpose, discovery and task handling. Understand the ACP merger and choose a protocol for your agent architecture.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-07-09T00:00:00+00:00">
-		<meta property="article:modified_time" content="2025-07-09T00:00:00+00:00">
-		<meta property="article:tag" content="Ai">
-		<meta property="article:tag" content="Agentic-Ai">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
+		<meta property="article:tag" content="AI">
+		<meta property="article:tag" content="Agentic AI">
 		<meta property="article:tag" content="LLMs">
-		<meta property="article:tag" content="Multi-Agent-Systems">
+		<meta property="article:tag" content="Multi-Agent Systems">
 		<meta property="article:tag" content="Interoperability">
 		<meta property="article:tag" content="Scalability">
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="AI Agent Communication Protocols MCP, ACP, A2A, and ANP">
-	<meta name="twitter:description" content="An overview of the most important communication protocols for multi-agent systems, and how they enable interoperability and scalability.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2025-07-09T00:00:00Z","datePublished":"2025-07-09T00:00:00Z","description":"An overview of the most important communication protocols for multi-agent systems, and how they enable interoperability and scalability.","headline":"AI Agent Communication Protocols MCP, ACP, A2A, and ANP","mainEntityOfPage":{"@id":"https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/"}</script>
+	<meta name="twitter:title" content="AI Agent Communication Protocols: MCP vs A2A, ACP and ANP">
+	<meta name="twitter:description" content="Compare MCP, A2A, ACP and ANP by purpose, discovery and task handling. Understand the ACP merger and choose a protocol for your agent architecture.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","description":"AI agent builder with 16+ years of experience building scalable SaaS applications.","name":"Muthu Krishnan","sameAs":["https://github.com/muthuspark/","https://linkedin.com/in/krimuthu/"],"url":"https://notes.muthu.co/about/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"dateModified":"2026-12-09T00:00:00Z","datePublished":"2025-07-09T00:00:00Z","description":"Compare MCP, A2A, ACP and ANP by purpose, discovery and task handling. Understand the ACP merger and choose a protocol for your agent architecture.","headline":"AI Agent Communication Protocols: MCP vs A2A, ACP and ANP","mainEntityOfPage":{"@id":"https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Muthu Krishnan","url":"https://notes.muthu.co/about/"},"url":"https://notes.muthu.co/2025/07/ai-agent-communication-protocols-mcp-acp-a2a-and-anp/"}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=e37e73c68570a3bd500e1d314fa2c3b0" />
+	<link rel="stylesheet" type="text/css" media="screen" href="https://notes.muthu.co/css/main.css?v=82b39adb2c2fbf6724a7d596423d4285" />
 	<link rel="stylesheet" type="text/css" media="print" href="https://notes.muthu.co/css/print.css" />
 
 	<link id="dark-scheme" rel="stylesheet" type="text/css" href="https://notes.muthu.co/css/dark.css" /><script src="https://notes.muthu.co/js/feather.min.js"></script>
@@ -42,62 +42,75 @@
 </head>
 
 
-<body>
+<body class="typeset-article">
 
 
 	
 	<div class="container wrapper">
-		<div class="header">
-	<div>
-		
-		<div>
-			<h1 class="site-title"><a href="https://notes.muthu.co/">AI Agent Engineering Notes</a></h1>
-			<div class="site-description"><div>Practical guides to AI agents, agentic systems, and AI-native software engineering</div><nav class="nav social">
-					<ul class="flat"><li><a href="https://github.com/muthuspark/" title="Github"><i data-feather="github"></i></a></li><li><a href="https://linkedin.com/in/krimuthu/" title="LinkedIn"><i data-feather="linkedin"></i></a></li></ul>
-				</nav>
-			</div>
-		</div>
-	</div>
-	<nav class="nav">
-		<ul class="flat">
-			
-			<li>
-				<a href="/">Home</a>
-			</li>
-			
-			<li>
-				<a href="/posts">All posts</a>
-			</li>
-			
-			<li>
-				<a href="/ai-agents">AI Agents</a>
-			</li>
-			
-			<li>
-				<a href="/engineering-manager">Engineering Manager</a>
-			</li>
-			
-			<li>
-				<a href="/about">About</a>
-			</li>
-			
-			<li>
-				<a href="/resume">Resume</a>
-			</li>
-			
-			<li>
-				<a href="/tags">Tags &amp; Stats</a>
-			</li>
-			
-		</ul>
-	</nav>
-</div>
+		<header class="header" aria-label="Site header">
+    <div class="header-top">
+        <div class="site-brand">
+            
+            <p class="site-title">
+                <a href="/">AI Agent Engineering Notes</a>
+            </p>
+        </div>
+        
+        <nav class="social" aria-label="Social links">
+            <ul class="flat">
+                
+                <li><a href="https://github.com/muthuspark/" aria-label="Github" title="Github"><i data-feather="github" aria-hidden="true"></i></a></li>
+                
+                <li><a href="https://linkedin.com/in/krimuthu/" aria-label="LinkedIn" title="LinkedIn"><i data-feather="linkedin" aria-hidden="true"></i></a></li>
+                
+                
+            </ul>
+        </nav>
+        
+    </div>
+    
+    <div class="site-description">Practical guides to AI agents, agentic systems, and AI-native software engineering</div>
+    
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul class="flat">
+            
+            
+            
+            <li><a href="/">Home</a></li>
+            
+            
+            
+            <li><a href="/posts">All posts</a></li>
+            
+            
+            
+            <li><a href="/ai-agents">AI Agents</a></li>
+            
+            
+            
+            <li><a href="/engineering-manager">Engineering Manager</a></li>
+            
+            
+            
+            <li><a href="/about">About</a></li>
+            
+            
+            
+            <li><a href="/resume">Resume</a></li>
+            
+            
+            
+            <li><a href="/tags">Tags &amp; Stats</a></li>
+            
+        </ul>
+    </nav>
+</header>
 
 
 		<div class="post">
     <div class="post-header">
     <div class="matter">
-        <h1 class="title">AI Agent Communication Protocols MCP, ACP, A2A, and ANP</h1>
+        <h1 class="title">AI Agent Communication Protocols: MCP vs A2A, ACP and ANP</h1>
         
         <div class="date">
             <span class="day">09</span>
@@ -114,36 +127,134 @@
 
     
     
-    <p>As artificial intelligence becomes more sophisticated, we are moving from single AI models to complex systems of multiple AI agents working together. These multi-agent systems (MAS) have the potential to solve incredibly complex problems, but they face a fundamental challenge: how do the agents talk to each other?</p>
-<p>Just like humans need language to cooperate, AI agents need communication protocols. These protocols are the rules of the road for AI interaction, defining how agents can exchange information, request actions, and work together on tasks. This post explores four of the most promising agent communication protocols (ACPs) and what they mean for the future of AI.</p>
-<h2 id="the-protocols-a-quick-tour">The Protocols: A Quick Tour</h2>
-<p>There are several ACPs in development, each with its own strengths and weaknesses. Here’s a look at four of the most prominent ones:</p>
-<h3 id="1-model-context-protocol-mcp">1. Model Context Protocol (MCP)</h3>
-<p>Developed by Anthropic, MCP focuses on secure and reliable tool use for Large Language Models (LLMs). It uses a client-server model where the LLM can securely call external tools and get back structured data. This is a big step forward for making LLMs more capable and reliable, but the centralized model could become a bottleneck in very large systems.</p>
-<h3 id="2-agent-communication-protocol-acp">2. Agent Communication Protocol (ACP)</h3>
-<p>ACP takes a different approach, using REST-native messaging to allow for richer, more flexible communication. It supports multimodal responses, meaning agents can exchange not just text, but also images, audio, and other data formats. This flexibility comes at a cost, however, as the asynchronous nature of ACP makes it more complex to manage and secure.</p>
-<h3 id="3-agent-to-agent-protocol-a2a">3. Agent-to-Agent Protocol (A2A)</h3>
-<p>Google’s A2A protocol is designed for large-scale, enterprise-level task orchestration. It uses a peer-to-peer model, which is inherently more scalable than MCP’s client-server approach. A2A also introduces the concept of “Agent Cards,” which are like digital business cards for agents, defining their capabilities and permissions. This makes it easier to manage and secure a large network of agents.</p>
-<h3 id="4-agent-network-protocol-anp">4. Agent Network Protocol (ANP)</h3>
-<p>ANP is the most decentralized of the four protocols. It aims to create an open marketplace for AI agents, where they can discover each other and collaborate securely, even if they are built on different platforms. ANP uses decentralized identifiers (DIDs) and other open standards to enable this internet-scale agent network.</p>
-<h2 id="a-roadmap-for-adoption">A Roadmap for Adoption</h2>
-<p>With so many protocols to choose from, how should developers approach building multi-agent systems? Researchers have proposed a phased adoption roadmap:</p>
+    <p>An AI agent needs a way to call tools. A system of agents also needs a way to hand work to another agent and understand the result. These are related requirements, but they involve different interfaces.</p>
+<p>MCP primarily connects AI applications to tools and context. A2A provides an interface for independent agents to exchange work. ANP explores open agent discovery and communication. IBM&rsquo;s Agent Communication Protocol, ACP, is important historically, but it merged into A2A.</p>
+<p>I would choose a protocol by the boundary I need to cross: a tool boundary, an agent boundary, or an open discovery boundary. There is no required progression through all four.</p>
+<p>In this guide: <a href="#compare-the-protocols">Protocol comparison</a>, <a href="#what-happened-to-acp">ACP status</a>, <a href="#follow-one-request-through-a-failure">Failure scenario</a>.</p>
+<h2 id="compare-the-protocols">Compare the Protocols</h2>
+<span id="the-protocols-a-quick-tour" class="article-anchor" aria-hidden="true"></span>
+<table>
+	<thead>
+			<tr>
+					<th>Protocol</th>
+					<th>Main purpose</th>
+					<th>Useful starting point</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>MCP: Model Context Protocol</td>
+					<td>Expose tools and context to an AI application</td>
+					<td>Let an assistant use an order service or search a knowledge base</td>
+			</tr>
+			<tr>
+					<td>A2A: Agent2Agent</td>
+					<td>Exchange messages and delegate work between independent agents</td>
+					<td>Ask a specialist service to complete a task and return artifacts</td>
+			</tr>
+			<tr>
+					<td>ACP: Agent Communication Protocol</td>
+					<td>REST-based agent communication from IBM&rsquo;s BeeAI work</td>
+					<td>Understand or migrate an existing ACP integration</td>
+			</tr>
+			<tr>
+					<td>ANP: Agent Network Protocol</td>
+					<td>Agent identity, discovery, and communication on an open network</td>
+					<td>Investigate cross-organization agent discovery</td>
+			</tr>
+	</tbody>
+</table>
+<p>The comparison describes their roles, not a ranking of security or scalability. Those properties depend on the implementation, deployment, and controls around the interface.</p>
+<h2 id="mcp-give-an-agent-access-to-tools-and-context">MCP: Give an Agent Access to Tools and Context</h2>
+<span id="1-model-context-protocol-mcp" class="article-anchor" aria-hidden="true"></span>
+<p>MCP has a host, clients, and servers. An AI application acts as the host and connects to servers that expose capabilities. The <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP architecture documentation</a> explains these participants and the protocol primitives.</p>
+<p>Suppose an order-support assistant needs to retrieve an order. The order service exposes a tool with an input schema. The application discovers the tool, sends its arguments, and receives a result.</p>
+<p>This is an illustrative <code>tools/call</code> request body. It assumes initialization and tool discovery have already happened; it is not a complete HTTP request or server implementation:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;jsonrpc&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;2.0&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;id&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">12</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;method&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;tools/call&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;params&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0550ae">&#34;name&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;lookup_order&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0550ae">&#34;arguments&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span><span style="color:#0550ae">&#34;order_id&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;A1&#34;</span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span></code></pre></div><p>The important boundary is the capability being exposed. The server owns the implementation of <code>lookup_order</code>; the host decides how that capability is presented to the model and when a call may proceed.</p>
+<p>MCP does not define your complete agent architecture. Planning, memory, business permissions, and release evaluation still belong to the application. A protocol-compatible server can still expose an inappropriate or overly broad tool.</p>
+<h2 id="a2a-delegate-work-to-another-agent">A2A: Delegate Work to Another Agent</h2>
+<span id="3-agent-to-agent-protocol-a2a" class="article-anchor" aria-hidden="true"></span>
+<p>An independent agent can hide its internal model, tools, and planning process behind a public interface. The caller describes the work and receives messages, task updates, or artifacts. It does not need to reproduce the specialist&rsquo;s internal workflow.</p>
+<p>For example, a support agent could delegate a delivery investigation to a logistics agent. The logistics agent may use several tools, ask for missing information, and produce a shipment report.</p>
+<p>The <a href="https://a2a-protocol.org/latest/">A2A documentation</a> covers Agent Cards, discovery, messages, tasks, and artifacts. An Agent Card describes an agent&rsquo;s advertised capabilities and interface. Treat that description as discovery information; validate identity and enforce access separately.</p>
+<p>One useful design question is: “Do I want to call this operation, or ask another system to own this piece of work?” The first often fits a tool interface. The second may benefit from an agent interface with task lifecycle handling.</p>
+<h2 id="mcp-and-a2a-can-work-together">MCP and A2A Can Work Together</h2>
+<pre class="mermaid" tabindex="0" role="region" aria-label="Diagram. Scroll horizontally to view the full diagram.">flowchart LR
+    U[User] --&gt; S[Support agent]
+    S --&gt;|MCP tool call| O[Order service]
+    S --&gt;|A2A delegation| L[Logistics agent]
+    L --&gt;|MCP tool call| C[Carrier tools]
+    L --&gt;|Investigation result| S
+  </pre>
+
+<p>Here the support agent uses MCP for a direct lookup and A2A for a delegated investigation. The logistics agent can use its own MCP tools internally. Neither protocol replaces the other in this architecture.</p>
+<p>This diagram is an architectural example, not a claim that every agent handoff needs A2A. If two functions run in the same application and share a deployment, a direct function call or internal queue may be enough.</p>
+<h2 id="what-happened-to-acp">What Happened to ACP?</h2>
+<span id="2-agent-communication-protocol-acp" class="article-anchor" aria-hidden="true"></span>
+<p>IBM&rsquo;s Agent Communication Protocol supported agent messaging over REST, including multimodal content. On August 29, 2025, the project announced that ACP was merging into A2A and winding down active development. See the <a href="https://lfaidata.foundation/communityblog/2025/08/29/acp-joins-forces-with-a2a-under-the-linux-foundations-lf-ai-data/">joint announcement from IBM and Google</a>.</p>
+<p>For an existing ACP integration, inventory the message formats, discovery mechanism, session state, and error handling you use. Follow the relevant SDK&rsquo;s migration guidance and test those behaviors against the target A2A version. Do not assume the protocols are wire-compatible because the projects joined forces.</p>
+<p>There is also a naming collision. <a href="https://agentclientprotocol.com/overview/introduction">Agent Client Protocol</a> uses the acronym ACP for a different interface between coding agents and editors. It is not IBM&rsquo;s Agent Communication Protocol. Spell out the name when evaluating an integration.</p>
+<h2 id="where-anp-fits">Where ANP Fits</h2>
+<span id="4-agent-network-protocol-anp" class="article-anchor" aria-hidden="true"></span>
+<p><a href="https://github.com/agent-network-protocol/AgentNetworkProtocol">Agent Network Protocol</a> focuses on agents discovering and communicating with each other across an open network. Its design includes decentralized identity and agent-description mechanisms.</p>
+<p>Consider it when open discovery is part of the problem you are solving. Check the current specification, SDK compatibility, and interoperability examples before depending on a particular feature.</p>
+<p>Discovery creates its own operational questions. Who is allowed to advertise a capability? How do you decide whether to trust a discovered agent? How do you limit the data sent to it? A resolvable identifier alone cannot answer those questions.</p>
+<h2 id="a-practical-selection-process">A Practical Selection Process</h2>
+<span id="a-roadmap-for-adoption" class="article-anchor" aria-hidden="true"></span>
+<p>Start with one concrete interaction. Write down who calls whom, what data crosses the boundary, whether the operation is long-running, and who owns retries.</p>
 <ul>
-<li><strong>Phase 1: MCP:</strong> Start with MCP for secure tool access.</li>
-<li><strong>Phase 2: ACP:</strong> Introduce ACP for richer, multimodal communication.</li>
-<li><strong>Phase 3: A2A:</strong> Move to A2A for collaborative, peer-to-peer task execution.</li>
-<li><strong>Phase 4: ANP:</strong> Finally, adopt ANP to create open, decentralized agent networks.</li>
+<li><strong>Existing service, direct operation:</strong> evaluate a tool interface such as MCP.</li>
+<li><strong>Independent agent, delegated task:</strong> evaluate A2A and its task lifecycle.</li>
+<li><strong>Legacy IBM ACP service:</strong> plan migration using the maintained target SDK.</li>
+<li><strong>Open network discovery:</strong> investigate ANP against your identity and trust requirements.</li>
 </ul>
-<p>This phased approach allows developers to gradually build more sophisticated multi-agent systems, taking advantage of the best features of each protocol along the way.</p>
-<h2 id="challenges-and-the-road-ahead">Challenges and the Road Ahead</h2>
-<p>Despite the progress in agent communication, there are still many challenges to overcome. These include:</p>
-<ul>
-<li><strong>Communication Efficiency:</strong> How can we ensure that agents communicate efficiently, without overwhelming the network?</li>
-<li><strong>Security:</strong> How can we protect against malicious agents and attacks?</li>
-<li><strong>Benchmarking:</strong> How do we measure and compare the performance of different protocols?</li>
-<li><strong>Scalability:</strong> How do we build systems that can support millions or even billions of agents?</li>
-</ul>
-<p>Researchers are actively working on these challenges, exploring new communication-centric frameworks and more robust security models.</p>
+<p>Then build a small integration test. Check discovery, invalid arguments, authentication failures, timeouts, cancellation, and a duplicate request. For actions that change state, define an idempotency mechanism so a retry does not repeat the business action.</p>
+<h2 id="follow-one-request-through-a-failure">Follow One Request Through a Failure</h2>
+<p>Suppose the support agent delegates a refund investigation. The specialist returns a proposal, the refund service records the action, and the final network response is lost. The caller sees a timeout. The customer may already have a refund.</p>
+<p>Retrying the same business operation with a new identity can duplicate the effect. Retrying with a stable operation key lets the execution service return the existing receipt. The key must also be bound to the payload and the authenticated tenant.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Identifier</th>
+					<th>Purpose</th>
+					<th>Why it is insufficient alone</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Trace ID</td>
+					<td>Follow one request across services</td>
+					<td>Logging correlation does not deduplicate a write</td>
+			</tr>
+			<tr>
+					<td>Protocol request or message ID</td>
+					<td>Match communication within the protocol&rsquo;s rules</td>
+					<td>A retried business operation may produce new protocol messages</td>
+			</tr>
+			<tr>
+					<td>Business operation key</td>
+					<td>Identify the intended side effect across retries</td>
+					<td>The service must persist and enforce its meaning</td>
+			</tr>
+	</tbody>
+</table>
+<p>These are application design roles. Check the exact guarantees of your chosen protocol and implementation rather than assuming every identifier has all three meanings.</p>
+<p>The <a href="/downloads/agent-reliability-lab.zip">companion lab</a> reproduces this failure without a network dependency: <code>refund_ledger.py</code> commits an operation, then receives the same request again. The second call returns the original receipt. The <a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/#close-the-gap-between-a-valid-proposal-and-a-correct-write">verification article</a> explains the transaction boundary.</p>
+<p>Use the same scenario as an interoperability test. Disconnect after the service commits but before the caller receives its result. Then retry and inspect authoritative state. A successful happy-path message exchange does not tell you how this case behaves.</p>
+<h2 id="the-harness-still-owns-reliability">The Harness Still Owns Reliability</h2>
+<span id="challenges-and-the-road-ahead" class="article-anchor" aria-hidden="true"></span>
+<p>A protocol standardizes how systems communicate. The surrounding harness still controls tenant boundaries, permissions, approvals, deadlines, retries, and audit records.</p>
+<p>Keep a correlation ID across the handoff so you can follow one user request through multiple services. Record the advertised capability, the actual request, and the outcome. Limit delegated work by time and cost rather than letting agents hand tasks around indefinitely.</p>
+<p>Use <a href="/2026/02/agent-evaluation-and-benchmarking-for-measuring-what-matters/">agent evaluation</a> to test the complete interaction. Use <a href="/2025/11/verification-and-validation-loops-for-agent-reliability-through-runtime-checks/">verification and validation loops</a> before a returned artifact or proposed action reaches execution. Interoperability is useful only when the resulting behavior remains understandable and testable.</p>
 
     
 
@@ -226,12 +337,97 @@
 </div>
 
 
-<div class="footer wrapper">
-	<nav class="nav">
-		<div>&copy 2025   Muthukrishnan</div>
-		<div>Contact: muthukrishnan.t [at] hotmail [dot] com</div>
-	</nav>
-</div><script>feather.replace()</script>
+<footer class="footer wrapper" aria-label="Site footer">
+	<p class="footer-copyright">&copy; 2026 Muthu Krishnan</p>
+	<a class="footer-contact" href="mailto:muthu@jovis.ai">muthu[at]jovis.ai</a>
+</footer><script>feather.replace()</script>
+
+<script type="module">
+	import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
+
+	mermaid.initialize({
+		startOnLoad: false,
+		theme: 'base',
+		look: 'classic',
+		fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+		themeVariables: {
+			fontFamily: '"Libre Franklin", Helvetica, sans-serif',
+			fontSize: '15px',
+			primaryColor: '#f2f6f4',
+			primaryTextColor: '#243b35',
+			primaryBorderColor: '#77958a',
+			secondaryColor: '#f8f4ed',
+			secondaryTextColor: '#473d30',
+			secondaryBorderColor: '#b5a488',
+			tertiaryColor: '#f5f6f7',
+			tertiaryTextColor: '#303b43',
+			tertiaryBorderColor: '#a5afb6',
+			lineColor: '#65776f',
+			textColor: '#243b35',
+			mainBkg: '#f2f6f4',
+			nodeBorder: '#77958a',
+			clusterBkg: '#f8faf9',
+			clusterBorder: '#d9e2dd',
+			edgeLabelBackground: '#ffffff',
+			actorBkg: '#edf3ef',
+			actorBorder: '#77958a',
+			actorTextColor: '#243b35',
+			actorLineColor: '#c6d2cb',
+			signalColor: '#425e52',
+			signalTextColor: '#2e3e36',
+			activationBkgColor: '#e2ece6',
+			activationBorderColor: '#77958a',
+			noteBkgColor: '#f8f4ed',
+			noteBorderColor: '#d6cbb9',
+			noteTextColor: '#544a3b',
+			labelBoxBkgColor: '#f2f6f4',
+			labelBoxBorderColor: '#d9e2dd',
+			labelTextColor: '#243b35',
+			loopTextColor: '#243b35',
+			sequenceNumberColor: '#ffffff'
+		},
+		flowchart: {
+			curve: 'monotoneX',
+			nodeSpacing: 32,
+			rankSpacing: 44,
+			padding: 16
+		},
+		sequence: {
+			mirrorActors: false,
+			actorMargin: 48,
+			width: 140,
+			height: 48,
+			boxMargin: 12,
+			noteMargin: 16,
+			messageMargin: 42,
+			diagramMarginX: 16,
+			diagramMarginY: 20,
+			actorFontSize: 15,
+			messageFontSize: 14,
+			noteFontSize: 13
+		}
+	});
+
+	
+	await document.fonts.ready;
+	await mermaid.run({ querySelector: '.mermaid' });
+	document.querySelectorAll('.mermaid svg').forEach((svg) => {
+		const width = svg.viewBox.baseVal.width;
+		if (width > 0) {
+			svg.parentElement.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+			svg.parentElement.style.setProperty('--diagram-min-width', `${Math.ceil(width * 0.85)}px`);
+		}
+		const frame = svg.parentElement;
+		const updateOverflow = () => {
+			const style = getComputedStyle(frame);
+			const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			frame.dataset.overflow = String(svg.getBoundingClientRect().width > available + 1);
+		};
+		updateOverflow();
+		new ResizeObserver(updateOverflow).observe(frame);
+	});
+</script>
+
 
 	
 </body>
