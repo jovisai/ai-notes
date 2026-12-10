@@ -53,6 +53,8 @@ Starting from an illustrative five-hour horizon, the arithmetic looks like this:
 
 These are scenarios calculated as `5 × 2^(months / doubling time)`. They assume the same reliability threshold and uninterrupted exponential growth. They are not forecasts of production readiness.
 
+{{< agent-autonomy "horizon" >}}
+
 A 40-hour benchmark horizon would be an extraordinary capability milestone. Owning a working week in a real organization adds requirements that a self-contained benchmark may not exercise: resolving uncertain requirements, coordinating changes, respecting undocumented dependencies and escalating decisions that belong to other people.
 
 There is a measurement limit here, too. METR's March 2026 analysis explains that frontier estimates become more sensitive to modeling choices as the task suite saturates. Its suite had no tasks longer than 30 hours, and the choice of task distribution was a major source of uncertainty. Drawing a curve beyond the measured range does not supply the missing evidence. [METR's analysis of modeling assumptions](https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/).
@@ -60,6 +62,8 @@ There is a measurement limit here, too. METR's March 2026 analysis explains that
 For engineers, the useful next step is to look inside a long task.
 
 Return to the refactor. The agent must preserve the public interface, understand existing behavior, change the implementation, update tests and demonstrate that consumers still work. A failure in any one of those obligations can invalidate the result.
+
+{{< agent-autonomy "checkpoints" >}}
 
 Breaking the assignment into smaller tasks can help, but the probabilities deserve attention. Suppose five stages each have an independent 80% chance of success. The probability that all five succeed is:
 
@@ -86,6 +90,8 @@ For the refactor, a meaningful checkpoint would verify the public contract befor
 Context management supports that process. Long work requires the agent to retain requirements, decisions, failed approaches and evidence of completion. A larger context window gives it more space, but space alone does not ensure the right information survives or receives attention.
 
 Watch for repeated file exploration, retries of already rejected approaches, changes that contradict earlier decisions and summaries that omit unresolved failures. These are reasons to inspect the agent's state and redirect the work. They do not prove that context loss caused every failure; reasoning errors, inadequate tools and ambiguous requirements can produce similar symptoms.
+
+{{< agent-autonomy "context" >}}
 
 The practical response is to keep the important state explicit. A handoff for the refactor could look like this:
 
@@ -131,6 +137,8 @@ An apparently successful run that consumes ten hours of human verification has a
 Treat a small pilot as an estimate, especially when failures are rare or tasks are highly similar. Expand the sample before making strong reliability claims, and re-evaluate when the model, tools or task mix changes.
 
 As agents improve, the boundary will move. Some implementation check-ins may disappear. More work may be handed over as a complete outcome. Requirements, cross-team commitments and consequential tradeoffs will still need clear ownership.
+
+{{< agent-autonomy "workflow" >}}
 
 The valuable engineering skill is knowing how to grant autonomy in proportion to the available evidence, and how to build checks that let you grant more of it.
 

@@ -36,6 +36,9 @@
 	<link rel="stylesheet" type="text/css" media="screen" href="{{ .Site.BaseURL }}css/normalize.css" />
 	<link rel="stylesheet" type="text/css" media="screen" href="{{ .Site.BaseURL }}css/main.css?v={{ readFile "static/css/main.css" | md5 }}" />
 	<link rel="stylesheet" type="text/css" media="print" href="{{ .Site.BaseURL }}css/print.css" />
+	{{ if .HasShortcode "agent-autonomy" }}
+	<link rel="stylesheet" href="{{ "css/agent-autonomy.css" | relURL }}?v={{ readFile "static/css/agent-autonomy.css" | md5 }}" />
+	{{ end }}
 	{{- if .Params.articletools }}
 	<link rel="stylesheet" href="{{ "css/article-tools.css" | relURL }}" />
 	<script defer src="{{ "js/article-tools.js" | relURL }}"></script>

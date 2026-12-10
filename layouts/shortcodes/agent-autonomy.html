@@ -1,0 +1,73 @@
+{{- $kind := .Get 0 -}}
+{{- $id := printf "autonomy-%s-%d" $kind .Ordinal -}}
+{{- if eq $kind "horizon" -}}
+<figure class="autonomy-viz" aria-labelledby="{{ $id }}">
+  <figcaption id="{{ $id }}">How a reliability boundary could move</figcaption>
+  <p class="av-intro">An illustrative two-hour starting point, doubling every seven months.</p>
+  <ol class="av-bars">
+    {{ range slice (dict "time" "Today" "hours" 2) (dict "time" "7 months" "hours" 4) (dict "time" "14 months" "hours" 8) (dict "time" "21 months" "hours" 16) (dict "time" "28 months" "hours" 32) (dict "time" "35 months" "hours" 64) }}
+    <li><span class="av-time">{{ .time }}</span><span class="av-track" aria-hidden="true"><span style="width: {{ mul .hours 1.5625 }}%"></span></span><span class="av-value">{{ .hours }} hrs</span></li>
+    {{ end }}
+  </ol>
+  <p class="av-note">Hypothetical, not a forecast. Assumes the horizon improves at the same reliability threshold. Hours represent human-equivalent work.</p>
+</figure>
+{{- else if eq $kind "checkpoints" -}}
+<figure class="autonomy-viz" aria-labelledby="{{ $id }}">
+  <figcaption id="{{ $id }}">Make errors recoverable before they compound</figcaption>
+  <p class="av-intro">The same ten hours of human-equivalent work, with two execution strategies.</p>
+  <div class="av-unbroken">
+    <span class="av-label">One uninterrupted assignment</span>
+    <div class="av-long-task">10-hour task</div>
+    <p>One late review can uncover mistakes that affect the whole result.</p>
+  </div>
+  <p class="av-bridge"><span aria-hidden="true">↓</span> Decompose and verify</p>
+  <ol class="av-checkpoints">
+    {{ range seq 5 }}
+    <li><span class="av-task">2 hours</span><span class="av-check"><span aria-hidden="true">✓</span> Verify</span><span class="av-task-name">Task {{ . }}</span></li>
+    {{ end }}
+  </ol>
+  <p class="av-recovery">At each checkpoint: detect mistakes, correct them and restore context.</p>
+  <p class="av-note">Illustrative task split. Smaller tasks alone do not guarantee reliability; checkpoints must test the required behavior.</p>
+</figure>
+{{- else if eq $kind "context" -}}
+<figure class="autonomy-viz" aria-labelledby="{{ $id }}">
+  <figcaption id="{{ $id }}">One way a long-running agent can lose context</figcaption>
+  <p class="av-intro">A possible failure path, rather than an inevitable sequence.</p>
+  <ol class="av-chain">
+    <li class="av-good"><span class="av-step">01</span><span>Starts with a clear objective</span></li>
+    <li><span class="av-step">02</span><span>Files, logs and decisions accumulate</span></li>
+    <li><span class="av-step">03</span><span>Earlier work is repeatedly summarized</span></li>
+    <li class="av-warning"><span class="av-step">04</span><span>A constraint or unresolved failure is omitted</span></li>
+    <li class="av-risk"><span class="av-step">05</span><span>Later decisions drift from the original task</span></li>
+  </ol>
+  <p class="av-note">Preserve requirements, decisions and verification evidence in durable artifacts. Context loss is one failure mode among several.</p>
+</figure>
+{{- else if eq $kind "workflow" -}}
+<figure class="autonomy-viz" aria-labelledby="{{ $id }}">
+  <figcaption id="{{ $id }}">From directing tasks to validating outcomes</figcaption>
+  <p class="av-intro">A possible shift as agents become more reliable within a defined scope.</p>
+  <div class="av-workflows">
+    <div>
+      <p class="av-column-title">Task-by-task delegation</p>
+      <ol class="av-chain av-workflow-chain">
+        <li class="av-good"><span class="av-owner">Human</span><span>Defines requirements</span></li>
+        <li><span class="av-owner">Agent</span><span>Implements a task</span></li>
+        <li class="av-good"><span class="av-owner">Human</span><span>Reviews and redirects</span></li>
+        <li><span class="av-owner">Agent</span><span>Implements the next task</span></li>
+        <li class="av-good"><span class="av-owner">Human</span><span>Verifies the output</span></li>
+      </ol>
+    </div>
+    <div>
+      <p class="av-column-title">Broader execution ownership</p>
+      <ol class="av-chain av-workflow-chain">
+        <li class="av-good"><span class="av-owner">Human</span><span>Sets direction<small>Intent, constraints and acceptance criteria</small></span></li>
+        <li class="av-execution"><span class="av-owner">Agent</span><span>Owns execution within scope</span><ul class="av-activities"><li>Planning</li><li>Implementation</li><li>Testing</li><li>Debugging</li><li>Review</li><li>Iteration</li></ul></li>
+        <li class="av-good"><span class="av-owner">Human</span><span>Validates outcomes</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="av-note">Human decisions and escalation remain part of the workflow. A week-long benchmark horizon would not establish week-long production readiness.</p>
+</figure>
+{{- else -}}
+  {{- errorf "Unknown agent-autonomy diagram: %s" $kind -}}
+{{- end -}}
